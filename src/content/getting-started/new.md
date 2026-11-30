@@ -21,7 +21,11 @@ When adding new items to this page:
 The header format must be exactly that because the search feature uses that to delimit entries, and determine the date of entries
 --}}
 
-### Updated manufacturing guide 2025-11-20
+### Search carrier by name 2026-11-30
+
+The cellular carrier list now has a [search by name](/reference/cellular/cellular-carriers/?tab=ByName) feature. It shows all countries that have a carrier with a similar name.
+
+### Updated manufacturing guide 2026-11-20
 
 Updated the [manufacturing guide](/scaling/guide/prototype/) with additional information.
 
