@@ -519,16 +519,16 @@
             "hash": "96b5594309629890d005916171dafaa09e4db542e8c7f9dc9794ac894a00b2de"
         },
         "firmware/low-power/device-powerdown.md": {
-            "date": "2024-02-27",
-            "hash": "1d3a0793a75b821113e03beb5372b6caed62b03effdfd283e07e6b363e8cac1c"
+            "date": "2026-12-01",
+            "hash": "4eabe044f6c90bf3589df74d3b135a4b2c6110280e005dd8b890521dbaa52191"
         },
         "firmware/low-power/stop-sleep-cellular.md": {
-            "date": "2025-10-15",
-            "hash": "036ed6dfd7ab2a6175a37206dd87b8cac5d969ee1fc1ceab7da1b6e53969782d"
+            "date": "2026-12-01",
+            "hash": "cb05739b851f3546986c59653a6220f010af6a9f38a1c5b10a6d9cb59f011bcc"
         },
         "firmware/low-power/wake-publish-sleep-cellular.md": {
-            "date": "2025-10-15",
-            "hash": "fabc64b5c892d29a1243b210132294e20ddf64ca3f088c3b72f4f600d34be8e9"
+            "date": "2026-12-01",
+            "hash": "8dcd8616e581ac4a083148e92ed6f60a224ebcf20065e44bc741a4da65f9db1a"
         },
         "firmware/software-design/finite-state-machines.md": {
             "date": "2025-10-15",
@@ -543,8 +543,8 @@
             "hash": "57acc57a2ce3717fb2aae3c1d2f29705a6e8857c6f93394f9c04361e7d682d54"
         },
         "firmware/tracker-edge/monitor-edge-api-reference.md": {
-            "date": "2024-11-18",
-            "hash": "974bb5cd39552954733be876ccafd772a990612480ac28e777289ca9e8928bc2"
+            "date": "2026-12-01",
+            "hash": "0b01ad03e8f4e8ce6920b4a969ce4061345aa7bb70a8ced8df02f3bda5972a13"
         },
         "firmware/tracker-edge/monitor-edge-firmware.md": {
             "date": "2026-11-12",
@@ -555,8 +555,8 @@
             "hash": "74b05aa5b51629174d2d795a8c7ec923cddbc662d6c441c4fd6da91ec95b0952"
         },
         "firmware/tracker-edge/tracker-edge-api-reference.md": {
-            "date": "2024-11-18",
-            "hash": "fc86887835879b290bd6172c02050d4877a02225d2cfdbe67ebd99aded819347"
+            "date": "2026-12-01",
+            "hash": "0521bf56ce4d581fe36be167d0c99adbdd4537acbe2656c87f918bb9815ec641"
         },
         "firmware/tracker-edge/tracker-edge-firmware.md": {
             "date": "2026-11-12",
@@ -587,8 +587,8 @@
             "hash": "5d946b3458156e51a6f1b83e175c71b0609b0cdabdced428c9958cb6a853e564"
         },
         "getting-started/cloud/ota-updates.md": {
-            "date": "2026-07-07",
-            "hash": "46f95a29b0a7edd657bd39e51d1497a1f3c1121ea0024912c3f86b22c276d286"
+            "date": "2026-12-01",
+            "hash": "0cc27e790849992cb4e24ae27cfcbfd92d9a9da37a3e00cfd36e5ac7b6648296"
         },
         "getting-started/console/console.md": {
             "date": "2026-11-10",
@@ -631,8 +631,8 @@
             "hash": "d1c1af61fb3b5366e058d5c445e0ec4a79ac35780478733aade99f7fe3b03a18"
         },
         "getting-started/developer-tools/workbench.md": {
-            "date": "2026-10-14",
-            "hash": "4c21fe9cee4b08c8422f9b90686c4646474fdaa11c90863b445671e9416c934d"
+            "date": "2026-12-01",
+            "hash": "545a64291086c972fdfd808f2275a2b6760c7179ca5bf5f423d72f9058162170"
         },
         "getting-started/device-os/introduction-to-device-os.md": {
             "date": "2024-10-28",
@@ -643,8 +643,8 @@
             "hash": "4f6c0d93a3dd402078eaff079dbf2262adf03f1ca6a62e2696cc5757ba6b8924"
         },
         "getting-started/hardware/cellular-overview.md": {
-            "date": "2026-11-17",
-            "hash": "b428cdaa693aceb4181ecd7f81534ee755a13e5b30946b12aa45665a3fe6dc48"
+            "date": "2026-12-01",
+            "hash": "9f301ee25b6e4483d8f9548172f9e7257bbd372c10f1203298b1a2e132605b27"
         },
         "getting-started/hardware/hardware-overview.md": {
             "date": "2026-10-21",
@@ -907,8 +907,8 @@
             "hash": "5467d7f2eb2c89c12d32d04e24c92bf57ff698f413dfcee251700ced984a6c89"
         },
         "hardware/best-practices/watchdog-timers.md": {
-            "date": "2025-10-15",
-            "hash": "7133c1323ff99875b74f196cba61452c0d2fff22df897614187260642f9d4974"
+            "date": "2026-12-01",
+            "hash": "140453d73a658cc68f0db652fc53833bb1b20e98453c848639cf2149f6648bc4"
         },
         "hardware/b-series-som/b-series-som-flexibility.md": {
             "date": "2024-02-27",
@@ -923,16 +923,16 @@
             "hash": "8b9c0a383d0a23e8cec201d0cc62f82e97c902a354cd0fdccb5c62d59e677fea"
         },
         "hardware/certification/antenna.md": {
-            "date": "2026-11-20",
-            "hash": "f9d58ce13024d17d2540a83f0529a07b5e1f249bb168c1463cdae022090d6fec"
+            "date": "2026-12-01",
+            "hash": "af45a5965cc265b4854dcdb612530341bec551ec4b65522d5b93d5a1fb49fadf"
         },
         "hardware/certification/battery-certification.md": {
             "date": "2026-08-14",
             "hash": "33d8342e26f75987c556993b5acc058287bb1e5603dcef37aca60e8f881db7e6"
         },
         "hardware/certification/certification-documents.md": {
-            "date": "2026-11-17",
-            "hash": "06754ff6b156a7781e924abd2c149cec6fd976853f790e67836302fbcef52af6"
+            "date": "2026-12-01",
+            "hash": "14a90482f9df5318b5259477c702aea23f9d1407baaadb9779a2d0e8ad58a97e"
         },
         "hardware/certification/certification.md": {
             "date": "2024-06-14",
@@ -1031,8 +1031,8 @@
             "hash": "876a2b6f320e1eea1b46bef7534151c6788fd27e5e4ee47af5ea8a892ad50993"
         },
         "hardware/power/power-supply-guide.md": {
-            "date": "2026-11-17",
-            "hash": "39cb5711b643c95beef757c9ffc1f9dc8de8e0307ca278b4d6391cc8c7ac0bd4"
+            "date": "2026-12-01",
+            "hash": "b50b16caef03e8ec2209ecc1a3ed99e2a676ff9be9d9fd47087651c0d81bfc2b"
         },
         "hardware/power/vehicle-power.md": {
             "date": "2024-02-27",
@@ -1127,12 +1127,12 @@
             "hash": "065e92294779eae3e0fd747bfaacffd05e91e2d26ef24abe0cecfdf17938ddb8"
         },
         "reference/cloud-apis/api.md": {
-            "date": "2026-09-02",
-            "hash": "f070b32f03b56b00c5f5f65ffbe6a8f197a2247c15898dd6bc53a84c1a0ec460"
+            "date": "2026-12-01",
+            "hash": "b1dc91afda89cbef2b2ea08067b9eecd9d0332405a845069e570bde79fe7451b"
         },
         "reference/cloud-apis/authentication.md": {
-            "date": "2025-03-18",
-            "hash": "3c45086bd056826e4d9d4f10c1fdd0cf6f983ede0e45b116e6ae4f671e3c08f6"
+            "date": "2026-12-01",
+            "hash": "3a3c43eb3015ca75a8830fe69c651b2a9f622f5988bea5930649a529c51eeb51"
         },
         "reference/cloud-apis/calling-api-from-web-page.md": {
             "date": "2026-05-22",
@@ -1155,12 +1155,12 @@
             "hash": "40f46b9083bb58fd20e3e38ce3f0a00d7d6098f579d5d6962e2821d4e41e43e9"
         },
         "reference/cloud-apis/webhooks.md": {
-            "date": "2026-11-04",
-            "hash": "33e8767233b2ef16c005b9066be954adf1100a4e54dc5a7c544ac74a21df0790"
+            "date": "2026-12-01",
+            "hash": "a617858cb0be33200e549ff7aed99299641701a794fa2b4ddbc24cc2462e275e"
         },
         "reference/developer-tools/cli.md": {
-            "date": "2026-10-14",
-            "hash": "6525d007130d621f413156bc7a90fde21433089e8bdc81357d7284fa02063358"
+            "date": "2026-12-01",
+            "hash": "e6a585b94ef354334d2e94cd8544d65cca11ea7d394391903fe907e6cd3d3dc9"
         },
         "reference/developer-tools/jtag.md": {
             "date": "2024-11-06",
@@ -1263,8 +1263,8 @@
             "hash": "674193bc7e074c36d62a7b5d91b887dce1988ec7a98a5cd6c54826952eef3962"
         },
         "reference/device-os/bluetooth-le.md": {
-            "date": "2026-08-10",
-            "hash": "c01a13e675e69a3eb8cef79cd677919be9cb701fae6d138d8de73252d1fa2dfb"
+            "date": "2026-12-01",
+            "hash": "86af4309efe901231e8a2551b04145ee727c76112fbe0e3096bc5bed009ec8ab"
         },
         "reference/device-os/eeprom.md": {
             "date": "2025-10-15",
@@ -1275,8 +1275,8 @@
             "hash": "40d725a4f32e4ce93385a1d96b604c71580d26b5b7f76c5d438a0fa3790a7455"
         },
         "reference/device-os/firmware.md": {
-            "date": "2026-11-10",
-            "hash": "0b525752f4051e83b502355e9bb58d9df4268f87383c6f911c0328f096f4f38e"
+            "date": "2026-12-01",
+            "hash": "d3552a629c6f2dabafe110e2e3bbf9506b7be6558fd2ca301106c611bcf48ef5"
         },
         "reference/device-os/pin-info.md": {
             "date": "2022-05-18",
@@ -1459,16 +1459,16 @@
             "hash": "d938953475a26cb1dcbf81bb58e718857ce997bdffb6e513e16a3670b2b28377"
         },
         "reference/discontinued/software/firmware-core.md": {
-            "date": "2026-04-15",
-            "hash": "ac67071c56525d9bbff9c8b1f1d1d6067b5291c616f60a5c39694a5b755643aa"
+            "date": "2026-12-01",
+            "hash": "bb8c190c3be9a4ebb65bb73354e56367ad1a7ef44ca2ded96af2bf24b68d6b03"
         },
         "reference/discontinued/software/firmware-mesh.md": {
             "date": "2022-06-14",
             "hash": "c2a21a44fa7c834e9ce7618f9b0141166434edcbd5a0dcf50b48adb5d396f88f"
         },
         "reference/discontinued/software/firmware-xenon.md": {
-            "date": "2026-04-15",
-            "hash": "910845e084dd1d13377c9e536573ebfbb774cbb513b28e27e7631ac5df97072b"
+            "date": "2026-12-01",
+            "hash": "72170b2c881a9381e566d04d03b4fadb196fbf5c25735609fff5e63c78011370"
         },
         "reference/discontinued/software/windows.md": {
             "date": "2025-02-07",
@@ -8219,8 +8219,8 @@
             "date": "2023-11-08"
         },
         "getting-started/new.md": {
-            "hash": "1a1295d3cc975e28175bbc50c03e5b7ddba69c6d71da75d67b18659eb159bfb7",
-            "date": "2026-11-30"
+            "hash": "18cb419d91f30a4b5e87cc2357c929a27e33313814ceadaed1515626380f67ef",
+            "date": "2026-12-01"
         },
         "getting-started/cloud/logic.md": {
             "hash": "71a1026986a744d0446ae3a1156cbcb68840de48db731768ccedc6861c035c16",
@@ -8275,8 +8275,8 @@
             "date": "2026-11-10"
         },
         "getting-started/logic-ledger/logic.md": {
-            "hash": "39bd21715cf827097561481b2986689cc8c40cf3084040525f3e68888f741f97",
-            "date": "2026-11-09"
+            "hash": "9234260d1f16f8ccd3f53962e74308820b59ff4077425cd8588ecf4466dd4e5e",
+            "date": "2026-12-01"
         },
         "getting-started/logic-ledger/data-transformation.md": {
             "hash": "95468cd5b3e47cd95d8b3a0eca2c8648f5cb3736c0ff81b151b0abf9fb4fdf4a",

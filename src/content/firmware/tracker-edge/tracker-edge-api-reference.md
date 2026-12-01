@@ -7,6 +7,10 @@ description: Particle Tracker Edge Firmware Reference
 
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/tracker-edge-api-reference.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 One difference between the Tracker One and other Particle devices is that the Tracker One firmware can be used in three different ways:
 
 - Completely off-the-shelf. With its cloud-based configuration, you can use the firmware as-is with no modifications in some cases.

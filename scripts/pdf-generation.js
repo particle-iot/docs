@@ -149,7 +149,10 @@ function postRender(options) {
           contents: clone.contents.toString('utf8'),
           // Frontmatter `title:`, carried onto the clone along with the rest of the file's
           // metadata in preRender() - used for the PDF's footer, below.
-          title: clone.title || ''
+          title: clone.title || '',
+          // Optional frontmatter `pdf-filename:` overrides the output name (default is the .md basename),
+          // for pages whose basename isn't unique, such as firmware.md or cli.md.
+          pdfName: clone['pdf-filename'] || ''
         });
       }
     });
@@ -185,7 +188,7 @@ async function generatePdfs(candidates, files, options) {
 
   try {
     for (const candidate of candidates) {
-      const basename = path.basename(candidate.originalKey, '.md');
+      const basename = candidate.pdfName || path.basename(candidate.originalKey, '.md');
       const hash = crypto.createHash('md5').update(candidate.contents).digest('hex');
       const pdfPath = path.join(distribDir, basename + '.pdf');
       const assetKey = distribAssetPrefix + '/' + basename + '.pdf';

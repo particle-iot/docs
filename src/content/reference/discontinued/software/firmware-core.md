@@ -8,6 +8,10 @@ setdevice: Core
 Device OS API - {{device}}
 ==========
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/firmware-core.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 **This section is the Device OS API for the Spark Core only. The last version of Device OS that can be used with the Spark Core is 1.4.4.**
 
 ## Cloud Functions

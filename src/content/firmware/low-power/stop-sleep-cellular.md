@@ -5,6 +5,10 @@ columns: two
 ---
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/stop-sleep-cellular.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 This example illustrates:
 
 - Checking that the battery has sufficient capacity to connect
