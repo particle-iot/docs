@@ -21,6 +21,10 @@ When adding new items to this page:
 The header format must be exactly that because the search feature uses that to delimit entries, and determine the date of entries
 --}}
 
+### EPUB download 2026-12-01
+
+The [Device OS API reference](/reference/device-os/api/) and [Cloud API reference](/reference/cloud-apis/api/) now support downloading an EPUB file for eReaders.
+
 ### Downloadable PDFs 2026-12-01
 
 A number of long pages that you might want to read offline now have a Download PDF button at the top of the page.
