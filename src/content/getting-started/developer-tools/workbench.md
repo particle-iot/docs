@@ -4,9 +4,14 @@ title: Workbench
 columns: two
 layout: commonTwo.hbs
 description: Desktop IDE for programming Particle IoT devices for Windows, Mac OS, and Linux
+pdf-filename: workbench-guide
 ---
 
 # Particle Workbench
+
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/workbench-guide.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
 
 {{!-- Tutorials: See ch25556 --}}
 

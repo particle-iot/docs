@@ -5,6 +5,10 @@ columns: two
 ---
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/watchdog-timers.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 You can download the files associated with this app note [as a zip file](/assets/files/app-notes/AN023.zip).
 
 

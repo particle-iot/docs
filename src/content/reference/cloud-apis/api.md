@@ -1,6 +1,7 @@
 ---
 title: Cloud API reference
 layout: api.hbs
+pdf-filename: cloud-api-reference
 columns: three
 description: Control and manage Particle IoT devices from the Internet with a REST API
 ---
@@ -12,6 +13,10 @@ description: Control and manage Particle IoT devices from the Internet with a RE
 --}}
 
 # {{title}}
+
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/cloud-api-reference.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
 
 The Particle Device Cloud API is a [REST](http://en.wikipedia.org/wiki/Representational_State_Transfer) API.
 REST means a lot of things, but first and foremost it means that we use the URL in the way that it's intended:

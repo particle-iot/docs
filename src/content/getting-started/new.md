@@ -21,6 +21,10 @@ When adding new items to this page:
 The header format must be exactly that because the search feature uses that to delimit entries, and determine the date of entries
 --}}
 
+### Downloadable PDFs 2026-12-01
+
+A number of long pages that you might want to read offline now have a Download PDF button at the top of the page.
+
 ### Search carrier by name 2026-11-30
 
 The cellular carrier list now has a [search by name](/reference/cellular/cellular-carriers/?tab=ByName) feature. It shows all countries that have a carrier with a similar name.

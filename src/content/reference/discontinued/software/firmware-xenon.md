@@ -9,6 +9,10 @@ description: Reference manual for the C++ API used by user firmware running on P
 Device OS API - {{device}}
 ==========
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/firmware-xenon.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 **This section is the Device OS API for the Xenon only. The last version of Device OS that can be used with the Xenon is 1.5.x.**
 
 ## Cloud Functions

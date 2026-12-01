@@ -5,10 +5,15 @@ columns: three
 redirects: true
 description: Reference manual for the C++ API used by user firmware running on Particle IoT devices
 singlePage: true
+pdf-filename: device-os-api
 ---
 
 Device OS API
 ==========
+
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/device-os-api.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
 
 
 ## Introduction

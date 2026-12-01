@@ -2,9 +2,14 @@
 title: Authentication
 columns: two
 layout: commonTwo.hbs
+pdf-filename: cloud-authentication
 ---
 
 # Authentication
+
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/cloud-authentication.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
 
 ## Introduction
 

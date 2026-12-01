@@ -6,6 +6,10 @@ columns: two
 
 # Device claiming
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/device-claiming.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 *A long treatise on Particle device claiming*
 
 ## What is claiming?

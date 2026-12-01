@@ -105,7 +105,29 @@ var gitBranch;
 var pdfGenerationOptions = {
   patterns: [
     'reference/datasheets/**/*.md',
-    'reference/technical-advisory-notices/*.md'
+    'reference/technical-advisory-notices/*.md',
+    // Guides and references that suit offline reading. Set `pdf-filename:` in the frontmatter
+    // when the .md basename isn't unique, and add a {{downloadButton}} to the page.
+    'getting-started/logic-ledger/logic.md',
+    'getting-started/hardware/cellular-overview.md',
+    'getting-started/developer-tools/workbench.md',
+    'getting-started/cloud/ota-updates.md',
+    'getting-started/cloud/device-claiming.md',
+    'hardware/best-practices/watchdog-timers.md',
+    'hardware/certification/antenna.md',
+    'hardware/certification/certification-documents.md',
+    'hardware/power/power-supply-guide.md',
+    'firmware/low-power/*.md',
+    'firmware/tracker-edge/tracker-edge-api-reference.md',
+    'firmware/tracker-edge/monitor-edge-api-reference.md',
+    'reference/developer-tools/cli.md',
+    'reference/cloud-apis/api.md',
+    'reference/cloud-apis/webhooks.md',
+    'reference/cloud-apis/authentication.md',
+    'reference/device-os/firmware.md',
+    'reference/device-os/bluetooth-le.md',
+    'reference/discontinued/software/firmware-core.md',
+    'reference/discontinued/software/firmware-xenon.md'
   ],
   hashesFile: path.join(__dirname, 'pdf-generation/hashes.json'),
   distribDir: path.join(__dirname, '../src/assets/pdfs/datasheets'),
