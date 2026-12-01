@@ -1128,7 +1128,7 @@
         },
         "reference/cloud-apis/api.md": {
             "date": "2026-12-01",
-            "hash": "b1dc91afda89cbef2b2ea08067b9eecd9d0332405a845069e570bde79fe7451b"
+            "hash": "b774580bda3c9ca817124cc1eb194b0d4d8f642e893ca9f12e142db73f619d4a"
         },
         "reference/cloud-apis/authentication.md": {
             "date": "2026-12-01",
@@ -1276,7 +1276,7 @@
         },
         "reference/device-os/firmware.md": {
             "date": "2026-12-01",
-            "hash": "d3552a629c6f2dabafe110e2e3bbf9506b7be6558fd2ca301106c611bcf48ef5"
+            "hash": "b6d911dcbbec92301e703911232dbac82fcb35e83f889926070d28499b90a9e4"
         },
         "reference/device-os/pin-info.md": {
             "date": "2022-05-18",
@@ -1707,8 +1707,8 @@
             "hash": "ed780b4e568b801c4a3a076b2ddbc5db28e989cb1e5b5ff99d2f889e81e85269"
         },
         "reference/device-os/api/cloud-functions/overview-of-api-field-limits.md": {
-            "date": "2025-02-11",
-            "hash": "31f22a7f70c115f55147e4a41520ed5281a6955cb2d91903e416da5af994ad6a"
+            "date": "2026-12-01",
+            "hash": "c77b3ed66c58981d864a9b69b040a2bd95e08bf47c331f935ca3a2e27d89da52"
         },
         "reference/device-os/api/cloud-functions/particle-variable.md": {
             "date": "2026-05-08",
@@ -1779,8 +1779,8 @@
             "hash": "44e1122e0a5c21e9c3d733de6c55d2b9d750f784a9f15342f33bab63af35b1f1"
         },
         "reference/device-os/api/cloud-functions/particle-process.md": {
-            "date": "2024-10-15",
-            "hash": "97e69c5d78dabe1509ff59688ef59e32bf8b11d791c62e761819b3987c430500"
+            "date": "2026-12-01",
+            "hash": "5dbc82de52007a55c5dd0310b12dfe0ee51f0be0e3522abbb32c69857b18c5a5"
         },
         "reference/device-os/api/cloud-functions/particle-synctime.md": {
             "date": "2026-05-08",
@@ -1947,8 +1947,8 @@
             "hash": "b4567e4f11756d8d49e9e6891c7b469d89114a8401791ac48c210f0bf19c9276"
         },
         "reference/device-os/api/wifi/setcredentials.md": {
-            "date": "2025-12-01",
-            "hash": "9c503114fbb3540d7aa1d6eb9b3e7842d30c7ce8c91022105bd91c0e7a217683"
+            "date": "2026-12-01",
+            "hash": "84730e43e5f713fae35281b365518af5e23b1d7307480a7f02a5cbbfe5bdec22"
         },
         "reference/device-os/api/wifi/getcredentials.md": {
             "date": "2026-05-08",
@@ -2411,8 +2411,8 @@
             "hash": "989e51c02f8d961b83ff26b416341b9725b1005cc8a3ae46bee542ea3b825d79"
         },
         "reference/device-os/api/power-manager/power-manager.md": {
-            "date": "2026-07-20",
-            "hash": "2df69cf39d103a3ff3b6adc88e5627d52b271f33d49920a6b0cbe1cb03911c41"
+            "date": "2026-12-01",
+            "hash": "cfe5e7f7c915a952258b95ca8a70406018e58aedc236e785e4f102db1af24439"
         },
         "reference/device-os/api/power-manager/powersourcemaxcurrent.md": {
             "date": "2023-09-20",
@@ -2431,16 +2431,16 @@
             "hash": "7b703fe4a07173d9a3527623532cc6ba4abb64b5a6bc000c5cf0b509df7cfd0c"
         },
         "reference/device-os/api/power-manager/systempowerfeature.md": {
-            "date": "2026-07-20",
-            "hash": "8cb31989d7759efcd41dd0f1d8ebe78be6a591cbc6d8ea6c4809e5a327ba4fb0"
+            "date": "2026-12-01",
+            "hash": "a52600f48553bb9ce272c85859572ce09223c36b519c4a108fe94b373bced138"
         },
         "reference/device-os/api/power-manager/b-series-som.md": {
             "date": "2024-02-27",
             "hash": "8c4d10289798236f2269ed50188a577a4d0b6f67dad519de8885780675538095"
         },
         "reference/device-os/api/pmic-power-management-ic/pmic-power-management-ic.md": {
-            "date": "2026-07-20",
-            "hash": "0e0ace89afe566a19bdaea7f4f7437426aba6251378a054124e39a230127e0c8"
+            "date": "2026-12-01",
+            "hash": "313eeedbd65907ed5c00a8510d4cc3d169c4f23c413ce0e902058068b86ebd6e"
         },
         "reference/device-os/api/pmic-power-management-ic/pmic-constructor.md": {
             "date": "2023-09-20",
@@ -2455,12 +2455,12 @@
             "hash": "560e96aebf1d9cbdb2515f13367ad96ac14b97d353d48d7ba523cf9968218957"
         },
         "reference/device-os/api/pmic-power-management-ic/getsystemstatus.md": {
-            "date": "2026-07-20",
-            "hash": "40828afb23735595b3a85088e3822a802169e12a8898bad42f5b412c2c0949ce"
+            "date": "2026-12-01",
+            "hash": "35413ebd6e9f7af680a73883dde68bde17d39b0fc1558ee4dbb9ee15e0a40241"
         },
         "reference/device-os/api/pmic-power-management-ic/getfault.md": {
-            "date": "2026-07-20",
-            "hash": "d431c59164883a7a2c8648b1ae7ec8183975b43a54d6f082932cbb4298c1b770"
+            "date": "2026-12-01",
+            "hash": "e0035913f04d4f1d460914465b3c759da6392a2fbd90e936d064de5c66f45900"
         },
         "reference/device-os/api/pmic-power-management-ic/lock.md": {
             "date": "2023-09-20",
@@ -2471,40 +2471,40 @@
             "hash": "3bc49291b9b51e241964d1838e6ed7f4c60f8224c3f681324da85dd55b7e1eb0"
         },
         "reference/device-os/api/pmic-power-management-ic/input-source-control-register.md": {
-            "date": "2026-07-20",
-            "hash": "b53f53630e6fa551d0f67184a840e0e1ad0ee7217d946ecadc2dab321de9a0b7"
+            "date": "2026-12-01",
+            "hash": "f41cbe89b368c70d7674d948a2e5ee95ae518b29d61fc094d05bd781e5de8892"
         },
         "reference/device-os/api/pmic-power-management-ic/power-on-configuration-reg.md": {
             "date": "2026-07-20",
             "hash": "1dc96c97f23f26d2debf3aa5c3a1aaeb192d0cb4a712a0695101365050ef1ccc"
         },
         "reference/device-os/api/pmic-power-management-ic/charge-current-control-reg.md": {
-            "date": "2026-07-20",
-            "hash": "575405c1c2ead7f9fd9e2a135220704d8f38c8241ccce4f86a0ce78983c9fe62"
+            "date": "2026-12-01",
+            "hash": "ca4156129b0302e8b068b6db4e44ad9f968bc7c2d7cef3582d53629a982daa18"
         },
         "reference/device-os/api/pmic-power-management-ic/precharge-termination-current-control-reg.md": {
             "date": "2026-07-20",
             "hash": "db1c6f0b3416380486c9222df46a222928367e4556b4dce7b3e05f9a0de53107"
         },
         "reference/device-os/api/pmic-power-management-ic/charge-voltage-control-reg.md": {
-            "date": "2026-07-20",
-            "hash": "62f15b739312838ea98019bd4cae493d9cc6f458dec4ae87b79ea7c7ed3010fb"
+            "date": "2026-12-01",
+            "hash": "1d7add931dd3f5627b83bea0ec84507e32e30920a1a7c5cc66bb81a5ea8426ab"
         },
         "reference/device-os/api/pmic-power-management-ic/charge-timer-control-reg.md": {
-            "date": "2026-07-20",
-            "hash": "7e0c4e1cfeff4dac76fcb828ae53e074a2556325764c5f9f92b2f44c51da4b89"
+            "date": "2026-12-01",
+            "hash": "37fa3206a6bb2a11e9a97aca7c3a295d890076cd1c51f0d239a4a0027a4e2d2a"
         },
         "reference/device-os/api/pmic-power-management-ic/thermal-regulation-control-reg.md": {
             "date": "2026-07-20",
             "hash": "7aa3f6ed2df72192a3dfbf1eb52d3cb7d5b90ac175c1db3ba402b80cc2a4d66c"
         },
         "reference/device-os/api/pmic-power-management-ic/misc-operation-control-reg.md": {
-            "date": "2026-07-20",
-            "hash": "1ed89a5d245546c52fd74a8c140a1a03984df9aa694073863bce2fedd0e2c101"
+            "date": "2026-12-01",
+            "hash": "276c56e3cda9e4265807969159054f3bbe3429ba8b1d2995f6440ec859ce71ca"
         },
         "reference/device-os/api/pmic-power-management-ic/system-status-register.md": {
-            "date": "2026-07-20",
-            "hash": "09b4ee6823a5f47b8b84a5d86a9f88f83d5dba0e7e253e1fde270c912875d803"
+            "date": "2026-12-01",
+            "hash": "f1affc3cf7228a344d3b390974bc3cd4b0754aa6846d55276687cdae212ee30b"
         },
         "reference/device-os/api/serial/serial.md": {
             "date": "2026-03-19",
@@ -2811,8 +2811,8 @@
             "hash": "672155c2876978ed2f5aa26bc0491f270b798c3737e28786d18bd03ec0cf89af"
         },
         "reference/device-os/api/wire-i2c/read.md": {
-            "date": "2026-05-08",
-            "hash": "8daca79231fbffc8f2ea05db876dcf2aee45785119738616ac7d25fe589ec5e0"
+            "date": "2026-12-01",
+            "hash": "da39eedf9fe35989b0ce6934b6982f8a06b5b2154d3b7d981ec6314e64d48932"
         },
         "reference/device-os/api/wire-i2c/peek.md": {
             "date": "2026-05-08",
@@ -3467,8 +3467,8 @@
             "hash": "28c0518fa7e2d5be911a4cd734fb4a556e9c7d3ba51c0f7620d6d7cccfd35f42"
         },
         "reference/device-os/api/watchdog-application/watchdog-application.md": {
-            "date": "2024-11-01",
-            "hash": "b5bb3f6c4eea66ee979d0e04f5796679825b6ffc8fb8224e96f60ef133bcb742"
+            "date": "2026-12-01",
+            "hash": "a4c0f8b6e176c46907d28aa7903e5ed4aed087dba9f498a5d9b1273114cd6626"
         },
         "reference/device-os/api/math/math.md": {
             "date": "2023-09-20",
@@ -3555,8 +3555,8 @@
             "hash": "79c22576948eea6e9114a7ab8b49eccbb8e8a0a059e2c5bbc5f235ff472fc9c2"
         },
         "reference/device-os/api/retained-memory/retained-memory.md": {
-            "date": "2026-10-14",
-            "hash": "2b13f5eee8c726c0408378a265f62c08d9de03b1f1930c86fc7b7b3cbf9e1275"
+            "date": "2026-12-01",
+            "hash": "d94d4e9111305864c16a41d636c3a448772ad862e86d77029b32d49de29048f8"
         },
         "reference/device-os/api/retained-memory/storing-data-in-backup-ram-sram.md": {
             "date": "2023-09-20",
@@ -3575,12 +3575,12 @@
             "hash": "e8cb8dc1f787bc21e789da91382167bdf9db1009c3bb21cff48b456399d89ec1"
         },
         "reference/device-os/api/persistent-settings/persistent-settings.md": {
-            "date": "2023-09-20",
-            "hash": "151d97aa8da525f7c43a7bf000be7fa451471b68718235213acdf44f5cb0254f"
+            "date": "2026-12-01",
+            "hash": "29b1c066dd4e8b5b103b42f75a02d5c2ddc803f2affc068e48c4a66fcbaa1e74"
         },
         "reference/device-os/api/macros/startup.md": {
-            "date": "2026-03-19",
-            "hash": "8f37db7784d54a78279a0b5319e4a124bc43dd38aa3d3d5eeb48738c608a83a5"
+            "date": "2026-12-01",
+            "hash": "77a112f137132168a3563fd262611be1c1d907436c2c323772cbd391af25b708"
         },
         "reference/device-os/api/macros/product_version.md": {
             "date": "2023-09-20",
@@ -3687,8 +3687,8 @@
             "hash": "81ef9003e1f36030ebd256525033f52a64a8c162e306c5c084b48320155d04c9"
         },
         "reference/device-os/api/system-events/system-events-overview.md": {
-            "date": "2024-09-20",
-            "hash": "49d4352a24abbcd8d7eab281ff59e6873ab0ac4c3fd59cfafb5744c9e115ce84"
+            "date": "2026-12-01",
+            "hash": "95072618f9ba82fcb7c7c52f5a1a406fc6bf9e9addbd47226ecba3db17721b79"
         },
         "reference/device-os/api/system-events/system-events-reference.md": {
             "date": "2024-04-20",
@@ -3831,8 +3831,8 @@
             "hash": "5d6684599303d34aaf264c3bf49f9f4e222438a9cff076803c465a89b76955e1"
         },
         "reference/device-os/api/system-calls/backupramsync.md": {
-            "date": "2026-10-14",
-            "hash": "e6cec09114283e67aa64917167e5e0723c107837398edd75a2109870b2f9ea3c"
+            "date": "2026-12-01",
+            "hash": "b402cc3fd9d2d1d8ec2f4e583519953ef685005c0eddb9bf4cd6796b3dbbde0a"
         },
         "reference/device-os/api/system-calls/system-config-set.md": {
             "date": "2026-05-08",
@@ -8503,8 +8503,8 @@
             "date": "2024-04-30"
         },
         "reference/device-os/api/threading/thread-class-threading.md": {
-            "hash": "42193b17091e1b955ca613f07ddf3a88ee91f6a4bea9f67160cc168e158d463b",
-            "date": "2026-05-08"
+            "hash": "69e375dc966e23a7a827cf8b3a848e520f52dccf390031a2d9605f4928aeddaf",
+            "date": "2026-12-01"
         },
         "reference/device-os/api/threading/thread-dispose-threading.md": {
             "hash": "5d1a232dc254ba2c6565b2c760a6b7024a2f459c0388425459afaa183959de5e",
@@ -8531,12 +8531,12 @@
             "date": "2026-05-22"
         },
         "reference/device-os/api/threading/locking-threading.md": {
-            "hash": "9a4e5b691fc4cd0238dd4ee47c6fa81b09a543a829c037762e67141a299d15df",
-            "date": "2024-04-26"
+            "hash": "a0ebbe47d14b4f20471f18a0a736d46f5caf07010c2a2224a8c6404dd38e42e1",
+            "date": "2026-12-01"
         },
         "reference/device-os/api/threading/serial-debugging-threading.md": {
-            "hash": "581029af72cb107ee963ea87384254574d30ca93ed530e64e4c70c27a962efd3",
-            "date": "2024-04-26"
+            "hash": "7b05148317b4e5ff354f5dff02c313cdbd2230c0bb73907581223d4918c44553",
+            "date": "2026-12-01"
         },
         "firmware/software-design/callback-functions.md": {
             "hash": "621a9157d79c905342ef37efbe2f6f720a1d9b6502964976c3b8c6a394f5edfc",
@@ -8679,8 +8679,8 @@
             "date": "2026-05-04"
         },
         "reference/device-os/api/variant/constructor-variant-class.md": {
-            "hash": "438759fee7f7db31c828e373f1e5755e63daeb48870165055d92fc706f737337",
-            "date": "2026-05-04"
+            "hash": "7dfb0f4f0150e62169d2201f28682c40193f64bffba8492b4c2302b031571fd8",
+            "date": "2026-12-01"
         },
         "reference/device-os/api/variant/value-variant-class.md": {
             "hash": "ac5d80a0e6c40685abd868aca0bf4c49a7e78c94fe215312bd37a26236fe5879",
@@ -9287,28 +9287,28 @@
             "date": "2024-10-04"
         },
         "reference/device-os/api/variant/tobuffer-variant-class.md": {
-            "hash": "432d3024e9cec2a428c99dc8f4fb1e867180a8b242fbaa06c4aa070898d75f0d",
-            "date": "2026-05-04"
+            "hash": "c8bc637d16c83d009e5d9f8da5623607d7b0171fe1dc5e5fdb95cf23c44c1ad4",
+            "date": "2026-12-01"
         },
         "reference/device-os/api/variant/asbuffer-variant-class.md": {
-            "hash": "1e429bf0d62d757bf6d75752e2f0de78dca410bc959fcfc74ac8a5b471fb6ede",
-            "date": "2026-05-04"
+            "hash": "d3f1dd6647a2da0e769e6863648a314cbed283e9283c748339cfee41b56cce1c",
+            "date": "2026-12-01"
         },
         "reference/device-os/api/publish/publish.md": {
             "hash": "529481021c3eea48a165c92a1b6967dfd14c52dd6eef03e2ad700d9942c62cef",
             "date": "2024-10-04"
         },
         "reference/device-os/api/publish/limits-publish.md": {
-            "hash": "289b0b2128ce0856cc34b0cf267de285bfe9d67ccd68aa7a5ad78c2f093789c8",
-            "date": "2025-02-11"
+            "hash": "005efba0d3122ed474d3e48ab0f5e158c2dfd8ee12cdb8dd589e9f618233adbe",
+            "date": "2026-12-01"
         },
         "reference/device-os/api/publish/typed-publish-publish.md": {
             "hash": "015bdbcf2aea677cf600b9796a1a0e3de399f1801699a46ca35b7e2ac8f7833f",
             "date": "2025-02-03"
         },
         "reference/device-os/api/publish/particle-publish-publish.md": {
-            "hash": "cd5d65b412455a66e813dc1de13ffbce028073bf49231e31dd51becb1aa11f2e",
-            "date": "2026-05-08"
+            "hash": "6d36b196a245986ea71853b1b14994c2161c1615ed83facddaf401abe93736c0",
+            "date": "2026-12-01"
         },
         "reference/device-os/api/publish/name-particle-publish-publish.md": {
             "hash": "60ee919159fcc7297aa17e722177bff8f070680ac980604ef088f21bd7b6e39e",
@@ -9331,8 +9331,8 @@
             "date": "2024-10-04"
         },
         "reference/device-os/api/publish/particle-publish-classic-api-publish.md": {
-            "hash": "6bbff5edede85e879d27372a2c69cbedbb9e107e955cd1916751f05c6ced9ac8",
-            "date": "2026-05-08"
+            "hash": "f082e399a306963bba49e8bad21a90ec0f9cc80791b30450dee1b321aa17ca13",
+            "date": "2026-12-01"
         },
         "reference/device-os/api/subscribe/subscribe.md": {
             "hash": "64708ab47cc0195a9de85b766735ccd9609dace3165b3289cddc7ef4196786de",
@@ -9955,8 +9955,8 @@
             "date": "2026-02-23"
         },
         "reference/device-os/api/control-requests/control-requests.md": {
-            "hash": "4dc35ad9c3848d243a72b946a5dd63aacb12f274c186dc625017036faedf9610",
-            "date": "2026-02-23"
+            "hash": "f36ae29f30111ddc975b8125b941a549de6ca2003fab6c286372fa0d90900cec",
+            "date": "2026-12-01"
         },
         "reference/device-os/api/control-requests/ctrl_request_custom_handler-control-requests.md": {
             "hash": "9a28d01f49fe7ec9535eba52bc60410cb6c460a4a55aa1d3167e73458f786a71",
@@ -10023,8 +10023,8 @@
             "date": "2026-05-28"
         },
         "reference/device-os/api/wifi/getcountrycode-wifi.md": {
-            "hash": "c40dc6191cb27f132c368a41f0a324a1751ccd84f9cfb6d9b21a20d5c8fc7f04",
-            "date": "2026-05-27"
+            "hash": "e595b7d2fc35a8eec36772582fdd09c855d963e70396ad141880e4268a7597a5",
+            "date": "2026-12-01"
         },
         "tools/developer-tools/wifi-country.md": {
             "hash": "c2d624292365e0ffbe2f4572e34bba5003198f8fa81e997f5f745a52130b9aa3",
@@ -10043,16 +10043,16 @@
             "date": "2026-07-08"
         },
         "reference/device-os/api/power-manager/power-manager-environment-variables.md": {
-            "hash": "41e3861f3e1216d1581cff7e9298f3bc6081059c02ffe73d47e1f935939f0d64",
-            "date": "2026-07-20"
+            "hash": "beb216267dc9248bc276484c10db66d5f300207dbe157ec11af4cd5e194e0fec",
+            "date": "2026-12-01"
         },
         "reference/device-os/api/serial/readbytes.md": {
             "hash": "714cddea02f8795344b67bc835d4a987c6fc94fe33ae21ffd06986bfec098727",
             "date": "2026-07-18"
         },
         "reference/device-os/api/pmic-power-management-ic/fault-register.md": {
-            "hash": "97a2d823940d613f8e211d78f9feea6e9763e73ce5d5095b6f4a2ce0f1fa5c6f",
-            "date": "2026-07-20"
+            "hash": "03df7c4cd1b5754369f7dee8a3867cfd7076f7cf7acfc459415e75091c14fcee",
+            "date": "2026-12-01"
         },
         "reference/datasheets/m-series/m635e-datasheet.md": {
             "hash": "1d8c928e4c6f3cd97c74532b5b71e6b8e457ae8c04fa0ab377f2492ede4092fb",

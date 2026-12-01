@@ -1,6 +1,9 @@
 // Insert a download button
 // Usage:
 // {{downloadButton url="/assets/pdfs/datasheets/argon-datasheet.pdf"}}
+//
+// Optional epubUrl adds a second "Download EPUB" button next to the first:
+// {{downloadButton url="/assets/pdfs/datasheets/device-os-api.pdf" epubUrl="/assets/pdfs/datasheets/device-os-api.epub"}}
 var Handlebars = require('handlebars');
 module.exports = function(context) {
 	var html = '';
@@ -28,7 +31,13 @@ module.exports = function(context) {
 		html += '" style="' + context.hash.style;
 	}
 	
-	html += '">' + title + '</a></div><p>'
+	html += '">' + title + '</a>';
+	
+	if (context.hash.epubUrl) {
+		html += ' <a href="' + context.hash.epubUrl + '" class="button downloadButton">Download EPUB</a>';
+	}
+	
+	html += '</div><p>'
 	
 	if (context.hash.style) {
 		html += 'style="' + context.hash.style + '" ';

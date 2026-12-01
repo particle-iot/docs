@@ -81,3 +81,33 @@ The stylesheet for the PDF pages is `styles/datasheets.less` in this directory (
 Generated PDFs are written to `src/assets/pdfs/datasheets/<name>.pdf`, named after the datasheet's
 Markdown filename (not its full path), matching the URLs already hard-coded via `downloadButton`
 in datasheet content.
+
+## Filenames for non-datasheet pages
+
+Output files are named after the Markdown filename, which isn't unique across the site (there is
+more than one `firmware.md` and `cli.md`, for example). Set `pdf-filename:` in a page's
+frontmatter to choose the output name, for example `pdf-filename: device-os-api` produces
+`device-os-api.pdf`.
+
+## EPUB
+
+Long reference pages can also be built as an EPUB 3 by adding `epub: true` to the frontmatter of
+a page that is already in `pdfGenerationOptions.patterns`. The EPUB is built from the same
+rendered Markdown as the PDF (so `{{#unless pdf-generation}}` applies to it as well) by
+`epub.js` in this directory, and is written next to the PDF as `<name>.epub`. It has no external
+dependencies beyond npm packages already used by the site (`marked`, `cheerio`, `jszip`).
+
+- Each level 2 heading (`##`) becomes a chapter, and level 3 headings are nested in the table of
+  contents. Images under `/assets/` are embedded; other images are skipped.
+- In-page links are rewritten to point at the right chapter, and site-relative links point at
+  https://docs.particle.io. The build logs a warning if any in-page links or images can't be
+  resolved.
+- Add a button with `epubUrl`, which shows "Download EPUB" next to "Download PDF":
+
+```
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/device-os-api.pdf" epubUrl="/assets/pdfs/datasheets/device-os-api.epub"}}
+{{/unless}} {{!-- pdf-generation --}}
+```
+
+Currently used by `reference/device-os/firmware.md` and `reference/cloud-apis/api.md`.

@@ -46,6 +46,7 @@ const less = require('less');
 const postcss = require('postcss');
 const autoprefixer = require('autoprefixer');
 const marked = require('marked');
+const epub = require('./pdf-generation/epub.js');
 
 // Marks the flag set on a cloned file's metadata, and checked by content authors via
 // {{#unless pdf-generation}}...{{/unless}} to hide web-only sections from the PDF.
@@ -152,7 +153,9 @@ function postRender(options) {
           title: clone.title || '',
           // Optional frontmatter `pdf-filename:` overrides the output name (default is the .md basename),
           // for pages whose basename isn't unique, such as firmware.md or cli.md.
-          pdfName: clone['pdf-filename'] || ''
+          pdfName: clone['pdf-filename'] || '',
+          // Optional frontmatter `epub: true` also builds an EPUB (see pdf-generation/epub.js).
+          epub: clone.epub === true || clone.epub === 'true'
         });
       }
     });
@@ -193,7 +196,10 @@ async function generatePdfs(candidates, files, options) {
       const pdfPath = path.join(distribDir, basename + '.pdf');
       const assetKey = distribAssetPrefix + '/' + basename + '.pdf';
 
-      if (existingHashes[candidate.originalKey] === hash && fs.existsSync(pdfPath)) {
+      const epubPath = path.join(distribDir, basename + '.epub');
+      const epubAssetKey = distribAssetPrefix + '/' + basename + '.epub';
+
+      if (existingHashes[candidate.originalKey] === hash && fs.existsSync(pdfPath) && (!candidate.epub || fs.existsSync(epubPath))) {
         newHashes[candidate.originalKey] = hash;
         unchanged++;
         continue;
@@ -233,6 +239,25 @@ async function generatePdfs(candidates, files, options) {
           mode: '0644',
           stats: fs.statSync(pdfPath)
         };
+
+        if (candidate.epub) {
+          console.log('pdf-generation: generating ' + basename + '.epub');
+          const result = await epub.buildEpub(candidate.contents, {
+            title: candidate.title || basename,
+            identifier: 'urn:particle:docs:' + basename,
+            assetsDir: options.assetsDir
+          });
+          if (result.brokenLinks || result.missingImages) {
+            console.warn('pdf-generation: ' + basename + '.epub: ' + result.brokenLinks + ' broken in-page links removed, '
+              + result.missingImages + ' images skipped');
+          }
+          fs.writeFileSync(epubPath, result.buffer);
+          files[epubAssetKey] = {
+            contents: result.buffer,
+            mode: '0644',
+            stats: fs.statSync(epubPath)
+          };
+        }
 
         newHashes[candidate.originalKey] = hash;
         generated++;

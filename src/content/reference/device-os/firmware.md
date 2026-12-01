@@ -6,13 +6,14 @@ redirects: true
 description: Reference manual for the C++ API used by user firmware running on Particle IoT devices
 singlePage: true
 pdf-filename: device-os-api
+epub: true
 ---
 
 Device OS API
 ==========
 
 {{#unless pdf-generation}}
-{{downloadButton url="/assets/pdfs/datasheets/device-os-api.pdf"}}
+{{downloadButton url="/assets/pdfs/datasheets/device-os-api.pdf" epubUrl="/assets/pdfs/datasheets/device-os-api.epub"}}
 {{/unless}} {{!-- pdf-generation --}}
 
 
@@ -84,7 +85,7 @@ It is also available [as a single large document](/reference/device-os/firmware/
 - <sup>2</sup>On Gen 2 devices (Photon, P1, Electron, E-Series), the limit is 864 characters.
 - <sup>3</sup>On the P2, Photon 2, and Gen 3 devices (Argon, Boron, B-Series SoM, Tracker SoM, and E404X) the limit is 1024 characters.
 - The 0.8.0 - 2.x column includes all 2.x LTS versions. Higher limits will not be back-ported to 2.x LTS.
-- <sup>4</sup>Large events require Device OS 6.3.0 or later and using the [CloudEvent](/reference/device-os/api/cloudevent/) API.
+- <sup>4</sup>Large events require Device OS 6.3.0 or later and using the [CloudEvent](#cloudevent) API.
 
 
 
@@ -97,7 +98,7 @@ Instead of hardcoding these values, you should use these definitions:
 - `particle::protocol::MAX_EVENT_NAME_LENGTH`
 - `particle::protocol::MAX_EVENT_DATA_LENGTH`
 
-Additionally, some older Boron and B-Series SoM with a SARA-R410M-02B modem (LTE Cat M1) may have a limit of 782 bytes instead of 1024 bytes, see [Particle.maxEventDataSize()](/reference/device-os/api/cloud-functions/particle-maxeventdatasize/) for more information.
+Additionally, some older Boron and B-Series SoM with a SARA-R410M-02B modem (LTE Cat M1) may have a limit of 782 bytes instead of 1024 bytes, see [Particle.maxEventDataSize()](#particle-maxeventdatasize-) for more information.
 
 ### Particle.variable()
 
@@ -1041,7 +1042,7 @@ A value set with `Particle.keepAlive()` takes effect the next time a cloud conne
 and processes any messages that have come in. It also sends keep-alive pings to the Cloud,
 so if it's not called frequently, the connection to the Cloud may be lost.
 
-It will also update the [ApplicationWatchdog](/reference/device-os/api/watchdog-application/watchdog-application/) timer using `ApplicationWatchdog::checkin()`.
+It will also update the [ApplicationWatchdog](#watchdog-application) timer using `ApplicationWatchdog::checkin()`.
 
 ### Particle.syncTime()
 
@@ -1306,7 +1307,7 @@ The size and contents of the event data vary depending on the version of Device 
 | < 0.8.0 | All | 255 UTF-8 characters | |
 
 
-- <sup>1</sup> Large event data and high publishing rate require using the [CloudEvent](/reference/device-os/api/cloudevent/) API.
+- <sup>1</sup> Large event data and high publishing rate require using the [CloudEvent](#cloudevent) API.
 
 ### Typed publish - Publish
 
@@ -1444,7 +1445,7 @@ by the cloud.
 In Example 3, you use the future which decouples the waiting and the getting results. This can be useful if you
 are using a finite state machine. See [Future](#future) for more information.
 
-Large event data and high publishing rate require using the [CloudEvent](/reference/device-os/api/cloudevent/) API, not the classic API.
+Large event data and high publishing rate require using the [CloudEvent](#cloudevent) API, not the classic API.
 
 
 ### Particle.publish (classic API) - Publish
@@ -1499,7 +1500,7 @@ Each publish uses one Data Operation from your monthly or yearly quota. This is 
 - It is possible that even if `Particle.publish` returns false, the event will still be received by the cloud later. This occurs because the 20-second timeout is reached, so false is returned, but the event is still buffered in Device OS and will be retransmitted if the reconnection to the cloud succeeds.
 {{!-- END shared-blurb --}}
  
-Large event data and high publishing rate require using the [CloudEvent](/reference/device-os/api/cloudevent/) API, not the classic API.
+Large event data and high publishing rate require using the [CloudEvent](#cloudevent) API, not the classic API.
 
 ---
 
@@ -3547,7 +3548,7 @@ int getCountryCode();
 
 If the return value is >= 0, then it is a `wlan_country_code_t`. If it is < 0, then an error has occurred retrieving the value.
 
-The country codes are listed in [WiFi.setCountryCode()](/reference/device-os/api/wifi/setcountrycode-wifi/).
+The country codes are listed in [WiFi.setCountryCode()](#setcountrycode-wifi-).
 
 ### listen()
 
@@ -3704,13 +3705,11 @@ WiFi.setCredentials("My_Router", "wepistheworst", WEP);
 
 When used with hidden or offline networks, the security cipher is also required. This is only supported on the Photon and P1. 
 
-{{!-- BEGIN shared-blurb 424858c5-b26c-4c39-9df8-221e235b3958 --}}
 Wi-fi networks with a hidden SSID are supported on the P2, Photon 2, and M-SoM when using Device OS 5.5.0 and later. You must use the 
-overload that takes a [WiFiCredentials class](/reference/device-os/api/wifi/wificredentials-class/), and use the `setHidden()` method to enable the use of the hidden network
+overload that takes a [WiFiCredentials class](#wificredentials-class), and use the `setHidden()` method to enable the use of the hidden network
 support for that SSID.
 
 Hidden Wi-Fi networks are not supported on the Argon.
-{{!-- END shared-blurb --}}
 
 ```cpp
 
@@ -9008,7 +9007,7 @@ For full sample code sample code for logging power settings to USB serial debug,
 To set the Power Manager configuration, create a `SystemPowerConfiguration` object and use the methods below to adjust the settings:
 
 {{note op="start" type="note"}}
-The Power Manager API is the recommended way to configure charging and input power settings. It's a small, curated subset of the settings available on the underlying [`PMIC`](/reference/device-os/api/pmic-power-management-ic/pmic-power-management-ic/) (bq24195) class, below. The Power Manager settings are re-applied to the PMIC at boot and whenever `System.setPowerConfiguration()` is called, so directly changing a PMIC register that also has a Power Manager equivalent will be overwritten the next time the Power Manager runs. See the note at the top of the [PMIC](/reference/device-os/api/pmic-power-management-ic/pmic-power-management-ic/) section, below, for more information.
+The Power Manager API is the recommended way to configure charging and input power settings. It's a small, curated subset of the settings available on the underlying [`PMIC`](#pmic-power-management-ic-) (bq24195) class, below. The Power Manager settings are re-applied to the PMIC at boot and whenever `System.setPowerConfiguration()` is called, so directly changing a PMIC register that also has a Power Manager equivalent will be overwritten the next time the Power Manager runs. See the note at the top of the [PMIC](#pmic-power-management-ic-) section, below, for more information.
 {{note op="end"}}
 
 ---
@@ -9040,7 +9039,7 @@ When powering by a USB power adapter that implements DPDM (USB current limit dis
 
 The default is 900 mA.
 
-This sets the input current limit (`IINLIM`) bits in the PMIC input source control register. See [`PMIC::setInputCurrentLimit()`](/reference/device-os/api/pmic-power-management-ic/input-source-control-register/#setinputcurrentlimit-) and [`PMIC::getInputCurrentLimit()`](/reference/device-os/api/pmic-power-management-ic/input-source-control-register/#getinputcurrentlimit-) for the equivalent low-level PMIC methods.
+This sets the input current limit (`IINLIM`) bits in the PMIC input source control register. See [`PMIC::setInputCurrentLimit()`](#setinputcurrentlimit-) and [`PMIC::getInputCurrentLimit()`](#getinputcurrentlimit-) for the equivalent low-level PMIC methods.
 
 ```cpp
 // PROTOTYPES
@@ -9057,7 +9056,7 @@ Set minimum voltage required for VIN to be used. This applies only when powered 
 
 The default is 3880 (3.88 volts).
 
-This sets the input voltage limit (`VINDPM`) bits in the PMIC input source control register. See [`PMIC::setInputVoltageLimit()`](/reference/device-os/api/pmic-power-management-ic/input-source-control-register/#setinputvoltagelimit-) and [`PMIC::getInputVoltageLimit()`](/reference/device-os/api/pmic-power-management-ic/input-source-control-register/#getinputvoltagelimit-) for the equivalent low-level PMIC methods.
+This sets the input voltage limit (`VINDPM`) bits in the PMIC input source control register. See [`PMIC::setInputVoltageLimit()`](#setinputvoltagelimit-) and [`PMIC::getInputVoltageLimit()`](#getinputvoltagelimit-) for the equivalent low-level PMIC methods.
 
 ```cpp
 // PROTOTYPES
@@ -9074,7 +9073,7 @@ Sets the battery charge current. The actual charge current is the lesser of powe
 
 The default is 896 mA.
 
-This sets the fast charge current limit (`ICHG`) bits in the PMIC charge current control register. See [`PMIC::setChargeCurrent()`](/reference/device-os/api/pmic-power-management-ic/charge-current-control-reg/#setchargecurrent-) and [`PMIC::getChargeCurrentValue()`](/reference/device-os/api/pmic-power-management-ic/charge-current-control-reg/#getchargecurrentvalue-) for the equivalent low-level PMIC methods.
+This sets the fast charge current limit (`ICHG`) bits in the PMIC charge current control register. See [`PMIC::setChargeCurrent()`](#setchargecurrent-) and [`PMIC::getChargeCurrentValue()`](#getchargecurrentvalue-) for the equivalent low-level PMIC methods.
 
 ```cpp
 // PROTOTYPES
@@ -9090,7 +9089,7 @@ Sets the battery charge termination voltage. The value is in millivolts or 1000t
 
 The default is 4112 (4.112V).
 
-This sets the charge voltage limit (`VREG`) bits in the PMIC charge voltage control register. See [`PMIC::setChargeVoltage()`](/reference/device-os/api/pmic-power-management-ic/charge-voltage-control-reg/#setchargevoltage-) and [`PMIC::getChargeVoltageValue()`](/reference/device-os/api/pmic-power-management-ic/charge-voltage-control-reg/#getchargevoltagevalue-) for the equivalent low-level PMIC methods.
+This sets the charge voltage limit (`VREG`) bits in the PMIC charge voltage control register. See [`PMIC::setChargeVoltage()`](#setchargevoltage-) and [`PMIC::getChargeVoltageValue()`](#getchargevoltagevalue-) for the equivalent low-level PMIC methods.
 
 ```cpp
 // PROTOTYPES
@@ -9207,7 +9206,7 @@ For full sample code sample code for logging power settings to USB serial debug,
 
 For devices with an external PMIC and Fuel Gauge like the B-Series SoM, enables detection of the bq24195 PMIC connected by I2C to the primary I2C interface (Wire). Since this requires the use of I2C, you should not use pins D0 and D1 for GPIO when using PMIC_DETECTION.
 
-This feature controls whether the system probes for and initializes the PMIC at boot; it corresponds to whether [`PMIC::begin()`](/reference/device-os/api/pmic-power-management-ic/begin/) succeeds and [`PMIC::getVersion()`](/reference/device-os/api/pmic-power-management-ic/getversion/) returns a valid part revision.
+This feature controls whether the system probes for and initializes the PMIC at boot; it corresponds to whether [`PMIC::begin()`](#begin-) succeeds and [`PMIC::getVersion()`](#getversion--1) returns a valid part revision.
 
 #### SystemPowerFeature::USE_VIN_SETTINGS_WITH_USB_HOST
 
@@ -9227,7 +9226,7 @@ Disables LiPo battery charging. This may be useful if:
 - You are using a non-rechargeable battery
 - You are powering the device from a power supply connected to the Li+ pin instead of VIN
 
-This is equivalent to calling [`PMIC::disableCharging()`](/reference/device-os/api/pmic-power-management-ic/power-on-configuration-reg/#disablecharging-) directly, except that it is persistent and is reapplied every time the Power Manager initializes, whereas a direct `PMIC::disableCharging()` call only lasts until the next time the Power Manager runs (for example, at the next reset).
+This is equivalent to calling [`PMIC::disableCharging()`](#disablecharging-) directly, except that it is persistent and is reapplied every time the Power Manager initializes, whereas a direct `PMIC::disableCharging()` call only lasts until the next time the Power Manager runs (for example, at the next reset).
 
 
 #### SystemPowerFeature::DISABLE
@@ -9237,7 +9236,7 @@ This is equivalent to calling [`PMIC::disableCharging()`](/reference/device-os/a
 Disables the system power management features. If you set this mode you must manually set the values in the PMIC directly.
 
 {{note op="start" type="warning"}}
-With this feature set, Device OS no longer applies any `SystemPowerConfiguration` settings or reconfigures the PMIC. All other Power Manager settings in this configuration (`powerSourceMaxCurrent`, `batteryChargeCurrent`, etc.) are ignored, and you are responsible for initializing and maintaining every PMIC setting yourself using the [`PMIC`](/reference/device-os/api/pmic-power-management-ic/pmic-power-management-ic/) class, including resetting the I2C watchdog timer if it is enabled. This is rarely necessary; most use cases are better served by leaving the Power Manager enabled and only setting the specific features (like `DISABLE_CHARGING`) that you need.
+With this feature set, Device OS no longer applies any `SystemPowerConfiguration` settings or reconfigures the PMIC. All other Power Manager settings in this configuration (`powerSourceMaxCurrent`, `batteryChargeCurrent`, etc.) are ignored, and you are responsible for initializing and maintaining every PMIC setting yourself using the [`PMIC`](#pmic-power-management-ic-) class, including resetting the I2C watchdog timer if it is enabled. This is rarely necessary; most use cases are better served by leaving the Power Manager enabled and only setting the specific features (like `DISABLE_CHARGING`) that you need.
 {{note op="end"}}
 
 ```cpp
@@ -9312,8 +9311,8 @@ void setup() {
 
 On devices with a bq24195 PMIC (M-SoM, Muon, Boron, B-Series SoM, Tracker SoM, Electron, and E-Series), the input current limit and battery charge current can be overridden using environment variables, without changing your firmware:
 
-- `PARTICLE_PMIC_INPUT_CURRENT`: overrides [`powerSourceMaxCurrent()`](/reference/device-os/api/power-manager/powersourcemaxcurrent-systempowerconfiguration/), in mA. Valid range: 500 to 1500. This is the same setting as [`PMIC::setInputCurrentLimit()`](/reference/device-os/api/pmic-power-management-ic/input-source-control-register/#setinputcurrentlimit-).
-- `PARTICLE_PMIC_CHARGE_CURRENT`: overrides [`batteryChargeCurrent()`](/reference/device-os/api/power-manager/batterychargecurrent-systempowerconfiguration/), in mA. Valid range: 512 to 1500. This is the same setting as [`PMIC::setChargeCurrent()`](/reference/device-os/api/pmic-power-management-ic/charge-current-control-reg/#setchargecurrent-).
+- `PARTICLE_PMIC_INPUT_CURRENT`: overrides [`powerSourceMaxCurrent()`](#powersourcemaxcurrent-systempowerconfiguration), in mA. Valid range: 500 to 1500. This is the same setting as [`PMIC::setInputCurrentLimit()`](#setinputcurrentlimit-).
+- `PARTICLE_PMIC_CHARGE_CURRENT`: overrides [`batteryChargeCurrent()`](#batterychargecurrent-systempowerconfiguration), in mA. Valid range: 512 to 1500. This is the same setting as [`PMIC::setChargeCurrent()`](#setchargecurrent-).
 
 A value outside the valid range is ignored, and the value from `SystemPowerConfiguration` (or its default) is used instead. `PARTICLE_PMIC_CHARGE_CURRENT` is applied even if it's set higher than the effective input current limit; in that case the PMIC's VINDPM loop will throttle charging at runtime rather than the device enforcing the limit itself.
 
@@ -9340,15 +9339,15 @@ System.setPowerConfiguration(SystemPowerConfiguration());
 
 {{api name1="PMIC"}}
 
-The `PMIC` class provides direct, register-level access to the bq24195 (or bq24195L) Power Management IC used on devices with an external PMIC. It exposes every setting and status bit of the chip, including several that have no equivalent in the higher-level [Power Manager](/reference/device-os/api/power-manager/power-manager/) API, such as OTG (boost) mode, shipping mode (BATFET disable), the I2C watchdog timer, and individual fault flags.
+The `PMIC` class provides direct, register-level access to the bq24195 (or bq24195L) Power Management IC used on devices with an external PMIC. It exposes every setting and status bit of the chip, including several that have no equivalent in the higher-level [Power Manager](#power-manager) API, such as OTG (boost) mode, shipping mode (BATFET disable), the I2C watchdog timer, and individual fault flags.
 
 {{note op="start" type="warning"}}
-You should generally use the [Power Manager API](/reference/device-os/api/power-manager/power-manager/), to set input voltage limit, input current limit, charge current, and charge termination voltage, rather than setting these through the `PMIC` class directly.
+You should generally use the [Power Manager API](#power-manager), to set input voltage limit, input current limit, charge current, and charge termination voltage, rather than setting these through the `PMIC` class directly.
 
 The Power Manager re-applies its `SystemPowerConfiguration` settings to the PMIC at boot, and again whenever `System.setPowerConfiguration()` is called. Any setting you change directly with the `PMIC` class that overlaps with a Power Manager setting (see the "See also" links on each method below) will be silently overwritten the next time the Power Manager runs, typically on the next reset. Settings made directly on the PMIC that have no Power Manager equivalent (like `disableBATFET()` or `setWatchdog()`) are not persistent and must be reapplied by your firmware after every reset.
 {{note op="end"}}
 
-To find out the current power source (battery, VIN, USB), see [`System.powerSource()`](/reference/device-os/api/system-calls/powersource/). To find out if the battery is charging, discharging, disconnected, etc., see [`System.batteryState()`](/reference/device-os/api/system-calls/batterystate/).
+To find out the current power source (battery, VIN, USB), see [`System.powerSource()`](#powersource-). To find out if the battery is charging, discharging, disconnected, etc., see [`System.batteryState()`](#batterystate-).
 
 For full sample code sample code for logging power settings to USB serial debug, see the [power supply guide](/hardware/power/power-supply-guide/#power-settings-example).
 
@@ -9387,7 +9386,7 @@ You can declare the PMIC object either as a global variable, or a stack-allocate
 
 `bool begin();`
 
-Initializes I2C (`Wire`) if it has not already been initialized. This is called automatically by Device OS when the Power Manager is enabled, so user firmware normally does not need to call this directly unless the Power Manager has been disabled ([`SystemPowerFeature::DISABLE`](/reference/device-os/api/power-manager/systempowerfeature/#systempowerfeature-disable)).
+Initializes I2C (`Wire`) if it has not already been initialized. This is called automatically by Device OS when the Power Manager is enabled, so user firmware normally does not need to call this directly unless the Power Manager has been disabled ([`SystemPowerFeature::DISABLE`](#systempowerfeature-disable)).
 
 ### getVersion()
 
@@ -9403,14 +9402,14 @@ Returns the value of the read-only Vendor/Part/Revision register (REG0A). For th
 
 `byte getSystemStatus();`
 
-Returns the raw value of the read-only system status register (REG08). This register reports the power source (VBUS), charging state, DPM/thermal regulation status, and power-good status all at once. The individual bits can be decoded with the following methods, described in more detail in the [System status register](/reference/device-os/api/pmic-power-management-ic/system-status-register/) section, below:
+Returns the raw value of the read-only system status register (REG08). This register reports the power source (VBUS), charging state, DPM/thermal regulation status, and power-good status all at once. The individual bits can be decoded with the following methods, described in more detail in the [System status register](#system-status-register) section, below:
 
-- [`getVbusStat()`](/reference/device-os/api/pmic-power-management-ic/system-status-register/#getvbusstat-) &mdash; bits 7:6, power source (unknown, USB host, adapter, OTG)
-- [`getChargingStat()`](/reference/device-os/api/pmic-power-management-ic/system-status-register/#getchargingstat-) &mdash; bits 5:4, charging state
-- [`getDPMStat()`](/reference/device-os/api/pmic-power-management-ic/system-status-register/#getdpmstat-) &mdash; bit 3, in dynamic power management (VINDPM or IINDPM)
-- [`isPowerGood()`](/reference/device-os/api/pmic-power-management-ic/system-status-register/#ispowergood-) &mdash; bit 2, power good
-- [`isHot()`](/reference/device-os/api/pmic-power-management-ic/system-status-register/#ishot-) &mdash; bit 1, in thermal regulation
-- [`getVsysStat()`](/reference/device-os/api/pmic-power-management-ic/system-status-register/#getvsysstat-) &mdash; bit 0, in minimum system voltage regulation
+- [`getVbusStat()`](#getvbusstat-) &mdash; bits 7:6, power source (unknown, USB host, adapter, OTG)
+- [`getChargingStat()`](#getchargingstat-) &mdash; bits 5:4, charging state
+- [`getDPMStat()`](#getdpmstat-) &mdash; bit 3, in dynamic power management (VINDPM or IINDPM)
+- [`isPowerGood()`](#ispowergood-) &mdash; bit 2, power good
+- [`isHot()`](#ishot-) &mdash; bit 1, in thermal regulation
+- [`getVsysStat()`](#getvsysstat-) &mdash; bit 0, in minimum system voltage regulation
 
 ### getFault()
 
@@ -9420,12 +9419,12 @@ Returns the raw value of the read-only system status register (REG08). This regi
 
 Returns the raw value of the read-only fault register (REG09). This register latches watchdog, charge, battery, and NTC (thermistor) faults. Reading this register clears it, so to get the current fault state (as opposed to the latched fault since the last read) you must read it twice in a row, as shown in the [shipping mode example](/hardware/power/power-supply-guide/#shipping-mode) in the power supply guide.
 
-The individual bits can be decoded with the following methods, described in more detail in the [Fault register](/reference/device-os/api/pmic-power-management-ic/fault-register/) section, below:
+The individual bits can be decoded with the following methods, described in more detail in the [Fault register](#fault-register) section, below:
 
-- [`isWatchdogFault()`](/reference/device-os/api/pmic-power-management-ic/fault-register/#iswatchdogfault-) &mdash; bit 7, I2C watchdog timer expired
-- [`getChargeFault()`](/reference/device-os/api/pmic-power-management-ic/fault-register/#getchargefault-) &mdash; bits 5:4, charge fault (input fault, thermal shutdown, safety timer expiration)
-- [`isBatFault()`](/reference/device-os/api/pmic-power-management-ic/fault-register/#isbatfault-) &mdash; bit 3, battery over-voltage (BATOVP)
-- [`getNTCFault()`](/reference/device-os/api/pmic-power-management-ic/fault-register/#getntcfault-) &mdash; bits 2:0, thermistor (NTC) fault (cold or hot)
+- [`isWatchdogFault()`](#iswatchdogfault-) &mdash; bit 7, I2C watchdog timer expired
+- [`getChargeFault()`](#getchargefault-) &mdash; bits 5:4, charge fault (input fault, thermal shutdown, safety timer expiration)
+- [`isBatFault()`](#isbatfault-) &mdash; bit 3, battery over-voltage (BATOVP)
+- [`getNTCFault()`](#getntcfault-) &mdash; bits 2:0, thermistor (NTC) fault (cold or hot)
 
 
 ### lock()
@@ -9490,7 +9489,7 @@ Returns `true` if the buck converter is enabled (REG00 bit 7 = 0).
 
 Sets the input current limit (`IINLIM`, REG00 bits 2:0). Valid values are 100, 150, 500, 900, 1200, 1500, 2000, or 3000 (mA); the closest valid value at or below the value passed in is used. Note that most Particle devices further limit the maximum current with a hardware ILIM resistor (typically around 1500 mA, up to 3000 mA on the Muon and PM-BAT), so the actual input current limit is the lower of this setting and the hardware limit.
 
-**See also:** [`powerSourceMaxCurrent()`](/reference/device-os/api/power-manager/powersourcemaxcurrent-systempowerconfiguration/) in the Power Manager API is the recommended way to set this value, since it also persists the setting and reapplies it at every boot.
+**See also:** [`powerSourceMaxCurrent()`](#powersourcemaxcurrent-systempowerconfiguration) in the Power Manager API is the recommended way to set this value, since it also persists the setting and reapplies it at every boot.
 
 #### getInputCurrentLimit()
 
@@ -9500,7 +9499,7 @@ Sets the input current limit (`IINLIM`, REG00 bits 2:0). Valid values are 100, 1
 
 Returns the currently configured input current limit, in mA (one of 100, 150, 500, 900, 1200, 1500, 2000, or 3000), decoded from the `IINLIM` bits.
 
-**See also:** [`powerSourceMaxCurrent()`](/reference/device-os/api/power-manager/powersourcemaxcurrent-systempowerconfiguration/).
+**See also:** [`powerSourceMaxCurrent()`](#powersourcemaxcurrent-systempowerconfiguration).
 
 #### setInputVoltageLimit()
 
@@ -9510,7 +9509,7 @@ Returns the currently configured input current limit, in mA (one of 100, 150, 50
 
 Sets the input voltage limit (`VINDPM`, REG00 bits 6:3), also known as VINDPM, in millivolts. Valid values are 3880 to 5080, in 80 mV steps (the value passed in is rounded down to the nearest valid step); the default is 4360 mV. If the input voltage sags below this value under load, the PMIC reduces the charge current to prevent the input source from being overloaded.
 
-**See also:** [`powerSourceMinVoltage()`](/reference/device-os/api/power-manager/powersourceminvoltage/) in the Power Manager API is the recommended way to set this value, since it also persists the setting and reapplies it at every boot.
+**See also:** [`powerSourceMinVoltage()`](#powersourceminvoltage) in the Power Manager API is the recommended way to set this value, since it also persists the setting and reapplies it at every boot.
 
 #### getInputVoltageLimit()
 
@@ -9520,7 +9519,7 @@ Sets the input voltage limit (`VINDPM`, REG00 bits 6:3), also known as VINDPM, i
 
 Returns the currently configured input voltage limit (VINDPM), in millivolts.
 
-**See also:** [`powerSourceMinVoltage()`](/reference/device-os/api/power-manager/powersourceminvoltage/).
+**See also:** [`powerSourceMinVoltage()`](#powersourceminvoltage).
 
 ---
 
@@ -9536,7 +9535,7 @@ This is register REG01. It controls whether charging or OTG (boost) mode is enab
 
 Enables battery charging (`CHG_CONFIG` = 01, REG01 bits 5:4). This is the default state when a battery is detected.
 
-**See also:** [`SystemPowerFeature::DISABLE_CHARGING`](/reference/device-os/api/power-manager/systempowerfeature/#systempowerfeature-disable_charging) in the Power Manager API is the recommended way to control charging, since it also persists the setting and reapplies it at every boot. A direct call to `enableCharging()` only lasts until the Power Manager next re-applies its configuration.
+**See also:** [`SystemPowerFeature::DISABLE_CHARGING`](#systempowerfeature-disable_charging) in the Power Manager API is the recommended way to control charging, since it also persists the setting and reapplies it at every boot. A direct call to `enableCharging()` only lasts until the Power Manager next re-applies its configuration.
 
 #### disableCharging()
 
@@ -9546,7 +9545,7 @@ Enables battery charging (`CHG_CONFIG` = 01, REG01 bits 5:4). This is the defaul
 
 Disables battery charging (`CHG_CONFIG` = 00, REG01 bits 5:4).
 
-**See also:** [`SystemPowerFeature::DISABLE_CHARGING`](/reference/device-os/api/power-manager/systempowerfeature/#systempowerfeature-disable_charging).
+**See also:** [`SystemPowerFeature::DISABLE_CHARGING`](#systempowerfeature-disable_charging).
 
 #### isChargingEnabled()
 
@@ -9580,7 +9579,7 @@ Disables OTG boost mode.
 
 `bool resetWatchdog(void);`
 
-Resets (feeds) the I2C watchdog timer (REG01 bit 6). The bq24195 has a watchdog timer, described in more detail under [`setWatchdog()`](/reference/device-os/api/pmic-power-management-ic/charge-timer-control-reg/#setwatchdog-), below, that resets **all** PMIC registers to their power-on defaults if it is not fed periodically. If you are changing PMIC settings directly rather than through the Power Manager, and the watchdog timer is enabled (the default is 40 seconds), you must call `resetWatchdog()` at least that often or your settings will silently revert.
+Resets (feeds) the I2C watchdog timer (REG01 bit 6). The bq24195 has a watchdog timer, described in more detail under [`setWatchdog()`](#setwatchdog-), below, that resets **all** PMIC registers to their power-on defaults if it is not fed periodically. If you are changing PMIC settings directly rather than through the Power Manager, and the watchdog timer is enabled (the default is 40 seconds), you must call `resetWatchdog()` at least that often or your settings will silently revert.
 
 #### setMinimumSystemVoltage()
 
@@ -9620,7 +9619,7 @@ Resets all PMIC registers to their power-on default values (REG01 bit 7). Since 
 
 This is register REG02. It sets the fast charge current limit (`ICHG`).
 
-**See also:** [`batteryChargeCurrent()`](/reference/device-os/api/power-manager/batterychargecurrent-systempowerconfiguration/) in the Power Manager API is the recommended way to set the charge current, since it also persists the setting and reapplies it at every boot.
+**See also:** [`batteryChargeCurrent()`](#batterychargecurrent-systempowerconfiguration) in the Power Manager API is the recommended way to set the charge current, since it also persists the setting and reapplies it at every boot.
 
 #### setChargeCurrent()
 
@@ -9678,7 +9677,7 @@ Returns the charge current register. This is the direct register value from the 
 
 Returns the currently configured fast charge current limit, decoded to milliamps, unlike `getChargeCurrent()` which returns the raw register value.
 
-**See also:** [`batteryChargeCurrent()`](/reference/device-os/api/power-manager/batterychargecurrent-systempowerconfiguration/).
+**See also:** [`batteryChargeCurrent()`](#batterychargecurrent-systempowerconfiguration).
 
 ---
 
@@ -9692,7 +9691,7 @@ This is register REG03. It sets the pre-charge current limit (`IPRECHG`), used f
 
 `bool setPreChargeCurrent();`
 
-Sets the pre-charge current limit (`IPRECHG`, REG03 bits 7:4) to the PMIC default (256 mA). This method does not currently take a parameter to select a different value; see [`setChargeCurrent()`](/reference/device-os/api/pmic-power-management-ic/charge-current-control-reg/#setchargecurrent-) if you need to change the fast-charge current instead.
+Sets the pre-charge current limit (`IPRECHG`, REG03 bits 7:4) to the PMIC default (256 mA). This method does not currently take a parameter to select a different value; see [`setChargeCurrent()`](#setchargecurrent-) if you need to change the fast-charge current instead.
 
 #### getPreChargeCurrent()
 
@@ -9724,7 +9723,7 @@ Returns the raw termination current register bits (`ITERM`).
 
 This is register REG04. It sets the charge voltage limit (`VREG`), the battery pre-charge to fast-charge threshold (`BATLOWV`), and the recharge threshold (`VRECHG`).
 
-**See also:** [`batteryChargeVoltage()`](/reference/device-os/api/power-manager/batterychargevoltage-systempowerconfiguration/) in the Power Manager API is the recommended way to set the charge voltage, since it also persists the setting and reapplies it at every boot.
+**See also:** [`batteryChargeVoltage()`](#batterychargevoltage-systempowerconfiguration) in the Power Manager API is the recommended way to set the charge voltage, since it also persists the setting and reapplies it at every boot.
 
 #### setChargeVoltage()
 
@@ -9806,7 +9805,7 @@ Returns the raw value of REG05.
 
 `bool disableWatchdog(void);`
 
-Disables the I2C watchdog timer (`WATCHDOG` = 00, REG05 bits 5:4). While the watchdog is enabled (the default, 40 seconds), if the host does not write to the PMIC via I2C within the timeout period, the PMIC resets all of its registers to their power-on defaults, undoing any settings you configured directly through the `PMIC` class. Since the Power Manager already resets and reconfigures the watchdog whenever it applies `SystemPowerConfiguration`, this normally is not an issue unless you have disabled the Power Manager ([`SystemPowerFeature::DISABLE`](/reference/device-os/api/power-manager/systempowerfeature/#systempowerfeature-disable)) or you need to hold specific PMIC settings (such as in [shipping mode](/hardware/power/power-supply-guide/#shipping-mode)) without the watchdog reverting them.
+Disables the I2C watchdog timer (`WATCHDOG` = 00, REG05 bits 5:4). While the watchdog is enabled (the default, 40 seconds), if the host does not write to the PMIC via I2C within the timeout period, the PMIC resets all of its registers to their power-on defaults, undoing any settings you configured directly through the `PMIC` class. Since the Power Manager already resets and reconfigures the watchdog whenever it applies `SystemPowerConfiguration`, this normally is not an issue unless you have disabled the Power Manager ([`SystemPowerFeature::DISABLE`](#systempowerfeature-disable)) or you need to hold specific PMIC settings (such as in [shipping mode](/hardware/power/power-supply-guide/#shipping-mode)) without the watchdog reverting them.
 
 #### setWatchdog()
 
@@ -9814,7 +9813,7 @@ Disables the I2C watchdog timer (`WATCHDOG` = 00, REG05 bits 5:4). While the wat
 
 `bool setWatchdog(byte time);`
 
-Sets the I2C watchdog timeout (`WATCHDOG`, REG05 bits 5:4). Valid values are 0 (disable), 1 (40 seconds, the default), 2 (80 seconds), or 3 (160 seconds). See [`disableWatchdog()`](#disablewatchdog-), above, for why this matters. Use [`resetWatchdog()`](/reference/device-os/api/pmic-power-management-ic/power-on-configuration-reg/#resetwatchdog-) to feed the timer without changing the timeout.
+Sets the I2C watchdog timeout (`WATCHDOG`, REG05 bits 5:4). Valid values are 0 (disable), 1 (40 seconds, the default), 2 (80 seconds), or 3 (160 seconds). See [`disableWatchdog()`](#disablewatchdog-), above, for why this matters. Use [`resetWatchdog()`](#resetwatchdog-) to feed the timer without changing the timeout.
 
 #### enableSafetyTimer()
 
@@ -9822,7 +9821,7 @@ Sets the I2C watchdog timeout (`WATCHDOG`, REG05 bits 5:4). Valid values are 0 (
 
 `bool enableSafetyTimer();`
 
-Enables the fast-charge safety timer (`EN_TIMER`, REG05 bit 3). This is the default. The safety timer stops charging if a full charge cycle takes longer than expected (see [`getFault()`](/reference/device-os/api/pmic-power-management-ic/getfault/)), which protects against a battery or thermistor fault causing an indefinitely long charge cycle. The timer duration is set with `CHG_TIMER` (default 8 hours) and is not currently exposed as a separate method; see the register map in the [bq24195 datasheet](http://www.ti.com/lit/ds/symlink/bq24195.pdf) for details.
+Enables the fast-charge safety timer (`EN_TIMER`, REG05 bit 3). This is the default. The safety timer stops charging if a full charge cycle takes longer than expected (see [`getFault()`](#getfault-)), which protects against a battery or thermistor fault causing an indefinitely long charge cycle. The timer duration is set with `CHG_TIMER` (default 8 hours) and is not currently exposed as a separate method; see the register map in the [bq24195 datasheet](http://www.ti.com/lit/ds/symlink/bq24195.pdf) for details.
 
 #### disableSafetyTimer()
 
@@ -9924,7 +9923,7 @@ Returns `true` if the BATFET is enabled (`BATFET_Disable` = 0), meaning the batt
 
 `bool safetyTimer();`
 
-Sets the 2x safety timer slowdown bit (`TMR2X_EN`, REG07 bit 6). When set (the default), the fast-charge safety timer counts at half the normal rate while the PMIC is in input DPM (dynamic power management) or thermal regulation, since the actual charge current &mdash; and therefore the time to charge &mdash; is reduced in those conditions. This is unrelated to [`enableSafetyTimer()`](/reference/device-os/api/pmic-power-management-ic/charge-timer-control-reg/#enablesafetytimer-)/[`disableSafetyTimer()`](/reference/device-os/api/pmic-power-management-ic/charge-timer-control-reg/#disablesafetytimer-), which enable or disable the safety timer entirely.
+Sets the 2x safety timer slowdown bit (`TMR2X_EN`, REG07 bit 6). When set (the default), the fast-charge safety timer counts at half the normal rate while the PMIC is in input DPM (dynamic power management) or thermal regulation, since the actual charge current &mdash; and therefore the time to charge &mdash; is reduced in those conditions. This is unrelated to [`enableSafetyTimer()`](#enablesafetytimer-)/[`disableSafetyTimer()`](#disablesafetytimer-), which enable or disable the safety timer entirely.
 
 #### enableChargeFaultINT()
 
@@ -9932,7 +9931,7 @@ Sets the 2x safety timer slowdown bit (`TMR2X_EN`, REG07 bit 6). When set (the d
 
 `bool enableChargeFaultINT();`
 
-Enables the PMIC's `INT` pin to be asserted when a charge fault occurs (`INT_MASK[1]` = 1, REG07 bit 1). This is the default. The interrupt pin used is set by [`interruptPin()`](/reference/device-os/api/power-manager/interruptpin-systempowerconfiguration/) in the Power Manager API (`PM_INT` on most devices).
+Enables the PMIC's `INT` pin to be asserted when a charge fault occurs (`INT_MASK[1]` = 1, REG07 bit 1). This is the default. The interrupt pin used is set by [`interruptPin()`](#interruptpin-systempowerconfiguration) in the Power Manager API (`PM_INT` on most devices).
 
 #### disableChargeFaultINT()
 
@@ -9962,7 +9961,7 @@ Disables the `INT` pin assertion on battery faults.
 
 ### System status register
 
-This is the read-only system status register, REG08. It's decoded in one call by [`getSystemStatus()`](/reference/device-os/api/pmic-power-management-ic/getsystemstatus/), above, or one bit at a time with the methods below.
+This is the read-only system status register, REG08. It's decoded in one call by [`getSystemStatus()`](#getsystemstatus-), above, or one bit at a time with the methods below.
 
 #### getVbusStat()
 
@@ -9972,7 +9971,7 @@ This is the read-only system status register, REG08. It's decoded in one call by
 
 Returns the power source (`VBUS_STAT`, REG08 bits 7:6): 0 = unknown (no input, or DPDM detection incomplete), 1 = USB host, 2 = adapter port, 3 = OTG (boost mode).
 
-**See also:** [`System.powerSource()`](/reference/device-os/api/system-calls/powersource/) reports similar information in a higher-level, cross-platform form.
+**See also:** [`System.powerSource()`](#powersource-) reports similar information in a higher-level, cross-platform form.
 
 #### getChargingStat()
 
@@ -9982,7 +9981,7 @@ Returns the power source (`VBUS_STAT`, REG08 bits 7:6): 0 = unknown (no input, o
 
 Returns the charging state (`CHRG_STAT`, REG08 bits 5:4): 0 = not charging, 1 = pre-charge (below `BATLOWV`), 2 = fast charging, 3 = charge termination done.
 
-**See also:** [`System.batteryState()`](/reference/device-os/api/system-calls/batterystate/) reports similar information in a higher-level, cross-platform form.
+**See also:** [`System.batteryState()`](#batterystate-) reports similar information in a higher-level, cross-platform form.
 
 #### getDPMStat()
 
@@ -10006,7 +10005,7 @@ Returns `true` if the input source (VBUS) is present and passing the PMIC's inpu
 
 `bool isHot(void);`
 
-Returns `true` if the PMIC is currently in thermal regulation (`THERM_STAT`, REG08 bit 1), meaning its internal junction temperature has exceeded the threshold set by [`setThermalRegulation()`](/reference/device-os/api/pmic-power-management-ic/thermal-regulation-control-reg/#setthermalregulation-) and it is reducing charge current to cool down.
+Returns `true` if the PMIC is currently in thermal regulation (`THERM_STAT`, REG08 bit 1), meaning its internal junction temperature has exceeded the threshold set by [`setThermalRegulation()`](#setthermalregulation-) and it is reducing charge current to cool down.
 
 #### getVsysStat()
 
@@ -10026,7 +10025,7 @@ Returns `true` if the system voltage (SYS) is being held at the minimum system v
 
 ### Fault register
 
-This is the read-only fault register, REG09. It's decoded in one call by [`getFault()`](/reference/device-os/api/pmic-power-management-ic/getfault/), above, or one bit at a time with the methods below. Like `getFault()`, reading any of these methods clears the underlying register, so read it twice in a row to get the current fault state rather than the latched fault since the last read.
+This is the read-only fault register, REG09. It's decoded in one call by [`getFault()`](#getfault-), above, or one bit at a time with the methods below. Like `getFault()`, reading any of these methods clears the underlying register, so read it twice in a row to get the current fault state rather than the latched fault since the last read.
 
 #### isWatchdogFault()
 
@@ -10034,7 +10033,7 @@ This is the read-only fault register, REG09. It's decoded in one call by [`getFa
 
 `bool isWatchdogFault();`
 
-Returns `true` if the I2C watchdog timer expired (`WATCHDOG_FAULT`, REG09 bit 7), which resets all PMIC registers to their power-on defaults. See [`setWatchdog()`](/reference/device-os/api/pmic-power-management-ic/charge-timer-control-reg/#setwatchdog-) for more information.
+Returns `true` if the I2C watchdog timer expired (`WATCHDOG_FAULT`, REG09 bit 7), which resets all PMIC registers to their power-on defaults. See [`setWatchdog()`](#setwatchdog-) for more information.
 
 #### getChargeFault()
 
@@ -13102,7 +13101,7 @@ Wire.read();
 
 Returns: The next byte received
 
-Because the `Wire` class inherits from `Stream` you can also use methods from the [Stream](reference/device-os/api/stream-class/) classes when reading data.
+Because the `Wire` class inherits from `Stream` you can also use methods from the [Stream](#stream-class) classes when reading data.
 
 ```cpp
 // EXAMPLE USAGE
@@ -17447,7 +17446,7 @@ You can construct a `Variant` object with a parameter of an explict type to crea
 
 Do not use the `const char *` or `String` overloads for binary data; they can only be used for UTF-8 encoded strings.
 
-When passing binary data, use the `Buffer` to avoid decoding issues when the data is not valid UTF-8 strings. See [Buffer](/reference/device-os/api/buffer/) for more information.
+When passing binary data, use the `Buffer` to avoid decoding issues when the data is not valid UTF-8 strings. See [Buffer](#buffer) for more information.
 
 ```cpp
 // PROTOTYPES
@@ -17839,7 +17838,7 @@ Buffer toBuffer(bool& ok) const;
 
 Buffer overloads are used when publising binary data in a `Variant`. Binary data in a published event is converted to CBOR, 
 then the cloud converts it into a hex-encoded string in the published JSON in the event log and in integrations. See
-[Buffer](/reference/device-os/api/buffer/) for more information.
+[Buffer](#buffer) for more information.
 
 See [value, as, and to](#value-as-and-to-variant-class-) for when to use the asXXX() vs. other accessors.
 
@@ -17856,7 +17855,7 @@ Buffer& asBuffer();
 
 Buffer overloads are used when publising binary data in a `Variant`. Binary data in a published event is converted to CBOR, 
 then the cloud converts it into a hex-encoded string in the published JSON in the event log and in integrations. See
-[Buffer](/reference/device-os/api/buffer/) for more information.
+[Buffer](#buffer) for more information.
 
 See [value, as, and to](#value-as-and-to-variant-class-) for when to use the asXXX() vs. other accessors.
 
@@ -23195,7 +23194,7 @@ Due to the limitations of `onExpired()` and the difference between platforms, we
 
 A **Watchdog Timer** is designed to rescue your device should an unexpected problem prevent code from running. This could be the device locking or or freezing due to a bug in code, accessing a shared resource incorrectly, corrupting memory, and other causes.
 
-Device OS includes a software-based watchdog, [ApplicationWatchdog](/reference/device-os/api/watchdog-application/watchdog-application/), that is based on a FreeRTOS thread. It theoretically can help when user application enters an infinite loop. However, it does not guard against the more problematic things like deadlock caused by accessing a mutex from multiple threads with thread swapping disabled, infinite loop with interrupts disabled, or an unpredictable hang caused by memory corruption. Only a hardware watchdog can handle those situations. In practice, the application watchdog is rarely effective.
+Device OS includes a software-based watchdog, [ApplicationWatchdog](#watchdog-application), that is based on a FreeRTOS thread. It theoretically can help when user application enters an infinite loop. However, it does not guard against the more problematic things like deadlock caused by accessing a mutex from multiple threads with thread swapping disabled, infinite loop with interrupts disabled, or an unpredictable hang caused by memory corruption. Only a hardware watchdog can handle those situations. In practice, the application watchdog is rarely effective.
 
 Starting with Device OS 5.3.0, Gen 3 devices based on the nRF52840 (Boron, B-Series SoM, Argon, Tracker SoM, E404X) and RTL872x (P2, Photon 2) can use the [hardware watchdog](#watchdog-hardware) built into the MCU. This is highly effective at resetting based on conditions that cause user or system firmware to freeze when in normal operating mode. It is only operational in normal operations mode, not DFU or safe mode. Using this, instead of the application watchdog, is recommended.
 
@@ -24073,7 +24072,6 @@ On Gen 3 devices (Argon, Boron, B-Series SoM, Tracker SoM), retained memory is o
 {{note op="start" type="gen4"}}
 The P2 and Photon 2 have limited support for retained memory in Device OS 5.3.1 and later.
 
-{{!-- BEGIN shared-blurb f960cc9c-6e25-4205-adf9-03bfd50b9da7 --}}
 Retained memory is preserved on RTL872x devices in the following cases:
 
 | Case | Saved |
@@ -24085,13 +24083,12 @@ Retained memory is preserved on RTL872x devices in the following cases:
 | Reset button or reset pin | Not saved  |
 | Every 10 seconds | 5.3.1 to 5.8.0 only |
 
-Calling [`System.backupRamSync()`](/reference/device-os/api/system-calls/backupramsync/) will manually save the contents of retained memory and will be restored after the device is reset. You should avoid saving the data extremely frequently as it is slower than RAM and will cause flash wear and is relatively slow to execute.
+Calling [`System.backupRamSync()`](#backupramsync) will manually save the contents of retained memory and will be restored after the device is reset. You should avoid saving the data extremely frequently as it is slower than RAM and will cause flash wear and is relatively slow to execute.
 In Device OS 5.3.1 to 6.5.x it is saved to a dedicated flash page, and in Device OS 6.6.0 and later it is saved to the flash file system.
 
 Prior to Device OS 5.3.1, retained memory is not supported on RTL872x devices. The flash file system can be used, or you can use an external chip such as an I2C or SPI FRAM.
 
 Retained memory is 3068 bytes. 
-{{!-- END shared-blurb --}}
 {{note op="end"}}
 
 ---
@@ -24270,7 +24267,7 @@ These settings include:
 - System LED scheme
 - System LED pin remapping
 - DCT settings
-- [System features](/reference/device-os/api/system-calls/system-enablefeature/)
+- [System features](#system-enablefeature)
 
 ## Macros
 
@@ -24313,7 +24310,7 @@ in mind, using pullup/pulldown resistors as appropriate. For Gen 2 devices, see 
 
 Other acceptable calls to make from STARTUP include:
 
-- [`System.setPowerConfiguration()`](/reference/device-os/api/power-manager/systempowerfeature/)
+- [`System.setPowerConfiguration()`](#systempowerfeature)
 - `System.enableFeature()`
 
 For more information on startup behavior, see [Startup behavior](/reference/device-os/startup-behavior/).
@@ -26016,7 +26013,7 @@ void setup()
 ```
 
 The button handlers may run as an interrupt service routine (ISR). There are limitations on what calls you can make from
-an ISR, see [attachInterrupt](/reference/device-os/api/interrupts/attachinterrupt/) for more information. Logging calls such as `Log.info()` do not work from the button handler as it's called from an interrupt service routine (ISR) and logging cannot be done from an interrupt context.
+an ISR, see [attachInterrupt](#attachinterrupt-) for more information. Logging calls such as `Log.info()` do not work from the button handler as it's called from an interrupt service routine (ISR) and logging cannot be done from an interrupt context.
 
 Some event types provide additional information. For example the `button_click` event provides a parameter with the number of button clicks:
 
@@ -26759,8 +26756,8 @@ void myThreadFunction(void *param);
 - `name` a short string that can be used to identify your thread as a c-string of up to 16 ASCII characters.
 - `function` The function that will be run in the new thread.
 - `function_param` A parameter passed to the new thread. Often this is used for a class instance pointer (`this`).
-- `priority` The thread priority, typically `OS_THREAD_PRIORITY_DEFAULT`. See [os_thread_prio_t](/reference/device-os/api/threading/os_thread_prio_t-threading/), above, for other values.
-- `stack_size` The stack size in bytes, typically `OS_THREAD_STACK_SIZE_DEFAULT` (3 Kbytes). See [Thread stack size](/reference/device-os/api/threading/thread-stack-size-threading/), above, for more information.
+- `priority` The thread priority, typically `OS_THREAD_PRIORITY_DEFAULT`. See [os_thread_prio_t](#os_thread_prio_t-threading), above, for other values.
+- `stack_size` The stack size in bytes, typically `OS_THREAD_STACK_SIZE_DEFAULT` (3 Kbytes). See [Thread stack size](#thread-stack-size-threading), above, for more information.
 
 #### Thread constructor wiring_thread_fn_t - Threading
 
@@ -26782,8 +26779,8 @@ void myThreadFunction();
 
 - `name` a short string that can be used to identify your thread as a c-string of up to 16 ASCII characters.
 - `function` The function that will be run in the new thread.
-- `priority` The thread priority, typically `OS_THREAD_PRIORITY_DEFAULT`. See [os_thread_prio_t](/reference/device-os/api/threading/os_thread_prio_t-threading/), above, for other values.
-- `stack_size` The stack size in bytes, typically `OS_THREAD_STACK_SIZE_DEFAULT` (3 Kbytes). See [Thread stack size](/reference/device-os/api/threading/thread-stack-size-threading/), above, for more information.
+- `priority` The thread priority, typically `OS_THREAD_PRIORITY_DEFAULT`. See [os_thread_prio_t](#os_thread_prio_t-threading), above, for other values.
+- `stack_size` The stack size in bytes, typically `OS_THREAD_STACK_SIZE_DEFAULT` (3 Kbytes). See [Thread stack size](#thread-stack-size-threading), above, for more information.
 
 The `function` parameter is a `std::function` which means it can be a C++11 lambda, which makes it easy to make the thread function a class member. For example:
 
@@ -26998,9 +26995,9 @@ You cannot unlock a recursive mutex from an ISR.
 
 When using threads, it's important to lock shared resources so that multiple threads do not attempt to access the resource at the same time. Some classes that include locking functions:
 
-- [SPI](/reference/device-os/api/spi/spi/)
-- [I2C](/reference/device-os/api/wire-i2c/wire-i2c/)
-- [Serial](/reference/device-os/api/serial/serial/)
+- [SPI](#spi)
+- [I2C](#wire-i2c-)
+- [Serial](#serial)
 
 These classes implment these functions:
 
@@ -27012,7 +27009,7 @@ void lock();
 void unlock();
 ```
 
-They can also be with [`WITH_LOCK()`](/reference/device-os/api/system-thread/synchronizing-access-to-shared-system-resources/).
+They can also be with [`WITH_LOCK()`](#synchronizing-access-to-shared-system-resources).
 
 
 ### Serial debugging - Threading
@@ -27021,7 +27018,7 @@ When using threads, it's highly recommended that you use `Log.info()` instead of
 
 You also should not mix both `Log` and `Serial` debugging logs.
 
-See [USB serial debugging](/firmware/best-practices/usb-serial/) and [Logging](/reference/device-os/api/logging/logging/) in the Device OS API reference for more information.
+See [USB serial debugging](/firmware/best-practices/usb-serial/) and [Logging](#logging) in the Device OS API reference for more information.
 
 ## System calls
 
@@ -27812,7 +27809,6 @@ This overloaded method accepts an arbitrary 32-bit value, stores it to the backu
 
 The P2 and Photon 2 have limited support for retained memory in Device OS 5.3.1 and later. 
 
-{{!-- BEGIN shared-blurb f960cc9c-6e25-4205-adf9-03bfd50b9da7 --}}
 Retained memory is preserved on RTL872x devices in the following cases:
 
 | Case | Saved |
@@ -27824,13 +27820,12 @@ Retained memory is preserved on RTL872x devices in the following cases:
 | Reset button or reset pin | Not saved  |
 | Every 10 seconds | 5.3.1 to 5.8.0 only |
 
-Calling [`System.backupRamSync()`](/reference/device-os/api/system-calls/backupramsync/) will manually save the contents of retained memory and will be restored after the device is reset. You should avoid saving the data extremely frequently as it is slower than RAM and will cause flash wear and is relatively slow to execute.
+Calling [`System.backupRamSync()`](#backupramsync) will manually save the contents of retained memory and will be restored after the device is reset. You should avoid saving the data extremely frequently as it is slower than RAM and will cause flash wear and is relatively slow to execute.
 In Device OS 5.3.1 to 6.5.x it is saved to a dedicated flash page, and in Device OS 6.6.0 and later it is saved to the flash file system.
 
 Prior to Device OS 5.3.1, retained memory is not supported on RTL872x devices. The flash file system can be used, or you can use an external chip such as an I2C or SPI FRAM.
 
 Retained memory is 3068 bytes. 
-{{!-- END shared-blurb --}}
 
 ```cpp
 // PROTOTYPE
@@ -28119,7 +28114,7 @@ USB control requests work independently from USB serial debug, and both can be o
 
 You can add a user handler (request 10) with a custom payload. The Tracker (and Monitor One) use this for resetting configuration and entering shipping mode, for example.
 
-You can filter requests at the Device OS level using [System.setControlRequestFilter](/reference/device-os/api/system-calls/system-setcontrolrequestfilter/).
+You can filter requests at the Device OS level using [System.setControlRequestFilter](#system-setcontrolrequestfilter).
 
 Control requests can also be done over BLE, but this is more complicated and requires using the mobile secret embedded in the data matrix code on the serial number label for the device.
 
