@@ -60,6 +60,18 @@ Only web content!
 
 To add a page break, just add a line with `---` (Markdown's syntax for `<hr>`).
 
+## Generated covers
+
+Add `cover: true` to a page's frontmatter to have a cover generated during the build, with the page's
+`title` and the Particle by Digi logo (`src/assets/images/particle-by-digi-logo-primary-4c.png`).
+`cover.js` in this directory builds it as an HTML cover page for the PDF (with no page footer), and,
+if the page also has `epub: true`, as a JPEG cover image plus a cover page in the EPUB, made with
+`wkhtmltoimage` (installed with wkhtmltopdf; without it the EPUB is built with no cover). A hand-made
+cover in `covers/` (below) takes precedence for the PDF. Change the layout in `cover.js`.
+
+The output is skipped when the page content hasn't changed, so after changing the cover design delete
+the generated `.pdf` and `.epub` files (or the page's entry in `hashes.json`) to regenerate them.
+
 ## Cover Pages
 
 For each datasheet Markdown file, an HTML cover page with the same base name in

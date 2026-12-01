@@ -1276,7 +1276,7 @@
         },
         "reference/device-os/firmware.md": {
             "date": "2026-12-01",
-            "hash": "b6d911dcbbec92301e703911232dbac82fcb35e83f889926070d28499b90a9e4"
+            "hash": "bf84771334adeb35e7de9809ede8266880d3f0a819c453cf19576a8d6742e8c7"
         },
         "reference/device-os/pin-info.md": {
             "date": "2022-05-18",
@@ -1703,8 +1703,8 @@
             "hash": "2a57af0ef14ba319fe9db27ca9221c4f26d7882f18a1b0dfe431faf015b56b60"
         },
         "reference/device-os/api/introduction/navigation.md": {
-            "date": "2026-08-21",
-            "hash": "ed780b4e568b801c4a3a076b2ddbc5db28e989cb1e5b5ff99d2f889e81e85269"
+            "date": "2026-12-01",
+            "hash": "81f0605dd695d0901a294a396d77e9c1c398009d05b6af7cea1146caf2842058"
         },
         "reference/device-os/api/cloud-functions/overview-of-api-field-limits.md": {
             "date": "2026-12-01",

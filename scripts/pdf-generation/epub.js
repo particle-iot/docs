@@ -46,6 +46,7 @@ function escapeXml(s) {
  *   title       - book title
  *   identifier  - unique id for the book, e.g. 'urn:particle:device-os-api'
  *   assetsDir   - absolute path of src/assets, to find images referenced as /assets/...
+ *   cover       - optional Buffer with a JPEG cover image (see cover.js)
  * Resolves to { buffer, chapters, images, brokenLinks, missingImages }.
  */
 async function buildEpub(rawMarkdown, options) {
@@ -209,6 +210,13 @@ async function buildEpub(rawMarkdown, options) {
     + '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles>'
     + '<rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
   zip.file('OEBPS/style.css', STYLE);
+  if (options.cover) {
+    zip.file('OEBPS/images/cover.jpg', options.cover);
+    zip.file('OEBPS/cover.xhtml', '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
+      + '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en"><head><meta charset="utf-8"/>'
+      + '<title>Cover</title><style>body{margin:0;text-align:center}img{max-width:100%;max-height:100%}</style></head>'
+      + '<body epub:type="cover"><img src="images/cover.jpg" alt="' + escapeXml(title) + '"/></body></html>');
+  }
 
   chapters.forEach(chapter => zip.file('OEBPS/' + chapter.file, chapterXhtml(chapter)));
   images.forEach((buffer, name) => zip.file('OEBPS/' + name, buffer));
@@ -225,7 +233,9 @@ async function buildEpub(rawMarkdown, options) {
   nav += '</ol>';
   zip.file('OEBPS/nav.xhtml', '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n'
     + '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Contents</title></head>'
-    + '<body><nav epub:type="toc" id="toc"><h1>Contents</h1>' + nav + '</nav></body></html>');
+    + '<body><nav epub:type="toc" id="toc"><h1>Contents</h1>' + nav + '</nav>'
+    + (options.cover ? '<nav epub:type="landmarks" hidden="hidden"><ol><li><a epub:type="cover" href="cover.xhtml">Cover</a></li></ol></nav>' : '')
+    + '</body></html>');
 
   // EPUB 2 style table of contents, for older readers.
   const ncx = chapters.map((chapter, i) => '<navPoint id="n' + (i + 1) + '" playOrder="' + (i + 1) + '"><navLabel><text>'
@@ -238,6 +248,11 @@ async function buildEpub(rawMarkdown, options) {
     + '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>'
     + '<item id="css" href="style.css" media-type="text/css"/>';
   let spine = '';
+  if (options.cover) {
+    manifest += '<item id="cover-image" href="images/cover.jpg" media-type="image/jpeg" properties="cover-image"/>'
+      + '<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>';
+    spine += '<itemref idref="cover"/>';
+  }
   chapters.forEach(function(chapter, i) {
     manifest += '<item id="c' + i + '" href="' + chapter.file + '" media-type="application/xhtml+xml"/>';
     spine += '<itemref idref="c' + i + '"/>';
@@ -253,7 +268,8 @@ async function buildEpub(rawMarkdown, options) {
     + '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid">'
     + '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="uid">' + escapeXml(identifier) + '</dc:identifier>'
     + '<dc:title>' + escapeXml(title) + '</dc:title><dc:language>en</dc:language><dc:creator>Particle</dc:creator>'
-    + '<meta property="dcterms:modified">' + modified + '</meta></metadata>'
+    + '<meta property="dcterms:modified">' + modified + '</meta>'
+    + (options.cover ? '<meta name="cover" content="cover-image"/>' : '') + '</metadata>'
     + '<manifest>' + manifest + '</manifest><spine toc="ncx">' + spine + '</spine></package>');
 
   const buffer = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', compressionOptions: { level: 9 } });

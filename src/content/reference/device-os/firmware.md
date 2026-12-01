@@ -7,6 +7,7 @@ description: Reference manual for the C++ API used by user firmware running on P
 singlePage: true
 pdf-filename: device-os-api
 epub: true
+cover: true
 ---
 
 Device OS API
@@ -37,7 +38,10 @@ Small sections also work better on mobile devices and small tablets.
 {{else}}
 You are viewing the multi-page version of the Device OS API reference manual.
 
-It is also available [as a single large document](/reference/device-os/firmware/) if you prefer that style.
+It is also available as a: 
+- [Downloadable PDF file](/assets/pdfs/datasheets/device-os-api.pdf)
+- [Downloadable EPUB file](/assets/pdfs/datasheets/device-os-api.epub) for eReaders such as the Kindle 
+- [Single large web page](/reference/device-os/firmware/)
 
 **Helpful tips for desktop and laptop:**
 
