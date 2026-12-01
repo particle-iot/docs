@@ -2,6 +2,8 @@
 title: Cloud API reference
 layout: api.hbs
 pdf-filename: cloud-api-reference
+epub: true
+cover: true
 columns: three
 description: Control and manage Particle IoT devices from the Internet with a REST API
 ---
@@ -15,7 +17,7 @@ description: Control and manage Particle IoT devices from the Internet with a RE
 # {{title}}
 
 {{#unless pdf-generation}}
-{{downloadButton url="/assets/pdfs/datasheets/cloud-api-reference.pdf"}}
+{{downloadButton url="/assets/pdfs/datasheets/cloud-api-reference.pdf" epubUrl="/assets/pdfs/datasheets/cloud-api-reference.epub"}}
 {{/unless}} {{!-- pdf-generation --}}
 
 The Particle Device Cloud API is a [REST](http://en.wikipedia.org/wiki/Representational_State_Transfer) API.
