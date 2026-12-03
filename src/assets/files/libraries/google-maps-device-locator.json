@@ -16,7 +16,7 @@
       "*"
     ],
     "dependencies": {
-      "cellular-helper": "0.2.7"
+      "CellularHelper": "0.2.7"
     },
     "visibility": "public",
     "mine": false,

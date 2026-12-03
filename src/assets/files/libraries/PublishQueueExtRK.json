@@ -16,7 +16,7 @@
       "*"
     ],
     "dependencies": {
-      "sequential-file-rk": "0.0.4"
+      "SequentialFileRK": "0.0.4"
     },
     "visibility": "public",
     "mine": false

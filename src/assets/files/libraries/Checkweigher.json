@@ -10,7 +10,7 @@
     "author": "alelondono@genial.io",
     "architectures": [],
     "dependencies": {
-      "checkweigher": "1.0.0"
+      "Checkweigher": "1.0.0"
     },
     "visibility": "public",
     "mine": false

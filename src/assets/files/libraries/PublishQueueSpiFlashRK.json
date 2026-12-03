@@ -16,8 +16,8 @@
       "*"
     ],
     "dependencies": {
-      "background-publish-rk": "0.0.2",
-      "circular-buffer-spi-flash-rk": "0.0.1"
+      "BackgroundPublishRK": "0.0.2",
+      "CircularBufferSpiFlashRK": "0.0.1"
     },
     "visibility": "public",
     "mine": false

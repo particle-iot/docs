@@ -175132,6 +175132,199 @@
             }
           }
         }
+      },
+      "1.0.3": {
+        "added": "2026-12-03T12:32:28.167Z",
+        "builds": {
+          "6.2.0": {
+            "boron": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "bsom": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "b5som": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "tracker": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "p2": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "msom": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            }
+          },
+          "5.6.0": {
+            "argon": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "boron": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "bsom": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "b5som": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "tracker": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "p2": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            }
+          },
+          "4.2.0": {
+            "argon": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "boron": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "bsom": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "b5som": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "tracker": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "esomx": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            }
+          },
+          "2.3.0": {
+            "photon": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            },
+            "electron": {
+              "SparkFun_ADXL345_Calibration": true,
+              "SparkFun_ADXL345_Example": true,
+              "SparkFun_ADXL345_Tap": true,
+              "SparkFun_BabyBlynkMonitorThing": false,
+              "Sparkfun_ADXL345_Compare_Range": true,
+              "Sparkfun_ADXL345_Graph": true,
+              "Sparkfun_ADXL345_Orientation": true
+            }
+          }
+        }
       }
     }
   },
@@ -197261,6 +197454,11 @@
     "versions": {
       "0.0.1": {
         "added": "2024-12-17T11:10:36.117Z",
+        "builds": {},
+        "noExamples": true
+      },
+      "0.0.2": {
+        "added": "2026-12-03T13:01:46.040Z",
         "builds": {},
         "noExamples": true
       }

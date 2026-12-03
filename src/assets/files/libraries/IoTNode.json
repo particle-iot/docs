@@ -13,10 +13,10 @@
     "sentence": "Sentient Things IoT Node library",
     "architectures": [],
     "dependencies": {
-      "adafruit-mcp23017": "1.0.2",
-      "mcp7941x": "0.0.4",
-      "fram-i2-c": "0.1.3",
-      "sd-fat": "1.0.16"
+      "Adafruit_MCP23017": "1.0.2",
+      "MCP7941x": "0.0.4",
+      "FramI2C": "0.1.3",
+      "SdFat": "1.0.16"
     },
     "visibility": "public",
     "mine": false

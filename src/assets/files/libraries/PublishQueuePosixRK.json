@@ -16,8 +16,8 @@
       "*"
     ],
     "dependencies": {
-      "sequential-file-rk": "0.0.4",
-      "background-publish-rk": "0.0.2"
+      "SequentialFileRK": "0.0.4",
+      "BackgroundPublishRK": "0.0.2"
     },
     "visibility": "public",
     "mine": false

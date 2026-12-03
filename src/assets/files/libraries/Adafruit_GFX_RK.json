@@ -17,7 +17,7 @@
       "*"
     ],
     "dependencies": {
-      "adafruit-bus-io-rk": "1.16.3"
+      "Adafruit_BusIO_RK": "1.16.3"
     },
     "visibility": "public",
     "mine": false

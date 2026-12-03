@@ -16,8 +16,8 @@
       "*"
     ],
     "dependencies": {
-      "u-cam-iii": "0.0.3",
-      "base64-rk": "0.0.1"
+      "uCamIII": "0.0.3",
+      "Base64RK": "0.0.1"
     },
     "visibility": "public",
     "mine": false
