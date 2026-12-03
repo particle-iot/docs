@@ -17,7 +17,7 @@
       "*"
     ],
     "dependencies": {
-      "adafruit-bus-io-sahagun": "1.14.5"
+      "Adafruit_BusIO_Sahagun": "1.14.5"
     },
     "visibility": "public",
     "mine": false

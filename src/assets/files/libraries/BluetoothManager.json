@@ -10,7 +10,7 @@
     "author": "Bennett Rausch",
     "architectures": [],
     "dependencies": {
-      "bluetooth-manager": "1.0.0"
+      "BluetoothManager": "1.0.0"
     },
     "visibility": "public",
     "mine": false

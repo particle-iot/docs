@@ -16,7 +16,7 @@
       "*"
     ],
     "dependencies": {
-      "spi-flash-rk": "0.0.9"
+      "SpiFlashRK": "0.0.9"
     },
     "visibility": "public",
     "mine": false

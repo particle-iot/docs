@@ -16,7 +16,7 @@
       "*"
     ],
     "dependencies": {
-      "json-parser-generator-rk": "0.1.5"
+      "JsonParserGeneratorRK": "0.1.5"
     },
     "visibility": "public",
     "mine": false

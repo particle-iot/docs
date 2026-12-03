@@ -10,8 +10,8 @@
     "author": "Kevin Houston",
     "architectures": [],
     "dependencies": {
-      "k-particle-utils": "1.0.0",
-      "mqtt": "0.4.30"
+      "KParticleUtils": "1.0.0",
+      "MQTT": "0.4.30"
     },
     "visibility": "public",
     "mine": false

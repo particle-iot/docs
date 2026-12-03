@@ -13,11 +13,11 @@
     "sentence": "Sentient Things IoTNode Weather and Level adapter library",
     "architectures": [],
     "dependencies": {
-      "adafruit-am2315": "1.0.1",
-      "spark-fun-mpl3115-a2": "1.1.2",
-      "one-wire": "2.0.4",
-      "adafruit-sensor": "1.0.2",
-      "adafruit-tsl2591": "1.1.0"
+      "Adafruit_AM2315": "1.0.1",
+      "SparkFun_MPL3115A2": "1.1.2",
+      "OneWire": "2.0.4",
+      "Adafruit_Sensor": "1.0.2",
+      "Adafruit_TSL2591": "1.1.0"
     },
     "visibility": "public",
     "mine": false

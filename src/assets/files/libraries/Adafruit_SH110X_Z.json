@@ -17,7 +17,7 @@
       "*"
     ],
     "dependencies": {
-      "adafruit-gfx-rk-z": "1.6.0"
+      "Adafruit_GFX_RK_Z": "1.6.0"
     },
     "visibility": "public",
     "mine": false

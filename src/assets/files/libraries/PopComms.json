@@ -10,7 +10,7 @@
     "author": "Michael Scroggin",
     "architectures": [],
     "dependencies": {
-      "pop-comms": "0.0.1"
+      "PopComms": "0.0.1"
     },
     "visibility": "public",
     "mine": false

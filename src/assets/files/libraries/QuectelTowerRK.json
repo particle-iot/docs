@@ -16,7 +16,7 @@
       "*"
     ],
     "dependencies": {
-      "location-fusion-rk": "0.0.2"
+      "LocationFusionRK": "0.0.2"
     },
     "visibility": "public",
     "mine": false

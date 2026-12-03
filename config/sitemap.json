@@ -5003,8 +5003,8 @@
             "hash": "ee5411230f917ebd113270e5a5f9ad5f98b4dfab2aa9fa4126bac33e23411019"
         },
         "reference/device-os/libraries/a/ADXL345_Sparkfun_Particle.md": {
-            "date": "2024-08-28",
-            "hash": "749f6000cc8018306472d5979a57f07e04a017edcfcc3cc52295ea26034a4d2b"
+            "date": "2026-12-03",
+            "hash": "a3a8be335628f7483a2076dae52bfd127d67e9430f60f4f06bab49df2927544b"
         },
         "reference/device-os/libraries/a/adxl362.md": {
             "date": "2024-08-28",
@@ -8219,8 +8219,8 @@
             "date": "2023-11-08"
         },
         "getting-started/new.md": {
-            "hash": "f1be90f655254f5aadac8c79238e1377fa9ff01152bff6b277351e1e330a1ef3",
-            "date": "2026-12-01"
+            "hash": "0b8cd3fb0d3e9e918f852e459e2c470cd4d477386b11b0cc5ab091dbd0faf0a4",
+            "date": "2026-12-03"
         },
         "getting-started/cloud/logic.md": {
             "hash": "71a1026986a744d0446ae3a1156cbcb68840de48db731768ccedc6861c035c16",
@@ -9591,8 +9591,8 @@
             "date": "2024-12-17"
         },
         "reference/device-os/libraries/p/pulsesensoramped_p2.md": {
-            "hash": "798f5890d0d6efc0f38b3e3645da0cccf612c95a310b01b0bb94864e02a46fe2",
-            "date": "2024-12-17"
+            "hash": "4936d8630ec8349b7ddba33394f09e333b6cac81c2c6ee28e353856a4f0716ee",
+            "date": "2026-12-03"
         },
         "reference/device-os/libraries/s/SparkFun_STHS34PF80_Arduino_Library.md": {
             "hash": "61900218271f7c74670fb9dd3756f57b7aecaa1da38219c396fba052fd12508d",

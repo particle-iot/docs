@@ -21,6 +21,10 @@ When adding new items to this page:
 The header format must be exactly that because the search feature uses that to delimit entries, and determine the date of entries
 --}}
 
+### Library updates 2026-12-03
+
+The [library viewer](/reference/device-os/libraries/search/) has been updated for newly released or updated libraries.
+
 ### EPUB download 2026-12-01
 
 The [Device OS API reference](/reference/device-os/api/) and [Cloud API reference](/reference/cloud-apis/api/) now support downloading an EPUB file for eReaders.

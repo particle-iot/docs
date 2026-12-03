@@ -14,7 +14,7 @@
     "paragraph": "Library calculates tidal datum and other statistics from tide sensor measurements.",
     "architectures": [],
     "dependencies": {
-      "io-t-node": "0.0.4"
+      "IoTNode": "0.0.4"
     },
     "visibility": "public",
     "mine": false

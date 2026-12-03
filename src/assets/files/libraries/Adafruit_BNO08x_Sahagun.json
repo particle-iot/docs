@@ -17,8 +17,8 @@
       "*"
     ],
     "dependencies": {
-      "adafruit-bus-io-sahagun": "1.14.5",
-      "adafruit-unified-sensor-sahagun": "1.1.14"
+      "Adafruit_BusIO_Sahagun": "1.14.5",
+      "Adafruit_Unified_Sensor_Sahagun": "1.1.14"
     },
     "visibility": "public",
     "mine": false
