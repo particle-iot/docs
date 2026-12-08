@@ -93,27 +93,45 @@
 	content: attr(data-title);
 }
 
+// Code blocks (definition, request and response examples).
+// The default is a contained block that fits the content column in 1, 2 or 3 column pages: a small
+// caption above a code box, like the attribute lists. The full-width bands used in the three column
+// layout are below, limited to wide screens.
 .api-code {
 	padding-top: 0 !important;
-	background-color: @super-dark-gray;
+	background-color: transparent;
+	margin: 10px 0;
 
 	&::before {
-		color: @NC_HAZE;
-		background-color: @NC_HEADER;
 		display: block;
-		margin: 0 -40px;
-		padding: 10px 40px;
+		margin: 0;
+		padding: 0 0 4px;
+		font-size: 12px;
+		line-height: 30px;
+		color: var(--theme-primary-text-color);
+		background-color: transparent;
+	}
+
+	> code {
+		margin: 0;
+		padding: 10px;
+		background: @COLOR_Midnight_500;
+		border: 0;
+		border-radius: 2px;
+		overflow: auto;
+		-webkit-overflow-scrolling: touch;
 	}
 }
 
 .api-docs {
 	pre > code {
-		margin: 15px 0;
+		margin: 0;
 	}
 }
 
-.api-definition {
-	margin-top: -48px;
+// More specific than the generic .content pre > code border used on narrow screens
+.content pre.api-code > code {
+	border: 0;
 }
 
 .api-op-footer {
@@ -168,27 +186,36 @@
 }		
 
 
-@media (max-width: 1180px) {
-	.api-docs {
-		pre > code {
+// Three column layout on wide screens: the code blocks are bands across the right column, with the
+// caption in a header bar that bleeds out to the edges of the column (the pre has 40px side padding).
+@media (min-width: 1181px) {
+	.three-columns {
+		.api-code {
+			background-color: @super-dark-gray;
 			margin: 0;
+
+			&::before {
+				color: @NC_HAZE;
+				background-color: @NC_HEADER;
+				margin: 0 -40px;
+				padding: 10px 40px;
+				font-size: inherit;
+				line-height: inherit;
+			}
+
+			> code {
+				margin: 15px 0;
+				padding: 0;
+				background: transparent;
+				border: 0;
+				border-radius: 0;
+				overflow: visible;
+			}
 		}
-	}
 
-	.api-code {
-		background-color: transparent;
-		margin: 10px 0;
-
-		&::before {
-			background-color: transparent;
-			margin: 0;
-			color: @dark-gray;
-			padding: 0;
-		}
-	}
-
-	.api-attributes {
-		.api-field {
+		// Pulled up beside the heading in the right column
+		.api-definition {
+			margin-top: -48px;
 		}
 	}
 }
