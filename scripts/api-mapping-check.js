@@ -133,6 +133,10 @@ module.exports = function () {
   return function (files, metalsmith, done) {
     try {
       report(check());
+      // Make the mapping available to the browser (used by js-api-cloud-docs.js on the JavaScript reference)
+      files['assets/files/api-mapping.json'] = {
+        contents: fs.readFileSync(mappingPath)
+      };
     }
     catch (e) {
       console.log('api-mapping check failed', e);

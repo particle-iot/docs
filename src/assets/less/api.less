@@ -192,3 +192,72 @@
 		}
 	}
 }
+
+
+// Cloud API documentation embedded in the Particle API JS reference (js-api-cloud-docs.js).
+// Single column: no floats or fixed widths, even on pages using the three-column layout.
+.content details.js-cloud-api {
+	clear: both;
+	float: none;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0 40px;
+	margin: 20px 0 40px;
+
+	> summary {
+		cursor: pointer;
+		font-weight: bold;
+		padding: 8px 0;
+	}
+
+	.js-cloud-api-body {
+		padding-top: 10px;
+	}
+
+	.js-cloud-api-title {
+		margin-top: 30px;
+		font-size: 1.2em;
+		font-weight: bold;
+	}
+
+	.js-cloud-api-entry + .js-cloud-api-entry {
+		border-top: var(--theme-api-li-border);
+	}
+
+	ul.api-attributes,
+	pre.api-code,
+	.js-cloud-api-description {
+		float: none;
+		clear: both;
+		width: 100%;
+		margin-left: 0;
+		margin-right: 0;
+		padding-left: 0;
+		padding-right: 0;
+		box-sizing: border-box;
+	}
+
+	pre.api-code {
+		padding: 0 !important;
+		margin: 15px 0;
+		overflow-x: auto;
+
+		&::before {
+			margin: 0;
+			padding: 10px 15px;
+			color: #fff;
+			background-color: #00334F;
+		}
+
+		> code {
+			display: block;
+			padding: 10px 15px;
+			margin: 0;
+		}
+	}
+
+	// The definition is pulled up under the heading in the Cloud API reference; not needed here
+	pre.api-definition {
+		margin-top: 15px;
+	}
+}
