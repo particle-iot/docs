@@ -20,6 +20,9 @@
         "js-api-cloud-docs": {
             "scripts": ["/assets/js/js-api-cloud-docs.js"]
         },
+        "api-example-languages": {
+            "scripts": ["/assets/js/api-example-languages.js"]
+        },
         "fonts-license": {
             "always": true,
             "scripts": ["/assets/js/fonts-license.js"]

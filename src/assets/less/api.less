@@ -129,6 +129,45 @@
 	}
 }
 
+// Example language selector (src/assets/js/api-example-languages.js), at the right of the caption
+.api-code.api-lang-enabled {
+	position: relative;
+}
+
+.api-lang-tabs {
+	position: absolute;
+	top: 3px;
+	right: 0;
+	display: inline-flex;
+	gap: 2px;
+	font-family: inherit;
+	line-height: 1;
+	white-space: normal;
+}
+
+.api-lang-button {
+	margin: 0;
+	padding: 4px 9px;
+	font: inherit;
+	font-size: 12px;
+	color: var(--theme-primary-text-color);
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 3px;
+	cursor: pointer;
+
+	&:hover {
+		border-color: currentColor;
+	}
+
+	&[aria-pressed="true"] {
+		font-weight: bold;
+		color: #fff;
+		background-color: #00334F;
+		border-color: #00334F;
+	}
+}
+
 // More specific than the generic .content pre > code border used on narrow screens
 .content pre.api-code > code {
 	border: 0;
