@@ -517,9 +517,196 @@ carriers2.init = function(options, callback) {
 
 
 //
+// By Name
+//
+let byName = {};
+
+byName.fromQuery = function(urlParams) {
+    const q = urlParams.get('q');
+    if (q) {
+        $(byName.textElem).val(q);
+    }
+    byName.update();
+};
+
+byName.saveQuery = function() {
+    const q = $(byName.textElem).val();
+
+    let url = '?tab=ByName';
+    if (q) {
+        url += '&q=' + encodeURIComponent(q);
+    }
+    history.pushState(null, '', url);
+};
+
+// Build the lunr index. Each countryCarrier entry is a document keyed by country + carrier, containing
+// the country, carrier, and aliases separated by spaces.
+byName.buildIndex = function() {
+    byName.docs = {};
+
+    if (typeof lunr == 'undefined') {
+        return;
+    }
+
+    byName.lunrIndex = lunr(function() {
+        const lunrThis = this;
+        lunrThis.ref('key');
+        lunrThis.field('text');
+
+        for(const ccObj of datastore.data.countryCarrier) {
+            const key = ccObj.country + '/' + ccObj.carrier;
+            const aliases = ccObj.aliases || [];
+
+            byName.docs[key] = ccObj;
+
+            lunrThis.add({
+                key,
+                text: [ccObj.country, ccObj.carrier, ...aliases].join(' '),
+            });
+        }
+    });
+};
+
+byName.search = function(text) {
+    const results = [];
+    const found = {};
+
+    const addResult = function(ccObj) {
+        const key = ccObj.country + '/' + ccObj.carrier;
+        if (!found[key]) {
+            found[key] = true;
+            results.push(ccObj);
+        }
+    };
+
+    const lower = text.toLowerCase();
+
+    if (text.length <= 4) {
+        // lunr does not index very short strings, so first do a literal, case-insensitive match
+        // against the full carrier name or any alias.
+        for(const ccObj of datastore.data.countryCarrier) {
+            const names = [ccObj.carrier, ...(ccObj.aliases || [])];
+            if (names.some(name => name.toLowerCase() == lower)) {
+                addResult(ccObj);
+            }
+        }
+
+        // lunr also drops very short words and stop words (like the "t" in "T-Mobile") when indexing, so
+        // also match a whole word within a carrier name or alias.
+        for(const ccObj of datastore.data.countryCarrier) {
+            const names = [ccObj.carrier, ...(ccObj.aliases || [])];
+            if (names.some(name => name.toLowerCase().split(/[^\p{L}\p{N}]+/u).includes(lower))) {
+                addResult(ccObj);
+            }
+        }
+    }
+
+    if (byName.lunrIndex) {
+        // Remove characters that have special meaning in lunr query syntax. The last term gets a
+        // wildcard so results appear while the user is still typing.
+        const terms = lower.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').filter(e => e);
+        if (terms.length) {
+            const query = terms.map((term, index) => (index == terms.length - 1) ? (term + ' ' + term + '*') : term).join(' ');
+            try {
+                for(const result of byName.lunrIndex.search(query)) {
+                    addResult(byName.docs[result.ref]);
+                }
+            }
+            catch(e) {
+                console.log('carrier name search error', e);
+            }
+        }
+    }
+
+    return results;
+};
+
+// Switch to the Country Details tab for a country, with Show All Devices selected
+byName.showCountryDetails = function(country) {
+    $(countryDetails.options.deviceList).val('all');
+    $('#' + countryDetails.options.countryField).val(country);
+    countryDetails.country = country;
+
+    carrierSelectTab('CountryDetails');
+    countryDetails.update();
+};
+
+byName.update = function() {
+    const text = $(byName.textElem).val().trim();
+
+    $(byName.resultsElem).empty();
+
+    if (!text) {
+        return;
+    }
+
+    const results = byName.search(text);
+
+    if (results.length == 0) {
+        $(byName.resultsElem).text('No carriers found');
+        return;
+    }
+
+    const tableElem = document.createElement('table');
+
+    const theadElem = document.createElement('thead');
+    {
+        const trElem = document.createElement('tr');
+        for(const title of ['Country', 'Carrier', 'Aliases']) {
+            const thElem = document.createElement('th');
+            $(thElem).text(title);
+            $(trElem).append(thElem);
+        }
+        $(theadElem).append(trElem);
+    }
+    $(tableElem).append(theadElem);
+
+    const tbodyElem = document.createElement('tbody');
+    for(const ccObj of results) {
+        const trElem = document.createElement('tr');
+        $(trElem).css('cursor', 'pointer');
+        $(trElem).attr('title', 'Show details for ' + ccObj.country);
+        $(trElem).on('click', function() {
+            byName.showCountryDetails(ccObj.country);
+        });
+        for(const value of [ccObj.country, ccObj.carrier, (ccObj.aliases || []).join(', ')]) {
+            const tdElem = document.createElement('td');
+            $(tdElem).text(value);
+            $(trElem).append(tdElem);
+        }
+        $(tbodyElem).append(trElem);
+    }
+    $(tableElem).append(tbodyElem);
+
+    const divElem = document.createElement('div');
+    $(divElem).attr('style', 'overflow: auto;');
+    $(divElem).append(tableElem);
+    $(byName.resultsElem).append(divElem);
+};
+
+byName.init = function(callback) {
+    byName.textElem = $('#byNameText');
+    byName.resultsElem = $('#byNameResults');
+
+    byName.buildIndex();
+
+    let saveTimer;
+    $(byName.textElem).on('input', function() {
+        byName.update();
+
+        // Avoid a history entry for every keystroke
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(byName.saveQuery, 500);
+    });
+
+    callback();
+};
+
+
+//
 // Family Map
 //
- 
+
 let familyMaps = [];
 
 const familyMapCreate = function() {
@@ -2060,7 +2247,8 @@ bandFit.init = function(callback) {
 // Initialization
 //
 const carrierSelectTabs = {
-    'ByDevice':carriers2, 
+    'ByDevice':carriers2,
+    'ByName':byName,
     'ModelMap':familyMapCreate(), 
     'CountryDetails':countryDetails,
     'BandFit':bandFit,
@@ -2156,14 +2344,16 @@ $(document).ready(async function() {
                     footnotesDiv:'countryDetailsFootnotesDiv'
                 },
                 function() {                            
-                    if (showBandFit) {
-                        bandFit.init(function() {
+                    byName.init(function() {
+                        if (showBandFit) {
+                            bandFit.init(function() {
+                                carrierLoadQuery(urlParams);
+                            });
+                        }
+                        else {
                             carrierLoadQuery(urlParams);
-                        });    
-                    }
-                    else {
-                        carrierLoadQuery(urlParams);
-                    }
+                        }
+                    });
                 });
             });   
 

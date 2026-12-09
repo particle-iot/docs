@@ -7,6 +7,10 @@ description: Certification documents (FCC, ISED, CE, etc.) for Particle devices.
 
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/certification-documents.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 
 
 ## Argon

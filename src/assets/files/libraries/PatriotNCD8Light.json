@@ -17,7 +17,7 @@
       "particle-photon"
     ],
     "dependencies": {
-      "io-t": "5.1.0"
+      "IoT": "5.1.0"
     },
     "visibility": "public",
     "mine": false

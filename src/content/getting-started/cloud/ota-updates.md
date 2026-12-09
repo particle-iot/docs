@@ -9,6 +9,10 @@ description: Managing over-the-air (OTA) firmware updates for Particle IoT devic
 
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/ota-updates.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 **Over-the-air (OTA) firmware updates** are a vital component of any IoT
 system. Over-the-air firmware updates refers to the practice of remotely
 updating the code on an embedded device.

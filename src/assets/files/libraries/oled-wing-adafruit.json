@@ -16,8 +16,8 @@
       "*"
     ],
     "dependencies": {
-      "adafruit-ssd1306-rk": "1.3.2",
-      "debounce": "0.0.1"
+      "Adafruit_SSD1306_RK": "1.3.2",
+      "Debounce": "0.0.1"
     },
     "visibility": "public",
     "mine": false

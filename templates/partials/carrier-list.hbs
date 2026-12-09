@@ -2,6 +2,7 @@
 
 <div id="carrierTabs">
     <a class="nav active" id="carrierTabByDevice">By Device</a>
+    <a class="nav" id="carrierTabByName">By Name</a>
     <a class="nav" id="carrierTabModelMap">Coverage Map</a>
     <a class="nav" id="carrierTabCountryDetails">Country Details</a>
     <a class="nav" id="carrierTabBandFit" style="display:none;">Band Fit</a>
@@ -49,6 +50,18 @@
     </div>
     <div class="byDeviceSunsetWarning" style="margin-top:15px; display:none;">Note: 2G/3G sunset dates are subject to change and carriers may have planned sunsets that are not included in this list.</div>
 </div> <!-- carrierByDeviceDiv -->
+
+<div id="carrierByNameDiv" style="display:none;">
+    <form onsubmit="return false;">
+        <table>
+            <tr>
+                <td class="carrierFormLabel">Carrier name:</td>
+                <td><input type="text" size="30" id="byNameText" autocomplete="off" placeholder="Enter a carrier name or alias"/></td>
+            </tr>
+        </table>
+    </form>
+    <div id="byNameResults"></div>
+</div> <!-- carrierByNameDiv -->
 
 <div id="carrierFindDeviceDiv" style="display: none;">
     <p>&nbsp;</p>

@@ -3,9 +3,14 @@ title: Antennas
 layout: commonTwo.hbs
 columns: two
 description: Information about antennas and certification
+pdf-filename: antenna-guide
 ---
 
 # {{title}}
+
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/antenna-guide.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
 
 This page includes information on antennas for:
 

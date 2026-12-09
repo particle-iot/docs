@@ -5,9 +5,14 @@ layout: commonTwo.hbs
 columns: three
 redirects: true
 description: Command line interface for managing your devices for Windows, Mac OS, and Linux
+pdf-filename: cli-reference
 ---
 
 # CLI command reference
+
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/cli-reference.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
 
 {{!-- BEGIN shared-blurb 5c2a6fdf-e4c6-4dad-b4dd-ea7eed0ced53 --}}
 

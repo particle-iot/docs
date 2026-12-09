@@ -2,14 +2,15 @@
   "type": "libraries",
   "id": "pulsesensoramped_p2",
   "links": {
-    "download": "https://api.particle.io/v1/libraries/pulsesensoramped_p2/archive/0.0.1.tar.gz"
+    "download": "https://api.particle.io/v1/libraries/pulsesensoramped_p2/archive/0.0.2.tar.gz"
   },
   "attributes": {
     "name": "pulsesensoramped_p2",
-    "version": "0.0.1",
+    "version": "0.0.2",
+    "license": "MIT",
     "author": "Rob Parke",
     "sentence": "Photon 2 compatible library for pulse sensor",
-    "paragraph": "Photon 2 port of Bill Sievers PulseSensorAmped library for the Argon",
+    "paragraph": "Photon 2 port of Bill Sievers PulseSensorAmped library with filtered pulse detection, elapsed-time beat intervals, and signal-loss recovery",
     "url": "https://github.com/reparke/PulseSensorAmped_P2",
     "repository": "https://github.com/reparke/PulseSensorAmped_P2.git",
     "architectures": [],
@@ -24,10 +25,16 @@
       "added": "2024-12-17T11:10:36.117Z",
       "builds": {},
       "noExamples": true
+    },
+    "0.0.2": {
+      "added": "2026-12-03T13:01:46.040Z",
+      "builds": {},
+      "noExamples": true
     }
   },
-  "readme": "About\n===\n\nThis repo serves as the specification for what constitutes a valid Spark firmware library and an actual example library you can use as a reference when writing your own libraries.\n\nParticle Libraries can be used in the [Particle IDE](https://build.particle.io/build).\n_Soon_ you'll also be able to use them with the [Particle CLI](https://github.com/spark/particle-cli) and when compiling firmware locally with [Particle firmware](https://github.com/spark/firmware).\n\n## Table of Contents\n\nThis README describes how to create libraries as well as the Particle Library Spec.\n\nThe other files constitute the Particle Library itself:\n\n  - file, class, and function naming conventions\n  - example apps that illustrate library in action\n  - recommended approaches for test-driven embedded development\n  - metadata to set authors, license, official names\n\n## Getting Started\n\n### 1. Install Particle CLI\n\n```\n$ npm install -g particle-cli\n```\n\n### 2. Init new library\n\n```\n$ particle library init this-is-my-library-name\n```\n\n- Replace `this-is-my-library-name` with the actual lib name. Your library's name should be lower-case, dash-separated.\n\n### 3. Edit the `library.properties`, firmware .h and .cpp files\n\n- Use this repo as your guide to good library conventions.\n\n### 4. Create a GitHub repo and push to it\n\n### 5. Validate and publish\n\n```\n$ particle library validate\n```\n\nand\n\n```\n$ particle library publish\n```\n\n## Getting Support\n\n- Check out the [libraries category on the Particle community site](https://community.particle.io/category/libraries) and post a thread there!\n- To file a bug; create a GitHub issue on this repo. Be sure to include details about how to replicate it.\n\n## Contributing\n\nThis repo is meant to serve as a place to consolidate insights from conversations had about libraries on the [Particle community site](https://community.particle.io), GitHub, or elsewhere on the web. \"Proposals\" to change the spec are pull requests that both define the conventions in the README AND illustrate them in underlying code. If something doesn't seem right, start a community thread or issue pull requests to stir up the conversation about how it ought to be!\n",
+  "readme": "# pulsesensoramped_p2\n\nPulseSensor Amped support for Particle Photon 2 / P2, by Rob Parke, based on\nBill Siever's PulseSensorAmped port.\n\n## Usage\n\nSee `examples/basic_hr.cpp`. Attach the signal pin, call `start()` in `setup()`,\nand call `process()` regularly from `loop()` to deliver callbacks.\n\n```cpp\n#include <PulseSensorAmped.h>\nPulseSensor PulseSensorAmped;\n\n// In setup():\n// PulseSensorAmped.attach(A1);\n// PulseSensorAmped.start();\n\n// In loop():\n// PulseSensorAmped.process();\n```\n\nDefine either optional callback as needed:\n\n```cpp\nvoid PulseSensorAmped_data(int BPM, int IBI) {\n    // BPM averages ten intervals; IBI is the latest interval in milliseconds.\n}\nvoid PulseSensorAmped_lost() {\n    // No qualifying beat for 2.5 seconds, or a sampling gap over 20 ms.\n}\n```\n\n## Signal quality and diagnostics\n\nVersion 0.0.2 filters the raw ADC signal, applies hysteresis, and requires a\nminimum filtered amplitude of 60 ADC counts (on the 0-4095 scale). Adjust with\n`setMinimumAmplitude(counts)` only after checking the waveform. The algorithm\nretains its original 250 ms beat guard; it does not clamp BPM to a resting range.\n\n`getDiagnostics()` returns the latest raw and filtered samples, threshold,\nfiltered peak-to-peak swing, sample count, maximum sampling gap, and tracking\nstate. Reading diagnostics resets the reporting-window counters. Tracking is\na detector state, not a guarantee that each detected beat is correct.\n\nThe library prints no debug output. User callbacks run on the application\nthread when `process()` is called. Do not add serial output inside the timer\ncallback. A sustained weak or noisy signal may require sensor or wiring changes.\n\n## Release\n\nSee `CHANGELOG.md`. From this library directory, use:\n\n```sh\nparticle library upload\nparticle library publish pulsesensoramped_p2\n```\n\nFor cloud builds, pin the published version in the application project:\n\n```properties\ndependencies.pulsesensoramped_p2=0.0.2\n```\n\nLocal vendored copies must contain the same version. Preserve the included\nMIT license when redistributing the library.\n",
   "allVersions": [
+    "0.0.2",
     "0.0.1"
   ]
 }

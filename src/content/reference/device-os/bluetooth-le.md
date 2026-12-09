@@ -8,6 +8,10 @@ includeDefinitions: [api-helper, api-helper-extras,api-helper-projects,ble-seria
 
 # Bluetooth LE (BLE)
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/bluetooth-le.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 ## Introduction
 
 Gen 3 devices (Argon, Boron, Xenon) support Bluetooth. Bluetooth is used to configure your device from the Particle mobile apps for iOS and Android, and Bluetooth LE (BLE) can be used in your firmware to communicate with other devices that support BLE. 

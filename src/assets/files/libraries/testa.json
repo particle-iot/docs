@@ -15,7 +15,7 @@
     "architectures": [],
     "dependencies": {
       "neopixel": "1.0.0",
-      "particle-adxl362": "0.0.1"
+      "particle_ADXL362": "0.0.1"
     },
     "visibility": "public",
     "mine": false

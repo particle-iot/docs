@@ -16,8 +16,8 @@
       "*"
     ],
     "dependencies": {
-      "adafruit-gfx-rk": "1.5.8",
-      "sd-fat": "1.0.16"
+      "Adafruit_GFX_RK": "1.5.8",
+      "SdFat": "1.0.16"
     },
     "visibility": "public",
     "mine": false
