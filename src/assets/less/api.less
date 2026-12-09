@@ -93,27 +93,84 @@
 	content: attr(data-title);
 }
 
+// Code blocks (definition, request and response examples).
+// The default is a contained block that fits the content column in 1, 2 or 3 column pages: a small
+// caption above a code box, like the attribute lists. The full-width bands used in the three column
+// layout are below, limited to wide screens.
 .api-code {
 	padding-top: 0 !important;
-	background-color: @super-dark-gray;
+	background-color: transparent;
+	margin: 10px 0;
 
 	&::before {
-		color: @NC_HAZE;
-		background-color: @NC_HEADER;
 		display: block;
-		margin: 0 -40px;
-		padding: 10px 40px;
+		margin: 0;
+		padding: 0 0 4px;
+		font-size: 12px;
+		line-height: 30px;
+		color: var(--theme-primary-text-color);
+		background-color: transparent;
+	}
+
+	> code {
+		margin: 0;
+		padding: 10px;
+		background: @COLOR_Midnight_500;
+		border: 0;
+		border-radius: 2px;
+		overflow: auto;
+		-webkit-overflow-scrolling: touch;
 	}
 }
 
 .api-docs {
 	pre > code {
-		margin: 15px 0;
+		margin: 0;
 	}
 }
 
-.api-definition {
-	margin-top: -48px;
+// Example language selector (src/assets/js/api-example-languages.js), at the right of the caption
+.api-code.api-lang-enabled {
+	position: relative;
+}
+
+.api-lang-tabs {
+	position: absolute;
+	top: 3px;
+	right: 0;
+	display: inline-flex;
+	gap: 2px;
+	font-family: inherit;
+	line-height: 1;
+	white-space: normal;
+}
+
+.api-lang-button {
+	margin: 0;
+	padding: 4px 9px;
+	font: inherit;
+	font-size: 12px;
+	color: var(--theme-primary-text-color);
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 3px;
+	cursor: pointer;
+
+	&:hover {
+		border-color: currentColor;
+	}
+
+	&[aria-pressed="true"] {
+		font-weight: bold;
+		color: #fff;
+		background-color: #00334F;
+		border-color: #00334F;
+	}
+}
+
+// More specific than the generic .content pre > code border used on narrow screens
+.content pre.api-code > code {
+	border: 0;
 }
 
 .api-op-footer {
@@ -168,27 +225,105 @@
 }		
 
 
-@media (max-width: 1180px) {
-	.api-docs {
-		pre > code {
+// Three column layout on wide screens: the code blocks are bands across the right column, with the
+// caption in a header bar that bleeds out to the edges of the column (the pre has 40px side padding).
+@media (min-width: 1181px) {
+	.three-columns {
+		.api-code {
+			background-color: @super-dark-gray;
 			margin: 0;
+
+			&::before {
+				color: @NC_HAZE;
+				background-color: @NC_HEADER;
+				margin: 0 -40px;
+				padding: 10px 40px;
+				font-size: inherit;
+				line-height: inherit;
+			}
+
+			> code {
+				margin: 15px 0;
+				padding: 0;
+				background: transparent;
+				border: 0;
+				border-radius: 0;
+				overflow: visible;
+			}
+		}
+
+		// Pulled up beside the heading in the right column
+		.api-definition {
+			margin-top: -48px;
 		}
 	}
+}
 
-	.api-code {
-		background-color: transparent;
-		margin: 10px 0;
+
+// Cloud API documentation embedded in the Particle API JS reference (js-api-cloud-docs.js).
+// Single column: no floats or fixed widths, even on pages using the three-column layout.
+.content details.js-cloud-api {
+	clear: both;
+	float: none;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0 40px;
+	margin: 20px 0 40px;
+
+	> summary {
+		cursor: pointer;
+		font-weight: bold;
+		padding: 8px 0;
+	}
+
+	.js-cloud-api-body {
+		padding-top: 10px;
+	}
+
+	.js-cloud-api-title {
+		margin-top: 30px;
+		font-size: 1.2em;
+		font-weight: bold;
+	}
+
+	.js-cloud-api-entry + .js-cloud-api-entry {
+		border-top: var(--theme-api-li-border);
+	}
+
+	ul.api-attributes,
+	pre.api-code,
+	.js-cloud-api-description {
+		float: none;
+		clear: both;
+		width: 100%;
+		margin-left: 0;
+		margin-right: 0;
+		padding-left: 0;
+		padding-right: 0;
+		box-sizing: border-box;
+	}
+
+	pre.api-code {
+		padding: 0 !important;
+		margin: 15px 0;
+		overflow-x: auto;
 
 		&::before {
-			background-color: transparent;
 			margin: 0;
-			color: @dark-gray;
-			padding: 0;
+			padding: 10px 15px;
+			color: #fff;
+			background-color: #00334F;
+		}
+
+		> code {
+			display: block;
+			padding: 10px 15px;
+			margin: 0;
 		}
 	}
 
-	.api-attributes {
-		.api-field {
-		}
+	// The definition is pulled up under the heading in the Cloud API reference; not needed here
+	pre.api-definition {
+		margin-top: 15px;
 	}
 }

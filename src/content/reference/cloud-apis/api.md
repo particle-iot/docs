@@ -4,7 +4,8 @@ layout: api.hbs
 pdf-filename: cloud-api-reference
 epub: true
 cover: true
-columns: three
+columns: two
+includeDefinitions: [api-example-languages]
 description: Control and manage Particle IoT devices from the Internet with a REST API
 ---
 

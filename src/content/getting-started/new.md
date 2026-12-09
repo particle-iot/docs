@@ -21,6 +21,14 @@ When adding new items to this page:
 The header format must be exactly that because the search feature uses that to delimit entries, and determine the date of entries
 --}}
 
+### Cloud API docs 2026-12-09
+
+In the [Cloud API docs](/reference/cloud-apis/api/#list-devices) most examples are now switchable between curl, JavaScript, and Python. Fixed a bug where the current item you're scrolled to did not highlight on this page.
+
+### JS API docs 2026-12-09
+
+In the [JavaScript API docs](/reference/cloud-apis/javascript/#listdevices-1) details section, you can now click a disclosure triangle to see the Cloud API reference for this API for additional information.
+
 ### Library updates 2026-12-03
 
 The [library viewer](/reference/device-os/libraries/search/) has been updated for newly released or updated libraries.
