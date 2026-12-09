@@ -7,6 +7,10 @@ description: Logic cloud functions
 
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/logic.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 {{!-- BEGIN shared-blurb 75dc780e-171e-44a5-babe-7042c2fb8cfe --}}
 Logic Functions are bits of Javascript code that get called in response to a Logic Trigger, which can be:
 

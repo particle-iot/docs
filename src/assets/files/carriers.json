@@ -24319,7 +24319,9 @@
     {
       "country": "Qatar",
       "carrier": "Ooredoo",
-      "aliases": "Q-Tel",
+      "aliases": [
+        "Q-Tel"
+      ],
       "sunset2G": "?",
       "sunset3G": "?",
       "telefonicaBundle2018": {

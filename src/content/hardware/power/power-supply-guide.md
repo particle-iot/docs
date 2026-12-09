@@ -8,6 +8,10 @@ includeDefinitions: [api-helper,api-helper-cloud,api-helper-projects,zip]
 
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/power-supply-guide.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 This guide is a brief guide to power supplies for Particle devices.
 
 ## Power requirements

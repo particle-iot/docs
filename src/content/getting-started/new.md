@@ -21,7 +21,31 @@ When adding new items to this page:
 The header format must be exactly that because the search feature uses that to delimit entries, and determine the date of entries
 --}}
 
-### Updated manufacturing guide 2025-11-20
+### Cloud API docs 2026-12-09
+
+In the [Cloud API docs](/reference/cloud-apis/api/#list-devices) most examples are now switchable between curl, JavaScript, and Python. Fixed a bug where the current item you're scrolled to did not highlight on this page.
+
+### JS API docs 2026-12-09
+
+In the [JavaScript API docs](/reference/cloud-apis/javascript/#listdevices-1) details section, you can now click a disclosure triangle to see the Cloud API reference for this API for additional information.
+
+### Library updates 2026-12-03
+
+The [library viewer](/reference/device-os/libraries/search/) has been updated for newly released or updated libraries.
+
+### EPUB download 2026-12-01
+
+The [Device OS API reference](/reference/device-os/api/) and [Cloud API reference](/reference/cloud-apis/api/) now support downloading an EPUB file for eReaders.
+
+### Downloadable PDFs 2026-12-01
+
+A number of long pages that you might want to read offline now have a Download PDF button at the top of the page.
+
+### Search carrier by name 2026-11-30
+
+The cellular carrier list now has a [search by name](/reference/cellular/cellular-carriers/?tab=ByName) feature. It shows all countries that have a carrier with a similar name.
+
+### Updated manufacturing guide 2026-11-20
 
 Updated the [manufacturing guide](/scaling/guide/prototype/) with additional information.
 

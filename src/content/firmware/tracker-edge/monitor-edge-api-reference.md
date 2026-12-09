@@ -7,6 +7,10 @@ description: Monitor Edge firmware API reference
 
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/monitor-edge-api-reference.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 One difference between the Monitor One, Tracker One, and other Particle devices is that the Tracker One firmware can be used in three different ways:
 
 - Completely off-the-shelf. With its cloud-based configuration, you can use the firmware as-is with no modifications in some cases.

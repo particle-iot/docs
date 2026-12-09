@@ -45,6 +45,7 @@ var precompile = require('./precompile');
 var apidoc = require('./apidoc');
 var insertFragment = require('./insert_fragment');
 var javascriptDocsPreprocess = require('./javascript_docs_preprocess');
+var apiMappingCheck = require('./api-mapping-check');
 var git = require('git-rev');
 var path = require('path');
 var fs = require('fs');
@@ -105,7 +106,29 @@ var gitBranch;
 var pdfGenerationOptions = {
   patterns: [
     'reference/datasheets/**/*.md',
-    'reference/technical-advisory-notices/*.md'
+    'reference/technical-advisory-notices/*.md',
+    // Guides and references that suit offline reading. Set `pdf-filename:` in the frontmatter
+    // when the .md basename isn't unique, and add a {{downloadButton}} to the page.
+    'getting-started/logic-ledger/logic.md',
+    'getting-started/hardware/cellular-overview.md',
+    'getting-started/developer-tools/workbench.md',
+    'getting-started/cloud/ota-updates.md',
+    'getting-started/cloud/device-claiming.md',
+    'hardware/best-practices/watchdog-timers.md',
+    'hardware/certification/antenna.md',
+    'hardware/certification/certification-documents.md',
+    'hardware/power/power-supply-guide.md',
+    'firmware/low-power/*.md',
+    'firmware/tracker-edge/tracker-edge-api-reference.md',
+    'firmware/tracker-edge/monitor-edge-api-reference.md',
+    'reference/developer-tools/cli.md',
+    'reference/cloud-apis/api.md',
+    'reference/cloud-apis/webhooks.md',
+    'reference/cloud-apis/authentication.md',
+    'reference/device-os/firmware.md',
+    'reference/device-os/bluetooth-le.md',
+    'reference/discontinued/software/firmware-core.md',
+    'reference/discontinued/software/firmware-xenon.md'
   ],
   hashesFile: path.join(__dirname, 'pdf-generation/hashes.json'),
   distribDir: path.join(__dirname, '../src/assets/pdfs/datasheets'),
@@ -255,6 +278,8 @@ exports.metalsmith = function () {
       fragment: 'GENERATED_JAVASCRIPT_DOCS',
       preprocess: javascriptDocsPreprocess,
     }))
+    // Flag entries in generated/api-mapping.json that no longer match the generated API files
+    .use(apiMappingCheck())
     // Make all files in this directory available to any Handlebar template
     // Use partials like this: {{> arrows}}
     .use(partials({
@@ -397,34 +422,23 @@ exports.metalsmith = function () {
       },
       move: true
     }))
-    // For every Markdown page, stash a copy of the fully processed Markdown (frontmatter stripped,
+    // For select files, stash a copy of the fully processed Markdown (frontmatter stripped,
     // handlebars rendered, auto-generated content inserted) before it's rendered into HTML below.
     // The stashed copy uses a temporary .raw extension so none of the following plugins
     // (markdown, autotoc, layouts, permalinks) mistake it for a page to render; it's restored to
     // a plain .md file near the end of the pipeline so it ends up one level up from the rendered
     // index.html, e.g. reference/cloud-apis/api.md alongside reference/cloud-apis/api/index.html.
     .use(function saveRawMarkdown(files, metalsmith, done) {
-      var pages = Object.keys(files).filter(function (source) {
-        return source.endsWith('.md');
-      });
-      var pageSet = new Set(pages);
-      pages.forEach(function (source) {
-        // In the stashed copy, point internal links at the Markdown mirror when one exists
-        // for the target page, e.g. ](/reference/device-os/sleep/) becomes
-        // ](/reference/device-os/sleep.md). Links to assets, external URLs, and pages
-        // without a Markdown twin are left untouched.
-        var contents = files[source].contents.toString().replace(
-          /\]\(\/([^)#?\s]+)\/(#[^)]*)?\)/g,
-          function (match, target, anchor) {
-            if (!pageSet.has(target + '.md')) {
-              return match;
-            }
-            return '](/' + target + '.md' + (anchor || '') + ')';
-          }
-        );
-        files[source + '.raw'] = {
-          contents: Buffer.from(contents)
-        };
+      [
+        { source: 'reference/device-os/firmware.md', dest: 'reference/device-os/firmware.md.raw' },
+        { source: 'reference/cloud-apis/api.md', dest: 'reference/cloud-apis/api.md.raw' }
+      ].forEach(function (item) {
+        var file = files[item.source];
+        if (file) {
+          files[item.dest] = {
+            contents: Buffer.from(file.contents)
+          };
+        }
       });
       done();
     })

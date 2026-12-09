@@ -7,6 +7,10 @@ description: Introduction to Particle cellular devices and cellular standards
 
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/cellular-overview.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 Particle has a wide variety of cellular devices to suit many applications. There's a handy table at the end to help you device what's the best device for your application, but some explanation is in order first as there are a number of decisions to make!
 
 

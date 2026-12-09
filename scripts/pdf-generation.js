@@ -46,6 +46,8 @@ const less = require('less');
 const postcss = require('postcss');
 const autoprefixer = require('autoprefixer');
 const marked = require('marked');
+const epub = require('./pdf-generation/epub.js');
+const cover = require('./pdf-generation/cover.js');
 
 // Marks the flag set on a cloned file's metadata, and checked by content authors via
 // {{#unless pdf-generation}}...{{/unless}} to hide web-only sections from the PDF.
@@ -149,7 +151,14 @@ function postRender(options) {
           contents: clone.contents.toString('utf8'),
           // Frontmatter `title:`, carried onto the clone along with the rest of the file's
           // metadata in preRender() - used for the PDF's footer, below.
-          title: clone.title || ''
+          title: clone.title || '',
+          // Optional frontmatter `pdf-filename:` overrides the output name (default is the .md basename),
+          // for pages whose basename isn't unique, such as firmware.md or cli.md.
+          pdfName: clone['pdf-filename'] || '',
+          // Optional frontmatter `epub: true` also builds an EPUB (see pdf-generation/epub.js).
+          epub: clone.epub === true || clone.epub === 'true',
+          // Optional frontmatter `cover: true` generates a cover (title and logo) for the PDF and EPUB.
+          cover: clone.cover === true || clone.cover === 'true'
         });
       }
     });
@@ -185,12 +194,15 @@ async function generatePdfs(candidates, files, options) {
 
   try {
     for (const candidate of candidates) {
-      const basename = path.basename(candidate.originalKey, '.md');
+      const basename = candidate.pdfName || path.basename(candidate.originalKey, '.md');
       const hash = crypto.createHash('md5').update(candidate.contents).digest('hex');
       const pdfPath = path.join(distribDir, basename + '.pdf');
       const assetKey = distribAssetPrefix + '/' + basename + '.pdf';
 
-      if (existingHashes[candidate.originalKey] === hash && fs.existsSync(pdfPath)) {
+      const epubPath = path.join(distribDir, basename + '.epub');
+      const epubAssetKey = distribAssetPrefix + '/' + basename + '.epub';
+
+      if (existingHashes[candidate.originalKey] === hash && fs.existsSync(pdfPath) && (!candidate.epub || fs.existsSync(epubPath))) {
         newHashes[candidate.originalKey] = hash;
         unchanged++;
         continue;
@@ -201,9 +213,16 @@ async function generatePdfs(candidates, files, options) {
         const htmlPath = path.join(tmpDir, basename + '.html');
         fs.writeFileSync(htmlPath, html);
 
-        const coverPath = path.join(coversDir, basename + '.html');
-        const hasCover = fs.existsSync(coverPath);
-        if (!hasCover && coversDirExists) {
+        let coverPath = path.join(coversDir, basename + '.html');
+        let hasCover = fs.existsSync(coverPath);
+        let generatedCover = false;
+        if (!hasCover && candidate.cover) {
+          // No hand-made cover: generate one from the title and the logo.
+          fs.writeFileSync((coverPath = path.join(tmpDir, basename + '-cover.html')), cover.pdfCoverHtml({ title: candidate.title || basename, assetsDir: options.assetsDir }));
+          hasCover = true;
+          generatedCover = true;
+        }
+        if (!hasCover && !candidate.cover && coversDirExists) {
           console.warn('pdf-generation: no cover found for ' + basename + ' datasheet (' + coverPath + ')');
         }
 
@@ -218,6 +237,10 @@ async function generatePdfs(candidates, files, options) {
         ];
         if (hasCover) {
           args.push('cover', coverPath);
+          if (generatedCover) {
+            // Page options after an object apply to just that object: no footer on the cover page.
+            args.push('--footer-left', ' ', '--footer-right', ' ');
+          }
         }
         args.push('toc', '--xsl-style-sheet', xslFile);
         args.push(htmlPath, pdfPath);
@@ -230,6 +253,26 @@ async function generatePdfs(candidates, files, options) {
           mode: '0644',
           stats: fs.statSync(pdfPath)
         };
+
+        if (candidate.epub) {
+          console.log('pdf-generation: generating ' + basename + '.epub');
+          const result = await epub.buildEpub(candidate.contents, {
+            title: candidate.title || basename,
+            identifier: 'urn:particle:docs:' + basename,
+            assetsDir: options.assetsDir,
+            cover: candidate.cover ? cover.epubCoverPng({ title: candidate.title || basename, assetsDir: options.assetsDir }) : null
+          });
+          if (result.brokenLinks || result.missingImages) {
+            console.warn('pdf-generation: ' + basename + '.epub: ' + result.brokenLinks + ' broken in-page links removed, '
+              + result.missingImages + ' images skipped');
+          }
+          fs.writeFileSync(epubPath, result.buffer);
+          files[epubAssetKey] = {
+            contents: result.buffer,
+            mode: '0644',
+            stats: fs.statSync(epubPath)
+          };
+        }
 
         newHashes[candidate.originalKey] = hash;
         generated++;

@@ -14,7 +14,7 @@
     "repository": "https://github.com/ensonic/photon-waveout.git",
     "architectures": [],
     "dependencies": {
-      "spark-interval-timer": "1.3.3"
+      "SparkIntervalTimer": "1.3.3"
     },
     "visibility": "public",
     "mine": false

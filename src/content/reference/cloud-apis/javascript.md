@@ -2,6 +2,7 @@
 title: Particle API JS (Javascript SDK)
 layout: commonTwo.hbs
 columns: three
+includeDefinitions: [js-api-cloud-docs]
 description: Manage your Particle IoT device your IoT device from a web browser or server (node.js) using Javascript
 ---
 
@@ -67,7 +68,7 @@ Here are some common use cases of using the functions in the Javascript library.
 
 ### login
 
-You can create an account [here](https://build.particle.io/signup). Use the token from [`login`](#login) as the `auth` parameter in other calls.
+You can create an account [here](https://build.particle.io/signup). Use the token from [`login`](#login-1) as the `auth` parameter in other calls.
 
 ```javascript
 var Particle = require('particle-api-js');
@@ -88,7 +89,7 @@ particle.login({username: 'user@email.com', password: 'pass'}).then(
 
 ### listDevices
 
-List devices for a user with [`listDevices`](#listdevices).
+List devices for a user with [`listDevices`](#listdevices-1).
 
 ```javascript
 var token; // from result of particle.login
@@ -107,7 +108,7 @@ devicesPr.then(
 
 ### callFunction
 
-Call a function in device with [`callFunction`](#callfunction).
+Call a function in device with [`callFunction`](#callfunction-1).
 
 ```javascript
 var fnPr = particle.callFunction({ deviceId: 'DEVICE_ID', name: 'brew', argument: 'D0:HIGH', auth: token });
@@ -129,7 +130,7 @@ If the function call succeeds, `data.return_value` is the value returned by the 
 
 ### claimDevice
 
-Claims device and adds it to the user account with [`claimDevice`](#claimdevice)
+Claims device and adds it to the user account with [`claimDevice`](#claimdevice-1)
 
 ```javascript
 particle.claimDevice({ deviceId: 'DEVICE_ID', auth: token }).then(function(data) {
@@ -141,7 +142,7 @@ particle.claimDevice({ deviceId: 'DEVICE_ID', auth: token }).then(function(data)
 
 ### flashDevice
 
-Flash firmware to device with [`flashDevice`](#flashdevice)
+Flash firmware to device with [`flashDevice`](#flashdevice-1)
 
 ```javascript
 particle.flashDevice({ deviceId: 'DEVICE_ID', files: { file1: './path/file1' }, auth: token }).then(function(data) {
@@ -153,7 +154,7 @@ particle.flashDevice({ deviceId: 'DEVICE_ID', files: { file1: './path/file1' }, 
 
 ### getDevice
 
-Gets all attributes for the device with [`getDevice`](#getdevice)
+Gets all attributes for the device with [`getDevice`](#getdevice-1)
 
 ```javascript
 var devicesPr = particle.getDevice({ deviceId: 'DEVICE_ID', auth: token });
@@ -170,7 +171,7 @@ devicesPr.then(
 
 ### getVariable
 
-Gets a variable value for the device with [`getVariable`](#getvariable)
+Gets a variable value for the device with [`getVariable`](#getvariable-1)
 
 ```javascript
 particle.getVariable({ deviceId: 'DEVICE_ID', name: 'temp', auth: token }).then(function(data) {
@@ -187,7 +188,7 @@ If getting the variable succeeds, `data.body.result` is the value of the variabl
 
 ### removeDevice
 
-Removes device from the user account with [`removeDevice`](#removedevice)
+Removes device from the user account with [`removeDevice`](#removedevice-1)
 
 ```javascript
 particle.removeDevice({ deviceId: 'DEVICE_ID', auth: token }).then(function(data) {
@@ -199,7 +200,7 @@ particle.removeDevice({ deviceId: 'DEVICE_ID', auth: token }).then(function(data
 
 ### renameDevice
 
-Renames device for the user account with [`renameDevice`](#renamedevice)
+Renames device for the user account with [`renameDevice`](#renamedevice-1)
 
 ```javascript
 particle.renameDevice({ deviceId: 'DEVICE_ID', name: 'new-name', auth: token }).then(function(data) {
@@ -211,7 +212,7 @@ particle.renameDevice({ deviceId: 'DEVICE_ID', name: 'new-name', auth: token }).
 
 ### signalDevice
 
-Send a signal to the device to shout rainbows with [`signalDevice`](#signaldevice)
+Send a signal to the device to shout rainbows with [`signalDevice`](#signaldevice-1)
 
 ```javascript
 particle.signalDevice({ deviceId: 'DEVICE_ID', signal: true, auth: token }).then(function(data) {
@@ -233,7 +234,7 @@ particle.signalDevice({ deviceId: 'DEVICE_ID', signal: false, auth: token }).the
 
 ### sendPublicKey
 
-Send public key for a device to the cloud with [`sendPublicKey`](#sendpublickey)
+Send public key for a device to the cloud with [`sendPublicKey`](#sendpublickey-1)
 
 ```javascript
 particle.sendPublicKey({ deviceId: 'DEVICE_ID', key: 'key', auth: token }).then(function(data) {
@@ -245,7 +246,7 @@ particle.sendPublicKey({ deviceId: 'DEVICE_ID', key: 'key', auth: token }).then(
 
 ### getEventStream
 
-Get event listener to an stream in the Particle cloud with [`getEventStream`](#geteventstream)
+Get event listener to an stream in the Particle cloud with [`getEventStream`](#geteventstream-1)
 
 ```javascript
 //Get events filtered by name
@@ -330,7 +331,7 @@ particle.getEventStream(options).then(function(stream) {
 
 ### publishEvent
 
-Register an event stream in the Particle cloud with [`publishEvent`](#publishevent)
+Register an event stream in the Particle cloud with [`publishEvent`](#publishevent-1)
 
 ```javascript
 var publishEventPr = particle.publishEvent({ name: 'test', data: JSON.stringify({ ok: true }), auth: token });
@@ -349,7 +350,7 @@ publishEventPr.then(
 
 ### compileCode
 
-Compiles files in the Particle cloud with [`compileCode`](#compilecode)
+Compiles files in the Particle cloud with [`compileCode`](#compilecode-1)
 
 ```javascript
 var ccPr = particle.compileCode({ files: { 'main.cpp': './project/main.cpp', 'my_lib/lib.cpp': './project/my_lib/lib.cpp' }, auth: token });
@@ -364,13 +365,13 @@ ccPr.then(
 
 ### Flashing
 
-Flash firmware to a device with [`flashDevice`](#flashdevice)
+Flash firmware to a device with [`flashDevice`](#flashdevice-1)
 
 ## User management
 
 ### createUser
 
-Creates a user in the Particle cloud with [`createUser`](#createuser)
+Creates a user in the Particle cloud with [`createUser`](#createuser-1)
 
 ```javascript
 particle.createUser({ username: 'example@email.com', password: 'pass' }).then(function(data) {
@@ -411,7 +412,7 @@ particle.listAccessTokens({ username: 'u@m.com', password: 'pass' }).then(functi
 
 ### deleteAccessToken
 
-Removes an access token from the Particle cloud for the specified user with [`deleteAccessToken`](#deleteaccesstoken)
+Removes an access token from the Particle cloud for the specified user with [`deleteAccessToken`](#deleteaccesstoken-1)
 
 ```javascript
 particle.deleteAccessToken({ username: 'u@m.com', password: 'pass', token: 'token' }).then(function(data) {
