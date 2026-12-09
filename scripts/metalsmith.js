@@ -45,6 +45,7 @@ var precompile = require('./precompile');
 var apidoc = require('./apidoc');
 var insertFragment = require('./insert_fragment');
 var javascriptDocsPreprocess = require('./javascript_docs_preprocess');
+var apiMappingCheck = require('./api-mapping-check');
 var git = require('git-rev');
 var path = require('path');
 var fs = require('fs');
@@ -277,6 +278,8 @@ exports.metalsmith = function () {
       fragment: 'GENERATED_JAVASCRIPT_DOCS',
       preprocess: javascriptDocsPreprocess,
     }))
+    // Flag entries in generated/api-mapping.json that no longer match the generated API files
+    .use(apiMappingCheck())
     // Make all files in this directory available to any Handlebar template
     // Use partials like this: {{> arrows}}
     .use(partials({

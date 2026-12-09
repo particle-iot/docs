@@ -1,0 +1,3896 @@
+{
+  "description": "Maps entries between generated/api-service.json (apidoc), generated/javascript.md (particle-api-js docs; the requested \"javascript.json\" does not exist, the JS docs are Markdown) and generated/particle_api.postman_collection.json. Curated by hand; scripts/api-mapping-check.js flags drift into \"flags\" after the generated files are rebuilt.",
+  "identifiers": {
+    "apiService": "\"<type> <url> | <title>\"  (type+url alone is NOT unique: 15 pairs repeat with different titles; type+url+title is unique)",
+    "postman": "\"<METHOD lowercased> <url without {{url}} prefix> | <request name>\"  (request name == apidoc title)",
+    "javascript": "\"<method name>\" = the ### heading in javascript.md (unique)"
+  },
+  "matchTypes": {
+    "exact": "JS verb+URI equals the API entry and no other entry shares them",
+    "disambiguated": "JS verb+URI is shared by several API entries; picked by meaning (title/options)",
+    "partial": "JS method is generic and can perform this operation among others",
+    "inferred": "URL or verb differs between JS and API docs; matched by meaning/name"
+  },
+  "mappings": [
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/oauth/token",
+        "title": "Generate an access token",
+        "name": "PostOauthToken",
+        "group": "Authentication",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/oauth/token",
+        "name": "Generate an access token",
+        "folder": "Authentication"
+      },
+      "javascript": [
+        {
+          "method": "login",
+          "match": "exact"
+        },
+        {
+          "method": "sendOtp",
+          "match": "exact"
+        },
+        {
+          "method": "loginAsClientOwner",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/access_tokens/:token",
+        "title": "Delete an access token",
+        "name": "DeleteAccessToken",
+        "group": "Authentication",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/access_tokens/:token",
+        "name": "Delete an access token",
+        "folder": "Authentication"
+      },
+      "javascript": [
+        {
+          "method": "deleteAccessToken",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/access_tokens",
+        "title": "Delete all active access tokens",
+        "name": "DeleteActiveAccessTokens",
+        "group": "Authentication",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/access_tokens",
+        "name": "Delete all active access tokens",
+        "folder": "Authentication"
+      },
+      "javascript": [
+        {
+          "method": "deleteActiveAccessTokens",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/access_tokens/current",
+        "title": "Delete current access token",
+        "name": "DeleteCurrentAccessToken",
+        "group": "Authentication",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/access_tokens/current",
+        "name": "Delete current access token",
+        "folder": "Authentication"
+      },
+      "javascript": [
+        {
+          "method": "deleteCurrentAccessToken",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/access_tokens/current",
+        "title": "Get the current access token information",
+        "name": "GetCurrentAccessToken",
+        "group": "Authentication",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/access_tokens/current",
+        "name": "Get the current access token information",
+        "folder": "Authentication"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/config",
+        "title": "Get product configuration",
+        "name": "GetProductConfig",
+        "group": "Configuration",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/config",
+        "name": "Get product configuration",
+        "folder": "Configuration"
+      },
+      "javascript": [
+        {
+          "method": "getProductConfiguration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/config/:deviceId",
+        "title": "Get device configuration",
+        "name": "GetDeviceConfig",
+        "group": "Configuration",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/config/:deviceId",
+        "name": "Get device configuration",
+        "folder": "Configuration"
+      },
+      "javascript": [
+        {
+          "method": "getProductDeviceConfiguration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/config",
+        "title": "Get product schema",
+        "name": "GetProductConfigSchema",
+        "group": "Configuration",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/config",
+        "name": "Get product schema",
+        "folder": "Configuration"
+      },
+      "javascript": [
+        {
+          "method": "getProductConfigurationSchema",
+          "match": "disambiguated",
+          "note": "Same URL as configuration, distinguished by Accept header"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/config/:deviceId",
+        "title": "Get device schema",
+        "name": "GetDeviceConfigSchema",
+        "group": "Configuration",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/config/:deviceId",
+        "name": "Get device schema",
+        "folder": "Configuration"
+      },
+      "javascript": [
+        {
+          "method": "getProductDeviceConfigurationSchema",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/products/:productIdOrSlug/config",
+        "title": "Delete product configuration schema",
+        "name": "DeleteProductConfigSchema",
+        "group": "Configuration",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/products/:productIdOrSlug/config",
+        "name": "Delete product configuration schema",
+        "folder": "Configuration"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/config",
+        "title": "Set product configuration",
+        "name": "SetProductConfig",
+        "group": "Configuration",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/config",
+        "name": "Set product configuration",
+        "folder": "Configuration"
+      },
+      "javascript": [
+        {
+          "method": "setProductConfiguration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/config",
+        "title": "Set product configuration schema",
+        "name": "SetProductConfigSchema",
+        "group": "Configuration",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/config",
+        "name": "Set product configuration schema",
+        "folder": "Configuration"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/products/:productIdOrSlug/config/:deviceId",
+        "title": "Delete device configuration schema",
+        "name": "DeleteDeviceConfigSchema",
+        "group": "Configuration",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/products/:productIdOrSlug/config/:deviceId",
+        "name": "Delete device configuration schema",
+        "folder": "Configuration"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/config/:deviceId",
+        "title": "Set device configuration",
+        "name": "SetDeviceConfig",
+        "group": "Configuration",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/config/:deviceId",
+        "name": "Set device configuration",
+        "folder": "Configuration"
+      },
+      "javascript": [
+        {
+          "method": "setProductDeviceConfiguration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/config/:deviceId",
+        "title": "Set device configuration schema",
+        "name": "SetDeviceSchema",
+        "group": "Configuration",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/config/:deviceId",
+        "name": "Set device configuration schema",
+        "folder": "Configuration"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/products/:productIdOrSlug/customers/:customerEmail",
+        "title": "Delete a customer",
+        "name": "deleteCustomer",
+        "group": "Customers",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/products/:productIdOrSlug/customers/:customerEmail",
+        "name": "Delete a customer",
+        "folder": "Customers"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/customers",
+        "title": "Create a customer - Access token",
+        "name": "CreateCustomer",
+        "group": "Customers",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/customers",
+        "name": "Create a customer - Access token",
+        "folder": "Customers"
+      },
+      "javascript": [
+        {
+          "method": "createCustomer",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/customers",
+        "title": "Create a customer - Client credentials",
+        "name": "CreateCustomer",
+        "group": "Customers",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/customers",
+        "name": "Create a customer - Client credentials",
+        "folder": "Customers"
+      },
+      "javascript": [
+        {
+          "method": "createCustomer",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/customers",
+        "title": "Create a customer - Implicit",
+        "name": "CreateCustomer",
+        "group": "Customers",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/customers",
+        "name": "Create a customer - Implicit",
+        "folder": "Customers"
+      },
+      "javascript": [
+        {
+          "method": "createCustomer",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/customers",
+        "title": "List customers for a product",
+        "name": "ListProductCustomers",
+        "group": "Customers",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/customers",
+        "name": "List customers for a product",
+        "folder": "Customers"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/oauth/token",
+        "title": "Generate a customer scoped access token",
+        "name": "PostOauthToken",
+        "group": "Customers",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/oauth/token",
+        "name": "Generate a customer scoped access token",
+        "folder": "Customers"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/customers/:customerEmail",
+        "title": "Update customer password",
+        "name": "updateCustomerPassword",
+        "group": "Customers",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/customers/:customerEmail",
+        "name": "Update customer password",
+        "folder": "Customers"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/devices",
+        "title": "Claim a device",
+        "name": "ClaimDevice",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/devices",
+        "name": "Claim a device",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "claimDevice",
+          "match": "exact"
+        },
+        {
+          "method": "provisionDevice",
+          "match": "partial",
+          "note": "Same POST /v1/devices endpoint"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/products/:productIdOrSlug/devices/:deviceId",
+        "title": "Remove device from product",
+        "name": "removeDeviceFromProduct",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices/:deviceId",
+        "name": "Remove device from product",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "removeDevice",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/devices/:deviceId",
+        "title": "Unclaim device",
+        "name": "unclaimDevice",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/devices/:deviceId",
+        "name": "Unclaim device",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "removeDevice",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/devices/:deviceId",
+        "title": "Signal a device",
+        "name": "signalDevice",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/devices/:deviceId",
+        "name": "Signal a device",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "signalDevice",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/devices/:deviceId",
+        "title": "Force enable OTA updates",
+        "name": "forceUpdates",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/devices/:deviceId",
+        "name": "Force enable OTA updates",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "updateDevice",
+          "match": "partial"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/serial_numbers/:serial_number",
+        "title": "Look up device identification from a serial number",
+        "name": "GetV1Serial_numbersSerial_number",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/serial_numbers/:serial_number",
+        "name": "Look up device identification from a serial number",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "lookupSerialNumber",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/devices",
+        "title": "List devices",
+        "name": "ListDevices",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/devices",
+        "name": "List devices",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "listDevices",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/devices",
+        "title": "List devices in a product",
+        "name": "listDevicesForProduct",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices",
+        "name": "List devices in a product",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "listDevices",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/devices",
+        "title": "Import devices into product",
+        "name": "importDevicesIntoProduct",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices",
+        "name": "Import devices into product",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "addDeviceToProduct",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/device_orders",
+        "title": "List device orders for a product",
+        "name": "listDeviceOrdersForProduct",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/device_orders",
+        "name": "List device orders for a product",
+        "folder": "Devices"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/devices/:deviceId",
+        "title": "Get device information",
+        "name": "GetDevice",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/devices/:deviceId",
+        "name": "Get device information",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "getDevice",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/devices/:deviceId",
+        "title": "Get product device information",
+        "name": "GetProductDevice",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices/:deviceId",
+        "name": "Get product device information",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "getDevice",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/devices/:deviceId/:varName",
+        "title": "Get a variable value",
+        "name": "GetDeviceVariable",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/devices/:deviceId/:varName",
+        "name": "Get a variable value",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "getVariable",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/devices/:deviceId/:functionName",
+        "title": "Call a function",
+        "name": "PostV1DevicesDeviceidFunctionname",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/devices/:deviceId/:functionName",
+        "name": "Call a function",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "callFunction",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/devices/:deviceId/ping",
+        "title": "Ping a device",
+        "name": "PutV1DevicesDeviceidPing",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/devices/:deviceId/ping",
+        "name": "Ping a device",
+        "folder": "Devices"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/devices/:deviceId/unprotect",
+        "title": "Put a device into Service Mode (unprotect)",
+        "name": "PutV1DevicesDeviceidUnprotect",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/devices/:deviceId/unprotect",
+        "name": "Put a device into Service Mode (unprotect)",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "unprotectDevice",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/devices/:deviceId",
+        "title": "Rename a device",
+        "name": "updateDeviceName",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/devices/:deviceId",
+        "name": "Rename a device",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "renameDevice",
+          "match": "disambiguated"
+        },
+        {
+          "method": "updateDevice",
+          "match": "partial",
+          "note": "Generic PUT /v1/devices/:deviceId; one JS call can carry any of these"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/devices/:deviceId",
+        "title": "Add device notes",
+        "name": "updateDeviceNotes",
+        "group": "Devices",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/devices/:deviceId",
+        "name": "Add device notes",
+        "folder": "Devices"
+      },
+      "javascript": [
+        {
+          "method": "setDeviceNotes",
+          "match": "disambiguated"
+        },
+        {
+          "method": "updateDevice",
+          "match": "partial"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/diagnostics/:deviceId/update",
+        "title": "Refresh device vitals",
+        "name": "updateDeviceDiagnostics",
+        "group": "Diagnostics",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/diagnostics/:deviceId/update",
+        "name": "Refresh device vitals",
+        "folder": "Diagnostics"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "publish",
+        "url": "spark/device/diagnostics/update",
+        "title": "Device vitals event",
+        "name": "deviceVitals",
+        "group": "Diagnostics",
+        "file": "api-service.json"
+      },
+      "postman": null,
+      "javascript": [],
+      "notes": "No Postman entry (not an HTTP request, e.g. an event)"
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/diagnostics/:deviceId/last",
+        "title": "Get last known device vitals",
+        "name": "getLastDeviceDiagnostics",
+        "group": "Diagnostics",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/diagnostics/:deviceId/last",
+        "name": "Get last known device vitals",
+        "folder": "Diagnostics"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/diagnostics/:deviceId",
+        "title": "Get all historical device vitals",
+        "name": "getAllDeviceDiagnostics",
+        "group": "Diagnostics",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/diagnostics/:deviceId",
+        "name": "Get all historical device vitals",
+        "folder": "Diagnostics"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/sims/:iccid/status",
+        "title": "Get cellular network status",
+        "name": "getCellularNetworkStatus",
+        "group": "Diagnostics",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/sims/:iccid/status",
+        "name": "Get cellular network status",
+        "folder": "Diagnostics"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/env",
+        "title": "List environment variables",
+        "name": "listEnv",
+        "group": "Env",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/env",
+        "name": "List environment variables",
+        "folder": "Env"
+      },
+      "javascript": [
+        {
+          "method": "listEnvVars",
+          "match": "exact",
+          "note": "Sandbox scope (/v1/env); JS also targets product/org/device scopes that api-service does not document"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/env/:key",
+        "title": "Set environment variable",
+        "name": "setEnv",
+        "group": "Env",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/env/:key",
+        "name": "Set environment variable",
+        "folder": "Env"
+      },
+      "javascript": [
+        {
+          "method": "setEnvVar",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/env/:key",
+        "title": "Delete environment variable",
+        "name": "deleteEnv",
+        "group": "Env",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/env/:key",
+        "name": "Delete environment variable",
+        "folder": "Env"
+      },
+      "javascript": [
+        {
+          "method": "deleteEnvVar",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "patch",
+        "url": "/v1/env",
+        "title": "Bulk update environment variables",
+        "name": "patchEnv",
+        "group": "Env",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PATCH",
+        "url": "{{url}}/v1/env",
+        "name": "Bulk update environment variables",
+        "folder": "Env"
+      },
+      "javascript": [
+        {
+          "method": "updateEnvVars",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/env/render",
+        "title": "Render environment variables",
+        "name": "renderEnv",
+        "group": "Env",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/env/render",
+        "name": "Render environment variables",
+        "folder": "Env"
+      },
+      "javascript": [
+        {
+          "method": "renderEnvVars",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/env/rollout",
+        "title": "Review environment variables rollout",
+        "name": "reviewEnvRollout",
+        "group": "Env",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/env/rollout",
+        "name": "Review environment variables rollout",
+        "folder": "Env"
+      },
+      "javascript": [
+        {
+          "method": "reviewEnvVarsRollout",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/env/rollout",
+        "title": "Start environment variables rollout",
+        "name": "startEnvRollout",
+        "group": "Env",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/env/rollout",
+        "name": "Start environment variables rollout",
+        "folder": "Env"
+      },
+      "javascript": [
+        {
+          "method": "startEnvVarsRollout",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/events/:eventPrefix",
+        "title": "Get a stream of events",
+        "name": "GetEvents",
+        "group": "Events",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/events/:eventPrefix",
+        "name": "Get a stream of events",
+        "folder": "Events"
+      },
+      "javascript": [
+        {
+          "method": "getEventStream",
+          "match": "inferred",
+          "note": "Streaming; JS builds the URL from deviceId/product/org options"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/devices/events/:eventPrefix",
+        "title": "Get a stream of your events",
+        "name": "GetDeviceEvents",
+        "group": "Events",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/devices/events/:eventPrefix",
+        "name": "Get a stream of your events",
+        "folder": "Events"
+      },
+      "javascript": [
+        {
+          "method": "getEventStream",
+          "match": "inferred"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/devices/:deviceId/events/:eventPrefix",
+        "title": "Get a stream of events for a device",
+        "name": "GetDeviceEvents",
+        "group": "Events",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/devices/:deviceId/events/:eventPrefix",
+        "name": "Get a stream of events for a device",
+        "folder": "Events"
+      },
+      "javascript": [
+        {
+          "method": "getEventStream",
+          "match": "inferred"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/events/:eventPrefix",
+        "title": "Product event stream",
+        "name": "GetProductEvents",
+        "group": "Events",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/events/:eventPrefix",
+        "name": "Product event stream",
+        "folder": "Events"
+      },
+      "javascript": [
+        {
+          "method": "getEventStream",
+          "match": "inferred"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/orgs/:orgIdOrSlug/events/:eventPrefix",
+        "title": "Organization event stream",
+        "name": "GetOrgEvents",
+        "group": "Events",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/orgs/:orgIdOrSlug/events/:eventPrefix",
+        "name": "Organization event stream",
+        "folder": "Events"
+      },
+      "javascript": [
+        {
+          "method": "getEventStream",
+          "match": "inferred"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/devices/events",
+        "title": "Publish an event",
+        "name": "CreateEvent",
+        "group": "Events",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/devices/events",
+        "name": "Publish an event",
+        "folder": "Events"
+      },
+      "javascript": [
+        {
+          "method": "publishEvent",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/events",
+        "title": "Publish a product event",
+        "name": "PublishProductEvent",
+        "group": "Events",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/events",
+        "name": "Publish a product event",
+        "folder": "Events"
+      },
+      "javascript": [
+        {
+          "method": "publishEvent",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/orgs/:orgIdOrSlug/events",
+        "title": "Publish an organization event",
+        "name": "PublishOrgEvent",
+        "group": "Events",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/orgs/:orgIdOrSlug/events",
+        "name": "Publish an organization event",
+        "folder": "Events"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/devices/:deviceId",
+        "title": "Flash a device with source code",
+        "name": "FlashSourceCode",
+        "group": "Firmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/devices/:deviceId",
+        "name": "Flash a device with source code",
+        "folder": "Firmware"
+      },
+      "javascript": [
+        {
+          "method": "flashDevice",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/devices/:deviceId",
+        "title": "Flash a device with a pre-compiled binary",
+        "name": "UpdateDeviceFirmware",
+        "group": "Firmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/devices/:deviceId",
+        "name": "Flash a device with a pre-compiled binary",
+        "folder": "Firmware"
+      },
+      "javascript": [
+        {
+          "method": "flashDevice",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/devices/:deviceId",
+        "title": "Flash a device with a bundle",
+        "name": "UpdateDeviceFirmware",
+        "group": "Firmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/devices/:deviceId",
+        "name": "Flash a device with a bundle",
+        "folder": "Firmware"
+      },
+      "javascript": [
+        {
+          "method": "flashDevice",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/binaries",
+        "title": "Compile source code",
+        "name": "compileSource",
+        "group": "Firmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/binaries",
+        "name": "Compile source code",
+        "folder": "Firmware"
+      },
+      "javascript": [
+        {
+          "method": "compileCode",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/build_targets",
+        "title": "List firmware build targets",
+        "name": "listBuildTargets",
+        "group": "Firmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/build_targets",
+        "name": "List firmware build targets",
+        "folder": "Firmware"
+      },
+      "javascript": [
+        {
+          "method": "listBuildTargets",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/devices/:deviceId",
+        "title": "Lock product device",
+        "name": "lockProductDevice",
+        "group": "Firmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices/:deviceId",
+        "name": "Lock product device",
+        "folder": "Firmware"
+      },
+      "javascript": [
+        {
+          "method": "lockDeviceProductFirmware",
+          "match": "disambiguated"
+        },
+        {
+          "method": "updateDevice",
+          "match": "partial"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/devices/:deviceId",
+        "title": "Unlock product device",
+        "name": "unlockProductDevice",
+        "group": "Firmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices/:deviceId",
+        "name": "Unlock product device",
+        "folder": "Firmware"
+      },
+      "javascript": [
+        {
+          "method": "unlockDeviceProductFirmware",
+          "match": "disambiguated"
+        },
+        {
+          "method": "updateDevice",
+          "match": "partial"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/devices/:deviceId",
+        "title": "Mark product development device",
+        "name": "markProductDevelopmentDevice",
+        "group": "Firmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices/:deviceId",
+        "name": "Mark product development device",
+        "folder": "Firmware"
+      },
+      "javascript": [
+        {
+          "method": "markAsDevelopmentDevice",
+          "match": "disambiguated"
+        },
+        {
+          "method": "updateDevice",
+          "match": "partial"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/devices/:deviceId",
+        "title": "Unmark product development device",
+        "name": "unmarkProductDevelopmentDevice",
+        "group": "Firmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices/:deviceId",
+        "name": "Unmark product development device",
+        "folder": "Firmware"
+      },
+      "javascript": [
+        {
+          "method": "markAsDevelopmentDevice",
+          "match": "disambiguated"
+        },
+        {
+          "method": "updateDevice",
+          "match": "partial"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/metrics/online",
+        "title": "Get online devices metrics",
+        "name": "getOnlineMetrics",
+        "group": "FleetHealth",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/metrics/online",
+        "name": "Get online devices metrics",
+        "folder": "FleetHealth"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/metrics/events",
+        "title": "Get event traffic health metrics",
+        "name": "getEventsMetrics",
+        "group": "FleetHealth",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/metrics/events",
+        "name": "Get event traffic health metrics",
+        "folder": "FleetHealth"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/metrics/integration",
+        "title": "Get integration traffic health metrics",
+        "name": "getIntegrationMetrics",
+        "group": "FleetHealth",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/metrics/integration",
+        "name": "Get integration traffic health metrics",
+        "folder": "FleetHealth"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/metrics/functions",
+        "title": "Get cloud function call health metrics",
+        "name": "getFunctionsMetrics",
+        "group": "FleetHealth",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/metrics/functions",
+        "name": "Get cloud function call health metrics",
+        "folder": "FleetHealth"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/metrics/variables",
+        "title": "Get cloud variable request health metrics",
+        "name": "getVariablesMetrics",
+        "group": "FleetHealth",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/metrics/variables",
+        "name": "Get cloud variable request health metrics",
+        "folder": "FleetHealth"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/groups/:groupName",
+        "title": "Get device group",
+        "name": "getDeviceGroup",
+        "group": "Groups",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/groups/:groupName",
+        "name": "Get device group",
+        "folder": "Groups"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/groups",
+        "title": "List device groups",
+        "name": "getDeviceGroups",
+        "group": "Groups",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/groups",
+        "name": "List device groups",
+        "folder": "Groups"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/groups",
+        "title": "Create device group",
+        "name": "createDeviceGroup",
+        "group": "Groups",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/groups",
+        "name": "Create device group",
+        "folder": "Groups"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/groups/:groupName",
+        "title": "Edit device group",
+        "name": "updateDeviceGroup",
+        "group": "Groups",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/groups/:groupName",
+        "name": "Edit device group",
+        "folder": "Groups"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/products/:productIdOrSlug/groups/:groupName",
+        "title": "Delete device group",
+        "name": "deleteDeviceGroup",
+        "group": "Groups",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/products/:productIdOrSlug/groups/:groupName",
+        "name": "Delete device group",
+        "folder": "Groups"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/devices/:deviceId",
+        "title": "Assign groups to a device",
+        "name": "updateDeviceGroups",
+        "group": "Groups",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices/:deviceId",
+        "name": "Assign groups to a device",
+        "folder": "Groups"
+      },
+      "javascript": [
+        {
+          "method": "updateDevice",
+          "match": "partial"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/devices",
+        "title": "Batch assign groups to devices",
+        "name": "batchAssignDeviceGroups",
+        "group": "Groups",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices",
+        "name": "Batch assign groups to devices",
+        "folder": "Groups"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/impact",
+        "title": "Impact of taking action",
+        "name": "getDeviceGroupsImpact",
+        "group": "Groups",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/impact",
+        "name": "Impact of taking action",
+        "folder": "Groups"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/integrations",
+        "title": "List integrations",
+        "name": "listIntegrations",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/integrations",
+        "name": "List integrations",
+        "folder": "Integrations"
+      },
+      "javascript": [
+        {
+          "method": "listWebhooks",
+          "match": "inferred",
+          "note": "JS uses legacy /v1/webhooks; API doc uses /v1/integrations"
+        },
+        {
+          "method": "listIntegrations",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/integrations/:integrationId/test",
+        "title": "Test an integration",
+        "name": "PostV1IntegrationsIntegrationidTest",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/integrations/:integrationId/test",
+        "name": "Test an integration",
+        "folder": "Integrations"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/integrations/:integrationId",
+        "title": "Delete an integration",
+        "name": "Delete_Integration",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/integrations/:integrationId",
+        "name": "Delete an integration",
+        "folder": "Integrations"
+      },
+      "javascript": [
+        {
+          "method": "deleteWebhook",
+          "match": "inferred",
+          "note": "JS uses legacy /v1/webhooks; API doc uses /v1/integrations"
+        },
+        {
+          "method": "deleteIntegration",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/integrations",
+        "title": "Create a webhook",
+        "name": "CreateWebhook",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/integrations",
+        "name": "Create a webhook",
+        "folder": "Integrations"
+      },
+      "javascript": [
+        {
+          "method": "createWebhook",
+          "match": "inferred",
+          "note": "JS uses legacy /v1/webhooks; API doc uses /v1/integrations"
+        },
+        {
+          "method": "createIntegration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/integrations",
+        "title": "Enable Azure IoT Hub integration",
+        "name": "enableIoTHubIntegration",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/integrations",
+        "name": "Enable Azure IoT Hub integration",
+        "folder": "Integrations"
+      },
+      "javascript": [
+        {
+          "method": "createIntegration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/integrations",
+        "title": "Enable Google Cloud Platform integration",
+        "name": "enableGoogleCloudPlatformSubIntegration",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/integrations",
+        "name": "Enable Google Cloud Platform integration",
+        "folder": "Integrations"
+      },
+      "javascript": [
+        {
+          "method": "createIntegration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/integrations",
+        "title": "Enable Google Maps integration",
+        "name": "enableGoogleCloudMapsIntegration",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/integrations",
+        "name": "Enable Google Maps integration",
+        "folder": "Integrations"
+      },
+      "javascript": [
+        {
+          "method": "createIntegration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/integrations/:integrationId",
+        "title": "Edit a Webhook",
+        "name": "PutV1IntegrationsIntegrationid",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/integrations/:integrationId",
+        "name": "Edit a Webhook",
+        "folder": "Integrations"
+      },
+      "javascript": [
+        {
+          "method": "editIntegration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/integrations/:integrationId",
+        "title": "Edit Azure IoT Hub Integration",
+        "name": "PutV1IntegrationsIntegrationid",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/integrations/:integrationId",
+        "name": "Edit Azure IoT Hub Integration",
+        "folder": "Integrations"
+      },
+      "javascript": [
+        {
+          "method": "editIntegration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/integrations/:integrationId",
+        "title": "Edit Google Cloud Platform Integration",
+        "name": "PutV1IntegrationsIntegrationid",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/integrations/:integrationId",
+        "name": "Edit Google Cloud Platform Integration",
+        "folder": "Integrations"
+      },
+      "javascript": [
+        {
+          "method": "editIntegration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/integrations/:integrationId",
+        "title": "Edit Google Maps Integration",
+        "name": "PutV1IntegrationsIntegrationid",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/integrations/:integrationId",
+        "name": "Edit Google Maps Integration",
+        "folder": "Integrations"
+      },
+      "javascript": [
+        {
+          "method": "editIntegration",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/integrations/:integrationId",
+        "title": "Get integration",
+        "name": "Get_Integration",
+        "group": "Integrations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/integrations/:integrationId",
+        "name": "Get integration",
+        "folder": "Integrations"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/ledgers/:ledgerName/instances/:scopeValue/versions",
+        "title": "List ledger instance versions",
+        "name": "GetV1LedgersLedgernameInstancesScopevalueVersions",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/ledgers/:ledgerName/instances/:scopeValue/versions",
+        "name": "List ledger instance versions",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "listLedgerInstanceVersions",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/ledgers",
+        "title": "List ledger definitions",
+        "name": "GetV1Ledgers",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/ledgers",
+        "name": "List ledger definitions",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "listLedgers",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/ledgers/:ledgerName",
+        "title": "Get ledger definition",
+        "name": "GetV1LedgersLedgername",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/ledgers/:ledgerName",
+        "name": "Get ledger definition",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "getLedger",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/ledgers",
+        "title": "Create a new ledger definition",
+        "name": "PostV1Ledgers",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/ledgers",
+        "name": "Create a new ledger definition",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "createLedger",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/ledgers/:ledgerName",
+        "title": "Update ledger definition",
+        "name": "PutV1LedgersLedgername",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/ledgers/:ledgerName",
+        "name": "Update ledger definition",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "updateLedger",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/ledgers/:ledgerName",
+        "title": "Archive a ledger definition",
+        "name": "DeleteV1LedgersLedgername",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/ledgers/:ledgerName",
+        "name": "Archive a ledger definition",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "archiveLedger",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/ledgers/:ledgerName/instances",
+        "title": "List ledger instances",
+        "name": "GetV1LedgersLedgernameInstances",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/ledgers/:ledgerName/instances",
+        "name": "List ledger instances",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "listLedgerInstances",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/ledgers/:ledgerName/instances/:scopeValue",
+        "title": "Get ledger instance",
+        "name": "GetV1LedgersLedgernameInstancesScopevalue",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/ledgers/:ledgerName/instances/:scopeValue",
+        "name": "Get ledger instance",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "getLedgerInstance",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/ledgers/:ledgerName/instances/:scopeValue/versions/:version",
+        "title": "Get ledger instance version",
+        "name": "GetV1LedgersLedgernameInstancesScopevalueVersionsVersion",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/ledgers/:ledgerName/instances/:scopeValue/versions/:version",
+        "name": "Get ledger instance version",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "getLedgerInstanceVersion",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/ledgers/:ledgerName/instances/:scopeValue",
+        "title": "Set the ledger instance data",
+        "name": "PutV1LedgersLedgernameInstancesScopevalue",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/ledgers/:ledgerName/instances/:scopeValue",
+        "name": "Set the ledger instance data",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "setLedgerInstance",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/ledgers/:ledgerName/instances/:scopeValue",
+        "title": "Delete ledger instance",
+        "name": "DeleteV1LedgersLedgernameInstancesScopevalue",
+        "group": "Ledger",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/ledgers/:ledgerName/instances/:scopeValue",
+        "name": "Delete ledger instance",
+        "folder": "Ledger"
+      },
+      "javascript": [
+        {
+          "method": "deleteLedgerInstance",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/fleet_locations",
+        "title": "Query fleet-wide locations for devices within a product",
+        "name": "GetFleetLocations",
+        "group": "Location",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/fleet_locations",
+        "name": "Query fleet-wide locations for devices within a product",
+        "folder": "Location"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/locations",
+        "title": "Query location for devices within a product",
+        "name": "GetLocations",
+        "group": "Location",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/locations",
+        "name": "Query location for devices within a product",
+        "folder": "Location"
+      },
+      "javascript": [
+        {
+          "method": "getProductLocations",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/locations/:deviceId",
+        "title": "Query location for one device within a product",
+        "name": "getLocation",
+        "group": "Location",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/locations/:deviceId",
+        "name": "Query location for one device within a product",
+        "folder": "Location"
+      },
+      "javascript": [
+        {
+          "method": "getProductDeviceLocations",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/logic/functions/:logicFunctionId/stats",
+        "title": "Get logic function stats",
+        "name": "GetV1LogicFunctionsLogicfunctionidStats",
+        "group": "Logic",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/logic/functions/:logicFunctionId/stats",
+        "name": "Get logic function stats",
+        "folder": "Logic"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/logic/execute",
+        "title": "Execute logic function",
+        "name": "PostV1LogicExecute",
+        "group": "Logic",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/logic/execute",
+        "name": "Execute logic function",
+        "folder": "Logic"
+      },
+      "javascript": [
+        {
+          "method": "executeLogic",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/logic/functions",
+        "title": "List logic functions",
+        "name": "GetV1LogicFunctions",
+        "group": "Logic",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/logic/functions",
+        "name": "List logic functions",
+        "folder": "Logic"
+      },
+      "javascript": [
+        {
+          "method": "listLogicFunctions",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/logic/functions/:logicFunctionId",
+        "title": "Get logic function",
+        "name": "GetV1LogicFunctionsLogicfunctionid",
+        "group": "Logic",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/logic/functions/:logicFunctionId",
+        "name": "Get logic function",
+        "folder": "Logic"
+      },
+      "javascript": [
+        {
+          "method": "getLogicFunction",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/logic/functions",
+        "title": "Create a new logic function",
+        "name": "PostV1LogicFunctions",
+        "group": "Logic",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/logic/functions",
+        "name": "Create a new logic function",
+        "folder": "Logic"
+      },
+      "javascript": [
+        {
+          "method": "createLogicFunction",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/logic/functions/:logicFunctionId",
+        "title": "Update logic function",
+        "name": "PutV1LogicFunctionsLogicfunctionid",
+        "group": "Logic",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/logic/functions/:logicFunctionId",
+        "name": "Update logic function",
+        "folder": "Logic"
+      },
+      "javascript": [
+        {
+          "method": "updateLogicFunction",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/logic/functions/:logicFunctionId",
+        "title": "Delete logic function",
+        "name": "DeleteV1LogicFunctionsLogicfunctionid",
+        "group": "Logic",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/logic/functions/:logicFunctionId",
+        "name": "Delete logic function",
+        "folder": "Logic"
+      },
+      "javascript": [
+        {
+          "method": "deleteLogicFunction",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/logic/functions/:logicFunctionId/runs",
+        "title": "List logic functions runs",
+        "name": "GetV1LogicFunctionsLogicfunctionidRuns",
+        "group": "Logic",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/logic/functions/:logicFunctionId/runs",
+        "name": "List logic functions runs",
+        "folder": "Logic"
+      },
+      "javascript": [
+        {
+          "method": "listLogicRuns",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/logic/functions/:logicFunctionId/runs/:logicRunId",
+        "title": "Get logic function run",
+        "name": "GetV1LogicFunctionsLogicfunctionidRunsLogicrunid",
+        "group": "Logic",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/logic/functions/:logicFunctionId/runs/:logicRunId",
+        "name": "Get logic function run",
+        "folder": "Logic"
+      },
+      "javascript": [
+        {
+          "method": "getLogicRun",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/logic/functions/:logicFunctionId/runs/:logicRunId/logs",
+        "title": "Get logic function run logs",
+        "name": "GetV1LogicFunctionsLogicfunctionidRunsLogicrunidLogs",
+        "group": "Logic",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/logic/functions/:logicFunctionId/runs/:logicRunId/logs",
+        "name": "Get logic function run logs",
+        "folder": "Logic"
+      },
+      "javascript": [
+        {
+          "method": "getLogicRunLogs",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/clients",
+        "title": "List clients",
+        "name": "GetV1Clients",
+        "group": "OAuth",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/clients",
+        "name": "List clients",
+        "folder": "OAuth"
+      },
+      "javascript": [
+        {
+          "method": "listOAuthClients",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/clients",
+        "title": "Create a client",
+        "name": "CreateOAuthClient",
+        "group": "OAuth",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/clients",
+        "name": "Create a client",
+        "folder": "OAuth"
+      },
+      "javascript": [
+        {
+          "method": "createOAuthClient",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/clients/:clientId",
+        "title": "Update a client",
+        "name": "UpdateOAuthClient",
+        "group": "OAuth",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/clients/:clientId",
+        "name": "Update a client",
+        "folder": "OAuth"
+      },
+      "javascript": [
+        {
+          "method": "updateOAuthClient",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/clients/:clientId",
+        "title": "Delete a client",
+        "name": "DeleteV1ClientsClientid",
+        "group": "OAuth",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/clients/:clientId",
+        "name": "Delete a client",
+        "folder": "OAuth"
+      },
+      "javascript": [
+        {
+          "method": "deleteOAuthClient",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/orgs",
+        "title": "List organizations",
+        "name": "listOrganizationsForUser",
+        "group": "Organizations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/orgs",
+        "name": "List organizations",
+        "folder": "Organizations"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/orgs/:orgIdOrSlug",
+        "title": "Retrieve an organization",
+        "name": "getOrganization",
+        "group": "Organizations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/orgs/:orgIdOrSlug",
+        "name": "Retrieve an organization",
+        "folder": "Organizations"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/orgs/:orgIdOrSlug/products",
+        "title": "List organization products",
+        "name": "listOrgProducts",
+        "group": "Organizations",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/orgs/:orgIdOrSlug/products",
+        "name": "List organization products",
+        "folder": "Organizations"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/firmware/:version",
+        "title": "Get product firmware",
+        "name": "getProductFirmwareVersion",
+        "group": "ProductFirmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/firmware/:version",
+        "name": "Get product firmware",
+        "folder": "ProductFirmware"
+      },
+      "javascript": [
+        {
+          "method": "getProductFirmware",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/firmware",
+        "title": "List all product firmwares",
+        "name": "listAllProductFirmwares",
+        "group": "ProductFirmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/firmware",
+        "name": "List all product firmwares",
+        "folder": "ProductFirmware"
+      },
+      "javascript": [
+        {
+          "method": "listProductFirmware",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/firmware",
+        "title": "Upload product firmware",
+        "name": "uploadProductFirmware",
+        "group": "ProductFirmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/firmware",
+        "name": "Upload product firmware",
+        "folder": "ProductFirmware"
+      },
+      "javascript": [
+        {
+          "method": "uploadProductFirmware",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/firmware/:version",
+        "title": "Edit product firmware",
+        "name": "editProductFirmware",
+        "group": "ProductFirmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/firmware/:version",
+        "name": "Edit product firmware",
+        "folder": "ProductFirmware"
+      },
+      "javascript": [
+        {
+          "method": "updateProductFirmware",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/firmware/:version/binary",
+        "title": "Download firmware binary",
+        "name": "downloadProductFirmwareBinary",
+        "group": "ProductFirmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/firmware/:version/binary",
+        "name": "Download firmware binary",
+        "folder": "ProductFirmware"
+      },
+      "javascript": [
+        {
+          "method": "downloadProductFirmware",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/firmware/release",
+        "title": "Release product firmware",
+        "name": "releaseProductFirmware",
+        "group": "ProductFirmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/firmware/release",
+        "name": "Release product firmware",
+        "folder": "ProductFirmware"
+      },
+      "javascript": [
+        {
+          "method": "releaseProductFirmware",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/products/:productIdOrSlug/firmware/:version",
+        "title": "Delete unreleased firmware binary",
+        "name": "deleteProductFirmware",
+        "group": "ProductFirmware",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/products/:productIdOrSlug/firmware/:version",
+        "name": "Delete unreleased firmware binary",
+        "folder": "ProductFirmware"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/user/products",
+        "title": "List products",
+        "name": "listProducts",
+        "group": "Products",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/user/products",
+        "name": "List products",
+        "folder": "Products"
+      },
+      "javascript": [
+        {
+          "method": "listProducts",
+          "match": "inferred",
+          "note": "JS uses GET /v1/products; API doc is GET /v1/user/products"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug",
+        "title": "Retrieve a product",
+        "name": "GetProduct",
+        "group": "Products",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug",
+        "name": "Retrieve a product",
+        "folder": "Products"
+      },
+      "javascript": [
+        {
+          "method": "getProduct",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/team",
+        "title": "List team members",
+        "name": "listUsersForProductOrOrg",
+        "group": "Products",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/team",
+        "name": "List team members",
+        "folder": "Products"
+      },
+      "javascript": [
+        {
+          "method": "listTeamMembers",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/team",
+        "title": "Invite team member",
+        "name": "inviteUserToProductOrOrgTeam",
+        "group": "Products",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/team",
+        "name": "Invite team member",
+        "folder": "Products"
+      },
+      "javascript": [
+        {
+          "method": "inviteTeamMember",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/team",
+        "title": "Create an API user",
+        "name": "createProgrammaticUser",
+        "group": "Products",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/team",
+        "name": "Create an API user",
+        "folder": "Products"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/team/:username",
+        "title": "Update team member",
+        "name": "updateProductOrOrgTeamMember",
+        "group": "Products",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/team/:username",
+        "name": "Update team member",
+        "folder": "Products"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/products/:productIdOrSlug/team/:username",
+        "title": "Remove team member",
+        "name": "removeTeamMember",
+        "group": "Products",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/products/:productIdOrSlug/team/:username",
+        "name": "Remove team member",
+        "folder": "Products"
+      },
+      "javascript": [
+        {
+          "method": "removeTeamMember",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/products/:productIdOrSlug/team/:username/token",
+        "title": "Regenerate programmatic user's token",
+        "name": "regenerateProductOrOrgProgrammaticUserToken",
+        "group": "Products",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/products/:productIdOrSlug/team/:username/token",
+        "name": "Regenerate programmatic user's token",
+        "folder": "Products"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/devices",
+        "title": "Approve a quarantined device",
+        "name": "approveQuarantinedDevice",
+        "group": "Quarantine",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices",
+        "name": "Approve a quarantined device",
+        "folder": "Quarantine"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/products/:productIdOrSlug/devices/:deviceId",
+        "title": "Deny a quarantined device",
+        "name": "denyQuarantinedDevice",
+        "group": "Quarantine",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/products/:productIdOrSlug/devices/:deviceId",
+        "name": "Deny a quarantined device",
+        "folder": "Quarantine"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/orgs/:orgIdOrSlug/search",
+        "title": "Search your organization",
+        "name": "searchOrg",
+        "group": "Search",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/orgs/:orgIdOrSlug/search",
+        "name": "Search your organization",
+        "folder": "Search"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/user/search",
+        "title": "Search your Sandbox",
+        "name": "searchSandbox",
+        "group": "Search",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/user/search",
+        "name": "Search your Sandbox",
+        "folder": "Search"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/secrets",
+        "title": "List cloud secrets",
+        "name": "listSecrets",
+        "group": "Secrets",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/secrets",
+        "name": "List cloud secrets",
+        "folder": "Secrets"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/secrets/:secretName",
+        "title": "Get cloud secret by name",
+        "name": "getSecrets",
+        "group": "Secrets",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/secrets/:secretName",
+        "name": "Get cloud secret by name",
+        "folder": "Secrets"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/secrets",
+        "title": "Create a cloud secret",
+        "name": "createSecret",
+        "group": "Secrets",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/secrets",
+        "name": "Create a cloud secret",
+        "folder": "Secrets"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/secrets/:secretName",
+        "title": "Create or Update the value of a cloud secret",
+        "name": "putSecret",
+        "group": "Secrets",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/secrets/:secretName",
+        "name": "Create or Update the value of a cloud secret",
+        "folder": "Secrets"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/secrets/:secretName",
+        "title": "Delete a cloud secret",
+        "name": "deleteSecret",
+        "group": "Secrets",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/secrets/:secretName",
+        "name": "Delete a cloud secret",
+        "folder": "Secrets"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/user/service_agreements",
+        "title": "Get user service agreements",
+        "name": "getServiceAgreements",
+        "group": "ServiceAgreements",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/user/service_agreements",
+        "name": "Get user service agreements",
+        "folder": "ServiceAgreements"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/orgs/:orgIdOrSlug/service_agreements",
+        "title": "Get organization service agreements",
+        "name": "getServiceAgreementsForOrganization",
+        "group": "ServiceAgreements",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/orgs/:orgIdOrSlug/service_agreements",
+        "name": "Get organization service agreements",
+        "folder": "ServiceAgreements"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/orgs/:orgIdOrSlug/usage_pools",
+        "title": "Get usage pools for an organization",
+        "name": "getUsagePoolsForOrganization",
+        "group": "ServiceAgreements",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/orgs/:orgIdOrSlug/usage_pools",
+        "name": "Get usage pools for an organization",
+        "folder": "ServiceAgreements"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/user/usage_reports/:usageReportId",
+        "title": "Get a user usage report",
+        "name": "getUserUsageReport",
+        "group": "ServiceAgreements",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/user/usage_reports/:usageReportId",
+        "name": "Get a user usage report",
+        "folder": "ServiceAgreements"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/orgs/:orgSlugOrId/usage_reports/:usageReportId",
+        "title": "Get an org usage report",
+        "name": "getOrgUsageReport",
+        "group": "ServiceAgreements",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/orgs/:orgSlugOrId/usage_reports/:usageReportId",
+        "name": "Get an org usage report",
+        "folder": "ServiceAgreements"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/user/service_agreements/:serviceAgreementId/usage_reports",
+        "title": "Create a user usage report",
+        "name": "createUserUsageReport",
+        "group": "ServiceAgreements",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/user/service_agreements/:serviceAgreementId/usage_reports",
+        "name": "Create a user usage report",
+        "folder": "ServiceAgreements"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/orgs/:orgSlugOrId/service_agreements/:serviceAgreementId/usage_reports",
+        "title": "Create an org usage report",
+        "name": "createOrgUsageReport",
+        "group": "ServiceAgreements",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/orgs/:orgSlugOrId/service_agreements/:serviceAgreementId/usage_reports",
+        "name": "Create an org usage report",
+        "folder": "ServiceAgreements"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/user/service_agreements/:serviceAgreementId/notifications",
+        "title": "Get notifications for current usage period",
+        "name": "GetServiceAgreementNotifications",
+        "group": "ServiceAgreements",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/user/service_agreements/:serviceAgreementId/notifications",
+        "name": "Get notifications for current usage period",
+        "folder": "ServiceAgreements"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "delete",
+        "url": "/v1/sims/:iccid",
+        "title": "Release SIM from account",
+        "name": "releaseSimFromAccount",
+        "group": "Sims",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "DELETE",
+        "url": "{{url}}/v1/sims/:iccid",
+        "name": "Release SIM from account",
+        "folder": "Sims"
+      },
+      "javascript": [
+        {
+          "method": "removeSIM",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/sims",
+        "title": "List SIM cards",
+        "name": "listSims",
+        "group": "Sims",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/sims",
+        "name": "List SIM cards",
+        "folder": "Sims"
+      },
+      "javascript": [
+        {
+          "method": "listSIMs",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/sims/:iccid",
+        "title": "Get SIM information",
+        "name": "listSim",
+        "group": "Sims",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/sims/:iccid",
+        "name": "Get SIM information",
+        "folder": "Sims"
+      },
+      "javascript": [
+        {
+          "method": "checkSIM",
+          "match": "inferred",
+          "note": "JS uses HEAD /v1/sims/:iccid; API doc has GET"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/sims/:iccid/data_usage",
+        "title": "Get data usage",
+        "name": "simDataUsage",
+        "group": "Sims",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/sims/:iccid/data_usage",
+        "name": "Get data usage",
+        "folder": "Sims"
+      },
+      "javascript": [
+        {
+          "method": "getSIMDataUsage",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/products/:productIdOrSlug/sims/data_usage",
+        "title": "Get data usage for product fleet",
+        "name": "simFleetDataUsage",
+        "group": "Sims",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/products/:productIdOrSlug/sims/data_usage",
+        "name": "Get data usage for product fleet",
+        "folder": "Sims"
+      },
+      "javascript": [
+        {
+          "method": "getFleetDataUsage",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/sims/:iccid",
+        "title": "Activate SIM",
+        "name": "PutV1SimsIccid",
+        "group": "Sims",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/sims/:iccid",
+        "name": "Activate SIM",
+        "folder": "Sims"
+      },
+      "javascript": [
+        {
+          "method": "activateSIM",
+          "match": "disambiguated"
+        },
+        {
+          "method": "updateSIM",
+          "match": "partial",
+          "note": "Generic PUT /v1/sims/:iccid"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/products/:productIdOrSlug/sims",
+        "title": "Import and activate product SIMs",
+        "name": "listProductSims",
+        "group": "Sims",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/products/:productIdOrSlug/sims",
+        "name": "Import and activate product SIMs",
+        "folder": "Sims"
+      },
+      "javascript": [
+        {
+          "method": "activateSIM",
+          "match": "disambiguated"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/sims/:iccid",
+        "title": "Deactivate SIM",
+        "name": "PutV1SimsIccid",
+        "group": "Sims",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/sims/:iccid",
+        "name": "Deactivate SIM",
+        "folder": "Sims"
+      },
+      "javascript": [
+        {
+          "method": "deactivateSIM",
+          "match": "disambiguated"
+        },
+        {
+          "method": "updateSIM",
+          "match": "partial"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/sims/:iccid",
+        "title": "Reactivate SIM",
+        "name": "PutV1SimsIccid",
+        "group": "Sims",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/sims/:iccid",
+        "name": "Reactivate SIM",
+        "folder": "Sims"
+      },
+      "javascript": [
+        {
+          "method": "reactivateSIM",
+          "match": "disambiguated"
+        },
+        {
+          "method": "updateSIM",
+          "match": "partial"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/orgs/:orgIdOrSlug/team/provision/Users/:user_id",
+        "title": "Read SCIM user",
+        "name": "GetV1OrgsOrgidorslugTeamProvisionUsersUser_id",
+        "group": "Team",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/orgs/:orgIdOrSlug/team/provision/Users/:user_id",
+        "name": "Read SCIM user",
+        "folder": "Team"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "patch",
+        "url": "/v1/orgs/:orgIdOrSlug/team/provision/Users/:user_id",
+        "title": "Modify SCIM user",
+        "name": "PatchV1OrgsOrgidorslugTeamProvisionUsersUser_id",
+        "group": "Team",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PATCH",
+        "url": "{{url}}/v1/orgs/:orgIdOrSlug/team/provision/Users/:user_id",
+        "name": "Modify SCIM user",
+        "folder": "Team"
+      },
+      "javascript": []
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/user",
+        "title": "Get user",
+        "name": "GetUser",
+        "group": "User",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "GET",
+        "url": "{{url}}/v1/user",
+        "name": "Get user",
+        "folder": "User"
+      },
+      "javascript": [
+        {
+          "method": "getUserInfo",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/user",
+        "title": "Update user",
+        "name": "UpdateUser",
+        "group": "User",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/user",
+        "name": "Update user",
+        "folder": "User"
+      },
+      "javascript": [
+        {
+          "method": "setUserInfo",
+          "match": "exact"
+        },
+        {
+          "method": "changeUsername",
+          "match": "exact"
+        },
+        {
+          "method": "changeUserPassword",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "put",
+        "url": "/v1/user",
+        "title": "Delete user",
+        "name": "deleteUser",
+        "group": "User",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "PUT",
+        "url": "{{url}}/v1/user",
+        "name": "Delete user",
+        "folder": "User"
+      },
+      "javascript": [
+        {
+          "method": "deleteUser",
+          "match": "inferred",
+          "note": "api-service documents \"Delete user\" with type \"put\" at /v1/user (looks like a doc error); JS uses DELETE /v1/user"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/user/password-reset",
+        "title": "Forgot password",
+        "name": "UserPasswordForgot",
+        "group": "User",
+        "file": "api-service.json"
+      },
+      "postman": {
+        "method": "POST",
+        "url": "{{url}}/v1/user/password-reset",
+        "name": "Forgot password",
+        "folder": "User"
+      },
+      "javascript": [
+        {
+          "method": "resetPassword",
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/libraries",
+        "title": "List libraries",
+        "name": "listLibraries",
+        "group": "Libraries",
+        "file": "api-service-libraries.json"
+      },
+      "postman": null,
+      "javascript": [
+        {
+          "method": "listLibraries",
+          "match": "exact",
+          "note": "Documented in api-service-libraries.json"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/libraries/:libraryName",
+        "title": "Get library details",
+        "name": "getLibrary",
+        "group": "Libraries",
+        "file": "api-service-libraries.json"
+      },
+      "postman": null,
+      "javascript": [
+        {
+          "method": "getLibrary",
+          "match": "exact",
+          "note": "Documented in api-service-libraries.json"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "get",
+        "url": "/v1/libraries/:libraryName/versions",
+        "title": "Get library versions",
+        "name": "getLibraryVersions",
+        "group": "Libraries",
+        "file": "api-service-libraries.json"
+      },
+      "postman": null,
+      "javascript": [
+        {
+          "method": "getLibraryVersions",
+          "match": "exact",
+          "note": "Documented in api-service-libraries.json"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "post",
+        "url": "/v1/libraries/:libraryName",
+        "title": "Upload library version",
+        "name": "uploadLibrary",
+        "group": "Libraries",
+        "file": "api-service-libraries.json"
+      },
+      "postman": null,
+      "javascript": [
+        {
+          "method": "contributeLibrary",
+          "match": "exact",
+          "note": "Documented in api-service-libraries.json"
+        }
+      ]
+    },
+    {
+      "apiService": {
+        "type": "patch",
+        "url": "/v1/libraries/:libraryName",
+        "title": "Make a library version public",
+        "name": "publishLibrary",
+        "group": "Libraries",
+        "file": "api-service-libraries.json"
+      },
+      "postman": null,
+      "javascript": [
+        {
+          "method": "publishLibrary",
+          "match": "exact",
+          "note": "Documented in api-service-libraries.json"
+        }
+      ]
+    }
+  ],
+  "javascriptOnly": [
+    {
+      "method": "enableMfa",
+      "jsEndpoint": "GET /v1/user/mfa-enable",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "confirmMfa",
+      "jsEndpoint": "POST /v1/user/mfa-enable",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "disableMfa",
+      "jsEndpoint": "PUT /v1/user/mfa-disable",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "createUser",
+      "jsEndpoint": "POST /v1/users",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "trackingIdentity",
+      "jsEndpoint": "GET /v1/user/identify",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "removeDeviceOwner",
+      "jsEndpoint": "DELETE /v1/products/:product/devices/:deviceId/owner",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "getClaimCode",
+      "jsEndpoint": "POST /v1/device_claims (and product variant)",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "downloadFirmwareBinary",
+      "jsEndpoint": "GET /v1/binaries/:binaryId",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "sendPublicKey",
+      "jsEndpoint": "POST /v1/provisioning/:deviceId",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "deleteLibrary",
+      "jsEndpoint": "DELETE /v1/libraries/:name (not in api-service-libraries.json)",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "downloadManufacturingBackup",
+      "jsEndpoint": "PUT /v1/devices/:deviceId/backup_files",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "createMeshNetwork",
+      "jsEndpoint": "POST /v1/networks",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "removeMeshNetwork",
+      "jsEndpoint": "DELETE /v1/networks/:networkId",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "listMeshNetworks",
+      "jsEndpoint": "GET /v1/networks",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "getMeshNetwork",
+      "jsEndpoint": "GET /v1/networks/:networkId",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "updateMeshNetwork",
+      "jsEndpoint": "PUT /v1/networks/:networkId",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "addMeshNetworkDevice",
+      "jsEndpoint": "PUT /v1/networks/:networkId",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "removeMeshNetworkDevice",
+      "jsEndpoint": "DELETE/PUT /v1/devices/:deviceId/network",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "listMeshNetworkDevices",
+      "jsEndpoint": "GET /v1/networks/:networkId/devices",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "listDeviceOsVersions",
+      "jsEndpoint": "GET /v1/device-os/versions",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    },
+    {
+      "method": "getDeviceOsVersion",
+      "jsEndpoint": "GET /v1/device-os/versions/:version",
+      "note": "No matching entry in api-service.json, api-service-libraries.json or the Postman collection"
+    }
+  ],
+  "javascriptIgnored": {
+    "Table of Contents": "heading, not a method",
+    "constructor": "class constructor",
+    "Hook": "typedef",
+    "Scope": "typedef",
+    "SetMode": "typedef",
+    "get": "generic HTTP helper",
+    "head": "generic HTTP helper",
+    "post": "generic HTTP helper",
+    "put": "generic HTTP helper",
+    "patch": "generic HTTP helper",
+    "delete": "generic HTTP helper",
+    "request": "generic HTTP helper",
+    "setDefaultAuth": "client configuration, no API endpoint",
+    "downloadFile": "generic file download helper, no fixed endpoint"
+  },
+  "postmanOnly": [],
+  "flags": {
+    "newApiServiceNotInMapping": [],
+    "newPostmanNotInMapping": [],
+    "newJavascriptNotInMapping": [],
+    "mappedApiServiceMissingFromFile": [],
+    "mappedPostmanMissingFromFile": [],
+    "mappedJavascriptMissingFromFile": [],
+    "apiServiceWithoutPostman": [
+      "get /v1/libraries | List libraries",
+      "get /v1/libraries/:libraryName | Get library details",
+      "get /v1/libraries/:libraryName/versions | Get library versions",
+      "patch /v1/libraries/:libraryName | Make a library version public",
+      "post /v1/libraries/:libraryName | Upload library version",
+      "publish spark/device/diagnostics/update | Device vitals event"
+    ],
+    "apiServiceWithoutJavascript": [
+      "delete /v1/products/:productIdOrSlug/config | Delete product configuration schema",
+      "delete /v1/products/:productIdOrSlug/config/:deviceId | Delete device configuration schema",
+      "delete /v1/products/:productIdOrSlug/customers/:customerEmail | Delete a customer",
+      "delete /v1/products/:productIdOrSlug/devices/:deviceId | Deny a quarantined device",
+      "delete /v1/products/:productIdOrSlug/firmware/:version | Delete unreleased firmware binary",
+      "delete /v1/products/:productIdOrSlug/groups/:groupName | Delete device group",
+      "delete /v1/secrets/:secretName | Delete a cloud secret",
+      "get /v1/access_tokens/current | Get the current access token information",
+      "get /v1/diagnostics/:deviceId | Get all historical device vitals",
+      "get /v1/diagnostics/:deviceId/last | Get last known device vitals",
+      "get /v1/integrations/:integrationId | Get integration",
+      "get /v1/logic/functions/:logicFunctionId/stats | Get logic function stats",
+      "get /v1/orgs | List organizations",
+      "get /v1/orgs/:orgIdOrSlug | Retrieve an organization",
+      "get /v1/orgs/:orgIdOrSlug/products | List organization products",
+      "get /v1/orgs/:orgIdOrSlug/search | Search your organization",
+      "get /v1/orgs/:orgIdOrSlug/service_agreements | Get organization service agreements",
+      "get /v1/orgs/:orgIdOrSlug/team/provision/Users/:user_id | Read SCIM user",
+      "get /v1/orgs/:orgIdOrSlug/usage_pools | Get usage pools for an organization",
+      "get /v1/orgs/:orgSlugOrId/usage_reports/:usageReportId | Get an org usage report",
+      "get /v1/products/:productIdOrSlug/customers | List customers for a product",
+      "get /v1/products/:productIdOrSlug/device_orders | List device orders for a product",
+      "get /v1/products/:productIdOrSlug/fleet_locations | Query fleet-wide locations for devices within a product",
+      "get /v1/products/:productIdOrSlug/groups | List device groups",
+      "get /v1/products/:productIdOrSlug/groups/:groupName | Get device group",
+      "get /v1/products/:productIdOrSlug/impact | Impact of taking action",
+      "get /v1/products/:productIdOrSlug/metrics/events | Get event traffic health metrics",
+      "get /v1/products/:productIdOrSlug/metrics/functions | Get cloud function call health metrics",
+      "get /v1/products/:productIdOrSlug/metrics/integration | Get integration traffic health metrics",
+      "get /v1/products/:productIdOrSlug/metrics/online | Get online devices metrics",
+      "get /v1/products/:productIdOrSlug/metrics/variables | Get cloud variable request health metrics",
+      "get /v1/secrets | List cloud secrets",
+      "get /v1/secrets/:secretName | Get cloud secret by name",
+      "get /v1/sims/:iccid/status | Get cellular network status",
+      "get /v1/user/search | Search your Sandbox",
+      "get /v1/user/service_agreements | Get user service agreements",
+      "get /v1/user/service_agreements/:serviceAgreementId/notifications | Get notifications for current usage period",
+      "get /v1/user/usage_reports/:usageReportId | Get a user usage report",
+      "patch /v1/orgs/:orgIdOrSlug/team/provision/Users/:user_id | Modify SCIM user",
+      "post /oauth/token | Generate a customer scoped access token",
+      "post /v1/diagnostics/:deviceId/update | Refresh device vitals",
+      "post /v1/integrations/:integrationId/test | Test an integration",
+      "post /v1/orgs/:orgIdOrSlug/events | Publish an organization event",
+      "post /v1/orgs/:orgSlugOrId/service_agreements/:serviceAgreementId/usage_reports | Create an org usage report",
+      "post /v1/products/:productIdOrSlug/devices | Approve a quarantined device",
+      "post /v1/products/:productIdOrSlug/groups | Create device group",
+      "post /v1/products/:productIdOrSlug/team | Create an API user",
+      "post /v1/products/:productIdOrSlug/team/:username | Update team member",
+      "post /v1/secrets | Create a cloud secret",
+      "post /v1/user/service_agreements/:serviceAgreementId/usage_reports | Create a user usage report",
+      "publish spark/device/diagnostics/update | Device vitals event",
+      "put /v1/devices/:deviceId/ping | Ping a device",
+      "put /v1/products/:productIdOrSlug/config | Set product configuration schema",
+      "put /v1/products/:productIdOrSlug/config/:deviceId | Set device configuration schema",
+      "put /v1/products/:productIdOrSlug/customers/:customerEmail | Update customer password",
+      "put /v1/products/:productIdOrSlug/devices | Batch assign groups to devices",
+      "put /v1/products/:productIdOrSlug/groups/:groupName | Edit device group",
+      "put /v1/products/:productIdOrSlug/team/:username/token | Regenerate programmatic user's token",
+      "put /v1/secrets/:secretName | Create or Update the value of a cloud secret"
+    ],
+    "javascriptWithoutApiService": [
+      "addMeshNetworkDevice",
+      "confirmMfa",
+      "createMeshNetwork",
+      "createUser",
+      "deleteLibrary",
+      "disableMfa",
+      "downloadFirmwareBinary",
+      "downloadManufacturingBackup",
+      "enableMfa",
+      "getClaimCode",
+      "getDeviceOsVersion",
+      "getMeshNetwork",
+      "listDeviceOsVersions",
+      "listMeshNetworkDevices",
+      "listMeshNetworks",
+      "removeDeviceOwner",
+      "removeMeshNetwork",
+      "removeMeshNetworkDevice",
+      "sendPublicKey",
+      "trackingIdentity",
+      "updateMeshNetwork"
+    ],
+    "driftCount": 0
+  }
+}
