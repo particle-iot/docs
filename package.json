@@ -37,7 +37,7 @@
         "substitute": "file:vendor/substitute",
         "apidoc": "^1.2.0",
         "autoprefixer": "^10.5.0",
-        "binary-version-reader": "^2.2.0",
+        "binary-version-reader": "^5.0.0",
         "cheerio": "^1.1.0",
         "form-data": "^4.0.6",
         "handlebars": "^4.7.10",
