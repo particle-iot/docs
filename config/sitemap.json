@@ -883,8 +883,8 @@
             "hash": "ad7d98445abc3ad967812eb3987546186f78eec5883db62ee4de1736ab7b6176"
         },
         "tools/developer-tools/configure-wi-fi.md": {
-            "date": "2025-01-24",
-            "hash": "ece99c5138efe73e836aac636bcfeb10a681f88071928c1dca9677270a55817b"
+            "date": "2026-12-10",
+            "hash": "5cc9fa2fa53656063032f48f89a692ce1da66ba808ea77a901f2ce1f5a35056d"
         },
         "tools/developer-tools/device-inspect.md": {
             "date": "2025-11-05",
@@ -8219,8 +8219,8 @@
             "date": "2023-11-08"
         },
         "getting-started/new.md": {
-            "hash": "a399e9333da7166ef98ee6fac7d2438e5790876c642a6c1cec320e94aed56663",
-            "date": "2026-12-09"
+            "hash": "f6538984a86de97596ab4efbdd196b8914a8c4dccc671b95486988f41caf0430",
+            "date": "2026-12-10"
         },
         "getting-started/cloud/logic.md": {
             "hash": "71a1026986a744d0446ae3a1156cbcb68840de48db731768ccedc6861c035c16",
@@ -10249,6 +10249,10 @@
         "archives/manufacturing-cellular.md": {
             "hash": "01e97b1f6d323f15e8390e2d5b2d9d2b3cd10135d6eb288805c6a7da73084510",
             "date": "2026-11-20"
+        },
+        "tools/developer-tools/configure-wi-fi-p1.md": {
+            "hash": "a9adae93ec2a43bc220b1f7765f1a9bfd561d70d8ff26f0845b71e667c64bf33",
+            "date": "2026-12-10"
         }
     }
 }

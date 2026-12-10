@@ -231,6 +231,10 @@
             "requires": ["api-helper"],
             "scripts": ["/assets/js/usb-serial.js"]
         },
+        "wifi-serial": {
+            "requires": ["api-helper"],
+            "scripts": ["/assets/js/wifi-serial.js"]
+        },
         "webdfu": {
             "scripts": ["/assets/js/device-restore-dfu.js", "/assets/js/webdfu/dfu.js", "/assets/js/webdfu/dfuse.js"]
         },
