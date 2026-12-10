@@ -515,8 +515,8 @@
             "hash": "8192552abb79fe01c9840fe03e1e4b55872b5f7f787b51b6085c40d8f818cc06"
         },
         "firmware/best-practices/usb-serial.md": {
-            "date": "2026-09-04",
-            "hash": "96b5594309629890d005916171dafaa09e4db542e8c7f9dc9794ac894a00b2de"
+            "date": "2026-12-10",
+            "hash": "77a9b735b716ff143d75d3de75e19aed3951f98070401bd1bbd7239cfb2e62ee"
         },
         "firmware/low-power/device-powerdown.md": {
             "date": "2026-12-01",
@@ -879,32 +879,32 @@
             "hash": "60c458333112812e6c87dd2042d9a4514f546d563e2005579c635e43867ef4f4"
         },
         "tools/developer-tools/ble-serial.md": {
-            "date": "2023-03-17",
-            "hash": "ad7d98445abc3ad967812eb3987546186f78eec5883db62ee4de1736ab7b6176"
+            "date": "2026-12-10",
+            "hash": "9d2694435fa7cfa55c831f6f32952f2e768cb7fdaa4a1d55612ba6b821102597"
         },
         "tools/developer-tools/configure-wi-fi.md": {
             "date": "2026-12-10",
             "hash": "5cc9fa2fa53656063032f48f89a692ce1da66ba808ea77a901f2ce1f5a35056d"
         },
         "tools/developer-tools/device-inspect.md": {
-            "date": "2025-11-05",
-            "hash": "e5384193f8816645084a9a14aefcc3b7eea7a60e1d1e8badd6a1514ca6b4e414"
+            "date": "2026-12-10",
+            "hash": "eedaf6ab0d5bbc1ae031d0877c13a556ebbc766cfaa96699fa0450d312a3fa4c"
         },
         "tools/developer-tools/hex-generator.md": {
             "date": "2024-07-23",
             "hash": "b1d5239e28a3551c10c0732b4f951a37f9b00b872f6fd8a8ebb70b639ad2f5f0"
         },
         "tools/developer-tools/lookup.md": {
-            "date": "2025-03-10",
-            "hash": "1ffc470fface24e114b867b824fce753e01cd8683bb75d96eb804b2d8a264cb2"
+            "date": "2026-12-10",
+            "hash": "2002896e074fa52d342f9dbe4697aa1c747c33cf55882444426b2481a2eb1d0f"
         },
         "tools/developer-tools/web-ide-exporter.md": {
             "date": "2023-03-17",
             "hash": "bb63e2cf0b3e6e6ec2d08cee5fe7b897c2e8d1c3d695a805b541707b857fd31a"
         },
         "tools/developer-tools/usb-serial.md": {
-            "date": "2023-03-17",
-            "hash": "5467d7f2eb2c89c12d32d04e24c92bf57ff698f413dfcee251700ced984a6c89"
+            "date": "2026-12-10",
+            "hash": "2f15de39d77b0b37d22987ed4e637ef288bdffc3e76da340fbebb8132b59e31c"
         },
         "hardware/best-practices/watchdog-timers.md": {
             "date": "2026-12-01",
@@ -10251,7 +10251,7 @@
             "date": "2026-11-20"
         },
         "tools/developer-tools/configure-wi-fi-p1.md": {
-            "hash": "a9adae93ec2a43bc220b1f7765f1a9bfd561d70d8ff26f0845b71e667c64bf33",
+            "hash": "9fefa747768995d18802ccfd0586d83dc09503b7d94c86eee0563357df0fc70f",
             "date": "2026-12-10"
         }
     }

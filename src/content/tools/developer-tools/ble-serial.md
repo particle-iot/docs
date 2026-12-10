@@ -12,6 +12,6 @@ includeDefinitions: [api-helper, ble-serial]
 
 ## Requirements
 
-If you are using the Chrome web browser on Mac, Windows 10, Linux, Chromebook, or Android, you can also view the logs over BLE from your web browser. (This is not available on Chrome on iPhone or iPad, or most other browsers.)
+If you are using Chrome, Edge, or Opera on Mac, Windows, Linux, Chromebook, or Android, you can also view the logs over BLE from your web browser using the Web Bluetooth API. (This is not available on Firefox, Safari, or any browser on iPhone or iPad, with the exception of third-party browsers that implement Web Bluetooth such as Bluefy.)
 
 See [BLE Log Handler](/reference/device-os/bluetooth-le/#ble-log-handler) for more information.

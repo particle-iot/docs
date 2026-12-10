@@ -19,7 +19,7 @@ If you have an M-SoM, P2, Photon 2, or Argon, use the [Configure Wi-Fi tool](/to
 
 ## Requirements
 
-- Chrome, Edge, or Opera version 89 or later on Windows, Mac, Linux, or Chromebook. The Web Serial API is not available in Firefox or Safari.
+- Chrome or Edge (version 89 or later), Opera (version 76 or later), or Firefox (version 151 or later) on Windows, Mac, Linux, or Chromebook. The Web Serial API is not available in Safari or on iOS.
 - The device must be in listening mode (blinking dark blue on the Photon and P1, blinking blue on the Spark Core).
 - You must enter the SSID and security type manually. These devices do not support scanning for networks over USB serial. 
 - The SSID and password are case-sensitive. The Photon, P1, and Spark Core only support 2.4 GHz Wi-Fi networks.

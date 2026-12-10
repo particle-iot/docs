@@ -19,7 +19,7 @@ Your Particle device must be connected by USB to your computer and in listening 
 (blinking dark blue). If it's in another mode, hold down MODE (SETUP on Photon) until 
 the status LED blinks dark blue. 
 
-This tool only works on Chrome (version 89 or newer) on Windows 10, Mac, Linux, or Chromebook. 
+This tool requires the Web Serial API and works on Chrome or Edge (version 89 or later), Opera (version 76 or later), or Firefox (version 151 or later) on Windows, Mac, Linux, or Chromebook. It does not work on Safari or on iOS. 
 If you are using a different browser, you can use the Particle CLI and the `particle serial inspect` 
 command instead.
 

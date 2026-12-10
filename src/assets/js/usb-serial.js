@@ -609,7 +609,7 @@ $(document).ready(function() {
         if (!('serial' in navigator)) {
             $(usbSerialConsoleControlsElem).hide();
             $(usbSerialConsoleOutputDiv).hide();
-            setStatus('Web-based USB serial is only available on the Chrome web browser on Mac, Windows, Linux, and Chromebook, version 89 and later.');
+            setStatus('Web-based USB serial is only available on Chrome or Edge (89 and later), Opera (76 and later), and Firefox (151 and later) on Mac, Windows, Linux, and Chromebook.');
 			analytics.track('No WebSerial', {category:eventCategory, label:navigator.userAgent});
             return;
         }
@@ -734,7 +734,7 @@ $(document).ready(function() {
         if (!('serial' in navigator)) {
             $(usbSerialToolsControlsElem).hide();
             $(usbSerialToolsOutputDiv).hide();
-            setStatus('USB Serial is only available on the Chrome web browser on Mac, Windows, and Linux, version 89 and later.');
+            setStatus('USB Serial is only available on Chrome or Edge (89 and later), Opera (76 and later), and Firefox (151 and later) on Mac, Windows, Linux, and Chromebook.');
             return;
         }
 
@@ -1141,7 +1141,7 @@ $(document).ready(function() {
 
             if (!('serial' in navigator)) {
                 $(actionButtonElem).prop('disabled', true);
-                setStatus('This tool is only available on the Chrome web browser on Mac, Windows, and Linux, version 89 and later.');
+                setStatus('This tool is only available on Chrome or Edge (89 and later), Opera (76 and later), and Firefox (151 and later) on Mac, Windows, Linux, and Chromebook.');
                 return;
             }
     
