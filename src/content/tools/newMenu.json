@@ -93,6 +93,10 @@
                     "title": "Configure Wi-Fi"
                 },
                 {
+                    "dir": "configure-wi-fi-p1",
+                    "title": "Configure Wi-Fi (P1/Photon 1/Spark Core)"
+                },
+                {
                     "dir": "class-generator",
                     "title": "Singleton class generator"
                 },

@@ -21,6 +21,10 @@ When adding new items to this page:
 The header format must be exactly that because the search feature uses that to delimit entries, and determine the date of entries
 --}}
 
+### Configure Wi-Fi P1/Photon 1/Spark Core 2026-12-10
+
+There is now a [Configure Wi-Fi P1/Photon 1/Spark Core](/tools/developer-tools/configure-wi-fi-p1/) tool for configuring Wi-Fi credentials on a device from a web browser with the device connected by USB. Previously there was only a tool for newer devices, such as the [M-SoM, P2, Photon 2, or Argon](/tools/developer-tools/configure-wi-fi/).
+
 ### Cloud API docs 2026-12-09
 
 In the [Cloud API docs](/reference/cloud-apis/api/#list-devices) most examples are now switchable between curl, JavaScript, and Python. Fixed a bug where the current item you're scrolled to did not highlight on this page.

@@ -10,6 +10,8 @@ includeDefinitions: [api-helper, api-helper-cloud, device-setup-usb, api-helper-
 
 *For M-SoM, P2, Photon 2, and Argon*
 
+For the P1, Photon 1, and Spark Core, use the [Configure Wi-Fi (P1/Photon 1/Spark Core)](/tools/developer-tools/configure-wi-fi-p1/) tool.
+
 {{> device-setup-usb mode="wifi"}}
 
 

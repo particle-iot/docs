@@ -1,0 +1,70 @@
+{{!-- Required includeDefinitions: [api-helper, wifi-serial] --}}
+<div class="wifiSerialTool">
+    <div class="apiHelper">
+        <div class="apiHelperBox">
+            <h4>Step 1: Connect the device to your computer with a USB cable</h4>
+            <p>Make sure you use a Micro USB B cable that supports data transfer, not just a charger cable.</p>
+            <h4>Step 2: Put the device in listening mode</h4>
+            <p>Hold down the <b>SETUP</b> (or MODE) button for 3 to 8 seconds until the RGB LED blinks dark blue.</p>
+            <h4>Step 3: Allow this tool to connect to your device</h4>
+            <p><button class="wifiSerialConnect apiHelperButton">Select device</button></p>
+            <div class="wifiSerialConnected" style="display:none">Connected</div>
+            <h4>Step 4: Enter your Wi-Fi settings</h4>
+            <table class="apiHelperTableNoMargin">
+                <tbody>
+                    <tr>
+                        <td>SSID</td>
+                        <td><input type="text" class="wifiSerialSsid" size="32" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" disabled></td>
+                    </tr>
+                    <tr>
+                        <td>Security</td>
+                        <td>
+                            <select class="wifiSerialSecurity" disabled>
+                                <option value="3" selected>WPA2</option>
+                                <option value="2">WPA</option>
+                                <option value="1">WEP</option>
+                                <option value="0">Unsecured (no password)</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr class="wifiSerialCipherRow">
+                        <td>Cipher</td>
+                        <td>
+                            <select class="wifiSerialCipher" disabled>
+                                <option value="3" selected>AES+TKIP</option>
+                                <option value="1">AES</option>
+                                <option value="2">TKIP</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr class="wifiSerialPasswordRow">
+                        <td>Password</td>
+                        <td>
+                            <input type="password" class="wifiSerialPassword" size="32" autocomplete="off" spellcheck="false" disabled>
+                            <label><input type="checkbox" class="wifiSerialShowPassword"> Show</label>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><button class="wifiSerialSet apiHelperButton" disabled>Set Wi-Fi credentials</button>
+            <button class="wifiSerialDisconnect apiHelperButton" style="display:none">Disconnect</button></p>
+
+            <div class="wifiSerialStatus" style="margin-top: 10px; margin-bottom: 10px;"></div>
+            <details>
+                <summary>Serial log</summary>
+                <pre class="wifiSerialLog" style="max-height: 250px; overflow: auto; font-family: Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace; white-space: pre-wrap;"></pre>
+            </details>
+        </div>
+    </div>
+    <div class="browserError" style="display:none">
+        <p>This tool uses the Web Serial API and can only be used on:</p>
+        <ul>
+            <li>Chrome (Windows, Mac, Linux, or Chromebook, version 89 or later)</li>
+            <li>Edge (version 89 or later)</li>
+            <li>Opera (version 76 or later)</li>
+            <li>Firefox (Windows, Mac, or Linux, version 151 or later)</li>
+        </ul>
+        <p>It does not work on Safari or on iOS. You can use the Particle CLI <code>particle serial wifi</code> command instead.</p>
+    </div>
+</div>

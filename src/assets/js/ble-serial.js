@@ -54,7 +54,7 @@ $(document).ready(function() {
         if (!('bluetooth' in navigator)) {
             $(bleSerialConsoleControlsElem).hide();
             $(bleSerialConsoleOutputDiv).hide();
-            setStatus('Web-based BLE serial is only available on the Chrome web browser on Mac, Windows, Linux, and Chromebook, version 89 and later.');
+            setStatus('Web-based BLE serial is only available on Chrome, Edge, and Opera on Mac, Windows, Linux, Chromebook, and Android. It is not available on Firefox, Safari, or iOS (iPhone/iPad).');
 			analytics.track('No WebBLE', {category:eventCategory, label:navigator.userAgent});
             return;
         }
