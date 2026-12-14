@@ -7,6 +7,8 @@
   "getting-started/cloud/device-claiming.md": "1bc068a16e9da8aa0e07ec6300f6b86a",
   "getting-started/cloud/ota-updates.md": "6990d93e64ed5af68cdc036d66771be2",
   "getting-started/developer-tools/workbench.md": "a6c6b7c04a6c8baa6c28934dcd260306",
+  "getting-started/device-os/firmware-libraries.md": "620f2b51826ac413520f51894dea9aa1",
+  "getting-started/device-os/introduction-to-device-os.md": "b0fa84cb43f525cab9f1416c341272fe",
   "getting-started/hardware/cellular-overview.md": "353700cbe253ccbbfe01e4912e736b1f",
   "getting-started/logic-ledger/logic.md": "e353cc974133886edfcedab7f7a6792b",
   "hardware/best-practices/watchdog-timers.md": "a13f14cf6c0617938598a05acf0d2262",

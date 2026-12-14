@@ -635,12 +635,12 @@
             "hash": "545a64291086c972fdfd808f2275a2b6760c7179ca5bf5f423d72f9058162170"
         },
         "getting-started/device-os/introduction-to-device-os.md": {
-            "date": "2024-10-28",
-            "hash": "7da32d0b88da26fe0c17a84d299d6261e0352e789d172a90014bc17dd465806d"
+            "date": "2026-12-14",
+            "hash": "2990e987109b0554d5b153f6a50148508e90d23ac3c2554303bd358624d8a7e7"
         },
         "getting-started/device-os/firmware-libraries.md": {
-            "date": "2025-03-16",
-            "hash": "4f6c0d93a3dd402078eaff079dbf2262adf03f1ca6a62e2696cc5757ba6b8924"
+            "date": "2026-12-14",
+            "hash": "72ee6054ca520e408c66c8b7298de77c030e53ca348887f749fc4cd1325c3843"
         },
         "getting-started/hardware/cellular-overview.md": {
             "date": "2026-12-01",
@@ -8219,8 +8219,8 @@
             "date": "2023-11-08"
         },
         "getting-started/new.md": {
-            "hash": "f6538984a86de97596ab4efbdd196b8914a8c4dccc671b95486988f41caf0430",
-            "date": "2026-12-10"
+            "hash": "a3de6f9c20bf4c2d8ff05d0c6032798d41d019c41979444ec49bd14c6478a7e9",
+            "date": "2026-12-14"
         },
         "getting-started/cloud/logic.md": {
             "hash": "71a1026986a744d0446ae3a1156cbcb68840de48db731768ccedc6861c035c16",

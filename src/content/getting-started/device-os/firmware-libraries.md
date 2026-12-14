@@ -7,6 +7,10 @@ description: Introduction to firmware libraries to access other services and har
 
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/firmware-libraries.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 ## Overview
 
 Libraries are a central part of project development on the Particle platform leveraged by thousands of engineers in our community. Simply stated, a Particle library is _a collection of reusable firmware code that can be easily added to one or many Particle projects._
@@ -29,13 +33,15 @@ The vast majority of Particle libraries are developed and maintained by the Part
 
 Note that a library may have its own associated open source license that limits or restricts redistribution or commercialization of the library.
 
-### Official libraries<img class="inline-header-image -small" src="/assets/images/particle-mark.png">
+### Official libraries
+<!-- img class="inline-header-image -small" src="/assets/images/particle-mark.png" -->
 
 Official libraries are libraries that were created _by members of the Particle team_ and are designed to be used with Particle hardware. 
 
 All Particle libraries meet the same quality standards as [Verified](#verified-libraries) libraries, and appear in the library list with the Particle logo next to them.
 
-### Verified libraries<img class="inline-header-image -small" src="/assets/images/verified.png">
+### Verified libraries
+<!-- img class="inline-header-image -small" src="/assets/images/verified.png" -->
 
 Verified libraries are community-contributed libraries that have been reviewed and confirmed by members of the Particle team to meet the following criteria:
 
@@ -45,7 +51,8 @@ Verified libraries are community-contributed libraries that have been reviewed a
 
 3. **The library has improved visibility.** Verified libraries float to the top of library searches, improving the visibility of the library within the Particle ecosystem.
 
-### Private libraries<img class="inline-header-image -small" src="/assets/images/private.png">
+### Private libraries
+<!-- img class="inline-header-image -small" src="/assets/images/private.png" -->
 
 Private libraries are libraries that have been uploaded to the Particle
 Device Cloud for reuse with many projects, but are _only_ visible to the individual who created and submitted the library. Private libraries can be published as public libraries at any time by the author of the library using the `particle library publish` command.
