@@ -129,6 +129,35 @@
 	}
 }
 
+// "Try this API against my account" link to the getting started guide (src/assets/js/api-guide-links.js)
+.api-guide-link {
+	margin: 10px 0;
+}
+
+.api-try-button {
+	display: inline-block;
+	margin: 0 8px 4px 0;
+	padding: 5px 12px;
+	font-size: 13px;
+	text-decoration: none;
+	color: #fff;
+	background-color: #00334F;
+	border: 1px solid #00334F;
+	border-radius: 3px;
+
+	&:hover {
+		color: #fff;
+		text-decoration: none;
+		opacity: 0.85;
+	}
+
+	&::before {
+		content: "\25B6";
+		margin-right: 6px;
+		font-size: 10px;
+	}
+}
+
 // Example language selector (src/assets/js/api-example-languages.js), at the right of the caption
 .api-code.api-lang-enabled {
 	position: relative;

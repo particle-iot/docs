@@ -21,6 +21,10 @@ When adding new items to this page:
 The header format must be exactly that because the search feature uses that to delimit entries, and determine the date of entries
 --}}
 
+### Cloud API docs 2026-12-14
+
+The [Cloud API getting started](/getting-started/cloud/cloud-api/) now allows you to expand to see the cloud API reference guide information when testing an API. The [Cloud API reference docs](/reference/cloud-apis/api/#list-devices) now includes links to test the API live in the getting started section.
+
 ### Downloadable PDFs 2026-12-14
 
 The [Introductions to Device OS](/getting-started/device-os/introduction-to-device-os/) and [Firmware libraries](/getting-started/device-os/firmware-libraries/) pages can now be downloaded as PDF.

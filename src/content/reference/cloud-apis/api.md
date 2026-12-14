@@ -5,7 +5,7 @@ pdf-filename: cloud-api-reference
 epub: true
 cover: true
 columns: two
-includeDefinitions: [api-example-languages]
+includeDefinitions: [api-example-languages, api-guide-links]
 description: Control and manage Particle IoT devices from the Internet with a REST API
 ---
 
