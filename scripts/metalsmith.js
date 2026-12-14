@@ -112,6 +112,7 @@ var pdfGenerationOptions = {
     'getting-started/logic-ledger/logic.md',
     'getting-started/hardware/cellular-overview.md',
     'getting-started/developer-tools/workbench.md',
+    'getting-started/device-os/*.md',
     'getting-started/cloud/ota-updates.md',
     'getting-started/cloud/device-claiming.md',
     'hardware/best-practices/watchdog-timers.md',

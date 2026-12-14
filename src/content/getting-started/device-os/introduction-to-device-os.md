@@ -7,6 +7,10 @@ description: Introduction to Particle Device OS API for Particle IoT devices
 
 # {{title}}
 
+{{#unless pdf-generation}}
+{{downloadButton url="/assets/pdfs/datasheets/introduction-to-device-os.pdf"}}
+{{/unless}} {{!-- pdf-generation --}}
+
 _Note: Device OS was previously referred to as **system firmware**, and
 may still be called system firmware in certain Particle interfaces_.
 

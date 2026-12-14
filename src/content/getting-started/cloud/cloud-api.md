@@ -175,7 +175,33 @@ One way to create an access token is to use the Particle CLI [`particle token cr
 
 One option for including the access token is including it in the `Authorization` header of the HTTP request. How you do this will depend both on the language and the method you are using for making the REST request. 
 
-For example, this is an example for browser-based Javascript using jQuery AJAX:
+For example, this is an example for browser-based Javascript using `fetch()` with `await`:
+
+```js
+try {
+    const response = await fetch('https://api.particle.io/v1/devices/' + deviceId + '/' + variableName, {
+        method: 'GET',
+        headers: {
+            'Authorization': 'Bearer ' + accessToken,
+            'Accept': 'application/json'
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error('HTTP error ' + response.status);
+    }
+
+    const resp = await response.json();
+    // Success handling code here
+}
+catch (error) {
+    // Error handing code here
+}
+```
+
+The `await` keyword must be used inside an `async` function (or at the top level of a module).
+
+This is the same example using jQuery AJAX:
 
 ```js
 $.ajax({
@@ -522,6 +548,12 @@ An [API User Account](/reference/cloud-apis/api/#api-users) is a specific type o
 
 Customer claiming is common for the Photon and P1 (Gen 2 Wi-Fi devices). While it can be used with cellular devices, it's more common to claim the devices to a single account, or leave them unclaimed. Most of the work is handled by the Photon Setup SDK, however if you want to understand what is going on, you may want to follow the tutorial this section.
 
+{{note op="start" type="warning"}}
+Unless you are using Gen 2 Wi-Fi devices with a mobile app, you will rarely need to use customer claiming.
+{{note op="end"}}
+
+{{collapse op="start" label="Show older information"}}
+
 ### Setup (customers)
 
 This tutorial is rather complicated and will require a few special things:
@@ -766,4 +798,6 @@ If you're publishing from a mobile app, it can publish events using the [device 
 
 {{> cloud-api-publish customerTest="1" eventName="tAAzf9hy_subscribeTest" eventData="testing!"}}
 
+
+{{collapse op="end"}} 
 
