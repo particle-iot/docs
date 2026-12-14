@@ -36,6 +36,61 @@ function postmanIds(items, ids) {
   return ids;
 }
 
+// Guide sections (the "guide" list of mapping rows): each must have a {{cloud-api-docs}} helper call and
+// a heading in the source Markdown file, and each helper call in the file must be in the mapping.
+function checkGuides(mapping) {
+  const root = path.join(__dirname, '..');
+  const sources = new Set();
+  for (const row of mapping.mappings) {
+    for (const g of row.guide || []) {
+      sources.add(g.source);
+    }
+  }
+
+  const helperNotInMapping = [];
+  const mappingWithoutHelper = [];
+  const anchorMissing = [];
+  for (const source of [...sources].sort()) {
+    const md = fs.readFileSync(path.join(root, source), 'utf8');
+    const calls = [];
+    for (const m of md.matchAll(/\{\{cloud-api-docs\s+([^}]*)\}\}/g)) {
+      const attr = (name) => {
+        const a = m[1].match(new RegExp(name + '="([^"]*)"'));
+        return a ? a[1] : null;
+      };
+      calls.push({ method: (attr('method') || '').toLowerCase(), url: attr('url'), title: attr('title') });
+    }
+    const matches = (call, a) => call.method === a.type && call.url === a.url && (!call.title || call.title === a.title);
+
+    const rows = mapping.mappings.filter((r) => (r.guide || []).some((g) => g.source === source));
+    for (const call of calls) {
+      if (!rows.some((r) => matches(call, r.apiService))) {
+        helperNotInMapping.push(source + ': ' + call.method + ' ' + call.url + (call.title ? ' | ' + call.title : ''));
+      }
+    }
+    const slugs = new Set();
+    for (const m of md.matchAll(/^#{2,4} (.+)$/gm)) {
+      slugs.add(m[1].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+    }
+    for (const row of rows) {
+      const a = row.apiService;
+      for (const g of row.guide.filter((x) => x.source === source)) {
+        if (!calls.some((c) => matches(c, a))) {
+          mappingWithoutHelper.push(source + ': ' + apiId(a.type, a.url, a.title));
+        }
+        if (!slugs.has(g.anchor)) {
+          anchorMissing.push(source + ': #' + g.anchor + ' (' + apiId(a.type, a.url, a.title) + ')');
+        }
+      }
+    }
+  }
+  return {
+    guideHelperNotInMapping: helperNotInMapping.sort(),
+    guideMappingWithoutHelper: mappingWithoutHelper.sort(),
+    guideAnchorNotInSource: anchorMissing.sort(),
+  };
+}
+
 function check() {
   const mapping = JSON.parse(fs.readFileSync(mappingPath, 'utf8'));
 
@@ -102,9 +157,12 @@ function check() {
     apiServiceWithoutPostman: apiWithoutPostman.sort(),
     apiServiceWithoutJavascript: apiWithoutJavascript.sort(),
     javascriptWithoutApiService: mapping.javascriptOnly.map((j) => j.method).sort(),
+    // Guide sections that embed Cloud API documentation (see checkGuides)
+    ...checkGuides(mapping),
   };
   const drift = ['newApiServiceNotInMapping', 'newPostmanNotInMapping', 'newJavascriptNotInMapping',
-    'mappedApiServiceMissingFromFile', 'mappedPostmanMissingFromFile', 'mappedJavascriptMissingFromFile']
+    'mappedApiServiceMissingFromFile', 'mappedPostmanMissingFromFile', 'mappedJavascriptMissingFromFile',
+    'guideHelperNotInMapping', 'guideMappingWithoutHelper', 'guideAnchorNotInSource']
     .reduce((n, k) => n + flags[k].length, 0);
   flags.driftCount = drift;
 
@@ -120,7 +178,7 @@ function report(flags) {
   if (flags.driftCount) {
     console.log('api-mapping.json: ' + flags.driftCount + ' entries need attention (see "flags" in generated/api-mapping.json)');
     for (const k of Object.keys(flags)) {
-      if (k.match(/^(new|mapped)/) && flags[k].length) {
+      if (k.match(/^(new|mapped|guide)/) && flags[k].length) {
         console.log('  ' + k + ':');
         flags[k].forEach((x) => console.log('    ' + x));
       }

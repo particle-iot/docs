@@ -5,7 +5,7 @@ shared: true
 columns: two
 layout: commonTwo.hbs
 description: Getting started with the Particle Cloud API
-includeDefinitions: [api-helper, api-helper-cloud,  api-helper-extras, api-helper-json, codemirror, usb-serial]
+includeDefinitions: [api-helper, api-helper-cloud,  api-helper-extras, api-helper-json, codemirror, usb-serial, cloud-api-docs]
 ---
 
 # Cloud API getting started
@@ -32,6 +32,8 @@ The first API we'll use is the [list devices](/reference/cloud-apis/api/#list-de
 The Particle Cloud API mostly returns [JSON](/firmware/best-practices/json/), which is text-based structured data that is both machine-readable and human-readable. The link is to a tutorial if you need to come up to speed on the basics of JSON.
 
 {{> cloud-api-simple-get className="apiHelperCloudApiDeviceList" buttonName="Get Device List" height="400"}}
+
+{{cloud-api-docs method="get" url="/v1/devices"}}
 
 Assuming the call completes successfully and you have devices in your account you'll notice a few things:
 
@@ -68,6 +70,8 @@ You can select a device and flash it right here. Note that this will replace any
 Once you've flashed the firmware above to a device, you can test it out:
 
 {{> cloud-api-get-variable deviceSelect="1"}}
+
+{{cloud-api-docs method="get" url="/v1/devices/:deviceId/:varName"}}
 
 - **Device** is the device you flashed the firmware to
 - **Variable Name** must match the name used in the `Particle.variable` call in the firmware.
@@ -107,6 +111,8 @@ Another common thing is to do is [call a function](/reference/cloud-apis/api/#ca
 To fully take advantage of this tutorial, you should flash the code from the get a variable example, above to a test device. It supports testing function calls, too.
 
 {{> cloud-api-function deviceSelect="1"}}
+
+{{cloud-api-docs method="post" url="/v1/devices/:deviceId/:functionName"}}
 
 With the default values, if the function call worked, the status LED on your test device should turn solid red for 10 seconds.
 
@@ -398,11 +404,15 @@ The [list products](/reference/cloud-apis/api/#list-products) API is a simple GE
 
 {{> cloud-api-simple-get className="apiHelperCloudApiProductList" buttonName="List Products" height="300"}}
 
+{{cloud-api-docs method="get" url="/v1/user/products"}}
+
 ### Retrieve product info
 
 The [retrieve product info](/reference/cloud-apis/api/#retrieve-a-product) API gets information about a single product that you have access to. This can be a sandbox product or an organization product.
 
 {{> cloud-api-get-product-info}}
+
+{{cloud-api-docs method="get" url="/v1/products/:productIdOrSlug"}}
 
 
 ### List product devices
@@ -410,6 +420,8 @@ The [retrieve product info](/reference/cloud-apis/api/#retrieve-a-product) API g
 The [list product devices](/reference/cloud-apis/api/#list-devices-in-a-product) API lists the devices in the sandbox for this user.
 
 {{> cloud-api-list-product-devices height="400"}}
+
+{{cloud-api-docs method="get" url="/v1/products/:productIdOrSlug/devices" title="List devices in a product"}}
 
 The API also works for organization products, however the popup menu for selecting the product in this page 
 does not support that.
@@ -436,6 +448,8 @@ If you're publishing events from a back-end server, you'll probably want to use 
 
 {{> cloud-api-publish productTest="1" eventName="" eventData=""}}
 
+{{cloud-api-docs method="post" url="/v1/products/:productIdOrSlug/events"}}
+
 
 ## Organization APIs
 
@@ -461,6 +475,8 @@ Once you have the product ID of the product, you can then use the regular produc
 
 {{> cloud-api-simple-get className="apiHelperCloudApiOrgList" buttonName="List Organizations" height="300"}}
 
+{{cloud-api-docs method="get" url="/v1/orgs"}}
+
 If you do not have access to any organizations, an empty array `[]` is returned in the result object:
 
 ```json
@@ -472,6 +488,8 @@ If you do not have access to any organizations, an empty array `[]` is returned 
 ### List organization products
 
 {{> cloud-api-list-org-products height="300"}}
+
+{{cloud-api-docs method="get" url="/v1/orgs/:orgIdOrSlug/products"}}
 
 ### List organization team members
 
@@ -489,8 +507,10 @@ which you can use to find which product it is in, so you can use product-specifi
 
 {{> cloud-api-get-device-info}}
 
+{{cloud-api-docs method="get" url="/v1/devices/:deviceId" title="Get device information"}}
 
-### Set SIM info
+
+### Get SIM info
 
 The [get SIM information](/reference/cloud-apis/api/#get-sim-information) API gets information about a SIM ICCID.
 
@@ -500,6 +520,8 @@ product ID, and there is no way to get the actual product ID or slug from it, un
 
 {{> cloud-api-get-sim-info}}
 
+{{cloud-api-docs method="get" url="/v1/sims/:iccid"}}
+
 
 ### Rename a device
 
@@ -507,17 +529,23 @@ The [rename a device](/reference/cloud-apis/api/#rename-a-device) API sets the d
 
 {{> cloud-api-device-name}}
 
+{{cloud-api-docs method="put" url="/v1/devices/:deviceId" title="Rename a device"}}
+
 ### Ping a device
 
 You can use the [ping](/reference/cloud-apis/api/#ping-a-device) API to send a request to a device to see if it's online. This uses a CoAP request and response, not an ICMP ping.
 
 {{> cloud-api-device-ping}}
 
+{{cloud-api-docs method="put" url="/v1/devices/:deviceId/ping"}}
+
 ### Device notes
 
 You can retrieve device notes using the [get device information](/reference/cloud-apis/api/#get-device-information) and set using the [add device notes](/reference/cloud-apis/api/#add-device-notes) API.
 
 {{> cloud-api-device-notes}}
+
+{{cloud-api-docs method="put" url="/v1/devices/:deviceId" title="Add device notes"}}
 
 ### Device vitals
 
@@ -529,6 +557,10 @@ The historical API returns all historical data for a date range (up to 1 month i
 
 {{> cloud-api-device-vitals}}
 
+{{cloud-api-docs method="get" url="/v1/diagnostics/:deviceId/last"}}
+
+{{cloud-api-docs method="get" url="/v1/diagnostics/:deviceId"}}
+
 ### Service agreements
 
 If you want to know information about your usage or billing period information, you can use the [service_agreements](/reference/cloud-apis/api/#service-agreements-and-usage) API. 
@@ -538,6 +570,10 @@ for an organization.
 The API just returns a big block of JSON which can easily be parsed to find the information you want.
 
 {{> cloud-api-service-agreements}}
+
+{{cloud-api-docs method="get" url="/v1/user/service_agreements"}}
+
+{{cloud-api-docs method="get" url="/v1/orgs/:orgIdOrSlug/service_agreements"}}
 
 
 ## API Users

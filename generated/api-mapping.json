@@ -1,5 +1,5 @@
 {
-  "description": "Maps entries between generated/api-service.json (apidoc), generated/javascript.md (particle-api-js docs; the requested \"javascript.json\" does not exist, the JS docs are Markdown) and generated/particle_api.postman_collection.json. Curated by hand; scripts/api-mapping-check.js flags drift into \"flags\" after the generated files are rebuilt.",
+  "description": "Maps entries between generated/api-service.json (apidoc), generated/javascript.md (particle-api-js docs; the requested \"javascript.json\" does not exist, the JS docs are Markdown) and generated/particle_api.postman_collection.json. Curated by hand; scripts/api-mapping-check.js flags drift into \"flags\" after the generated files are rebuilt. Rows may have a \"guide\" list linking the endpoint to sections of hand-written guides (page, source markdown file, heading anchor and title); the guide uses the {{cloud-api-docs}} Handlebars helper to embed the Cloud API documentation, and the Cloud API reference links back to the section (\"Try this API against my account\").",
   "identifiers": {
     "apiService": "\"<type> <url> | <title>\"  (type+url alone is NOT unique: 15 pairs repeat with different titles; type+url+title is unique)",
     "postman": "\"<METHOD lowercased> <url without {{url}} prefix> | <request name>\"  (request name == apidoc title)",
@@ -617,6 +617,14 @@
           "method": "listDevices",
           "match": "exact"
         }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "list-devices",
+          "title": "List devices"
+        }
       ]
     },
     {
@@ -638,6 +646,14 @@
         {
           "method": "listDevices",
           "match": "exact"
+        }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "list-product-devices",
+          "title": "List product devices"
         }
       ]
     },
@@ -700,6 +716,14 @@
           "method": "getDevice",
           "match": "exact"
         }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "get-device-info",
+          "title": "Get device info"
+        }
       ]
     },
     {
@@ -744,6 +768,14 @@
           "method": "getVariable",
           "match": "exact"
         }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "get-variable",
+          "title": "Get variable"
+        }
       ]
     },
     {
@@ -766,6 +798,14 @@
           "method": "callFunction",
           "match": "exact"
         }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "call-a-function",
+          "title": "Call a function"
+        }
       ]
     },
     {
@@ -783,7 +823,15 @@
         "name": "Ping a device",
         "folder": "Devices"
       },
-      "javascript": []
+      "javascript": [],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "ping-a-device",
+          "title": "Ping a device"
+        }
+      ]
     },
     {
       "apiService": {
@@ -832,6 +880,14 @@
           "match": "partial",
           "note": "Generic PUT /v1/devices/:deviceId; one JS call can carry any of these"
         }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "rename-a-device",
+          "title": "Rename a device"
+        }
       ]
     },
     {
@@ -857,6 +913,14 @@
         {
           "method": "updateDevice",
           "match": "partial"
+        }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "device-notes",
+          "title": "Device notes"
         }
       ]
     },
@@ -905,7 +969,15 @@
         "name": "Get last known device vitals",
         "folder": "Diagnostics"
       },
-      "javascript": []
+      "javascript": [],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "device-vitals",
+          "title": "Device vitals"
+        }
+      ]
     },
     {
       "apiService": {
@@ -922,7 +994,15 @@
         "name": "Get all historical device vitals",
         "folder": "Diagnostics"
       },
-      "javascript": []
+      "javascript": [],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "device-vitals",
+          "title": "Device vitals"
+        }
+      ]
     },
     {
       "apiService": {
@@ -1248,6 +1328,14 @@
         {
           "method": "publishEvent",
           "match": "exact"
+        }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "publish-products-",
+          "title": "Publish (products)"
         }
       ]
     },
@@ -2598,7 +2686,15 @@
         "name": "List organizations",
         "folder": "Organizations"
       },
-      "javascript": []
+      "javascript": [],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "list-organizations",
+          "title": "List organizations"
+        }
+      ]
     },
     {
       "apiService": {
@@ -2632,7 +2728,15 @@
         "name": "List organization products",
         "folder": "Organizations"
       },
-      "javascript": []
+      "javascript": [],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "list-organization-products",
+          "title": "List organization products"
+        }
+      ]
     },
     {
       "apiService": {
@@ -2804,6 +2908,14 @@
           "match": "inferred",
           "note": "JS uses GET /v1/products; API doc is GET /v1/user/products"
         }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "list-products",
+          "title": "List products"
+        }
       ]
     },
     {
@@ -2825,6 +2937,14 @@
         {
           "method": "getProduct",
           "match": "exact"
+        }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "retrieve-product-info",
+          "title": "Retrieve product info"
         }
       ]
     },
@@ -3113,7 +3233,15 @@
         "name": "Get user service agreements",
         "folder": "ServiceAgreements"
       },
-      "javascript": []
+      "javascript": [],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "service-agreements",
+          "title": "Service agreements"
+        }
+      ]
     },
     {
       "apiService": {
@@ -3130,7 +3258,15 @@
         "name": "Get organization service agreements",
         "folder": "ServiceAgreements"
       },
-      "javascript": []
+      "javascript": [],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "service-agreements",
+          "title": "Service agreements"
+        }
+      ]
     },
     {
       "apiService": {
@@ -3298,6 +3434,14 @@
           "method": "checkSIM",
           "match": "inferred",
           "note": "JS uses HEAD /v1/sims/:iccid; API doc has GET"
+        }
+      ],
+      "guide": [
+        {
+          "page": "/getting-started/cloud/cloud-api/",
+          "source": "src/content/getting-started/cloud/cloud-api.md",
+          "anchor": "set-sim-info",
+          "title": "Set SIM info"
         }
       ]
     },
@@ -3891,6 +4035,11 @@
       "trackingIdentity",
       "updateMeshNetwork"
     ],
-    "driftCount": 0
+    "guideHelperNotInMapping": [],
+    "guideMappingWithoutHelper": [],
+    "guideAnchorNotInSource": [
+      "src/content/getting-started/cloud/cloud-api.md: #set-sim-info (get /v1/sims/:iccid | Get SIM information)"
+    ],
+    "driftCount": 1
   }
 }

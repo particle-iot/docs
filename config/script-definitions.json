@@ -17,8 +17,14 @@
             "always": true,
             "scripts": ["/assets/js/collapse.js"]
         },
+        "cloud-api-docs": {
+            "scripts": ["/assets/js/cloud-api-docs-common.js", "/assets/js/cloud-api-docs-embed.js"]
+        },
         "js-api-cloud-docs": {
-            "scripts": ["/assets/js/js-api-cloud-docs.js"]
+            "scripts": ["/assets/js/cloud-api-docs-common.js", "/assets/js/js-api-cloud-docs.js"]
+        },
+        "api-guide-links": {
+            "scripts": ["/assets/js/api-guide-links.js"]
         },
         "api-example-languages": {
             "scripts": ["/assets/js/api-example-languages.js"]
