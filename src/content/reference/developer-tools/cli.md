@@ -48,6 +48,42 @@ For other ways to install the Particle CLI, see the [CLI guide](/getting-started
 $ particle login
 ```
 
+When you run `particle login` with no options, you are prompted for your Particle account email address and password. If your account has two-step authentication (MFA) enabled, you are also prompted for the login code. On success, the CLI saves an access token in your CLI profile, and subsequent commands use that token until you log out or the token expires or is revoked.
+
+| Option | Description |
+| :--- | :--- |
+| `-u`, `--username` | Your Particle account username (email address) |
+| `-p`, `--password` | Your Particle account password |
+| `-t`, `--token` | An existing Particle access token to use instead of a username and password |
+| `--otp` | The login code, if two-step authentication is enabled |
+| `--sso` | Log in using Enterprise single sign-on (SSO) |
+
+```sh
+# prompt for credentials and log in
+$ particle login
+
+# log in with credentials provided on the command line
+# any value you omit (such as the password) is prompted for
+$ particle login --username user@example.com --password test
+
+# log in with an account that has two-step authentication enabled
+$ particle login --username user@example.com --otp 123456
+
+# log in with an existing access token
+$ particle login --token <my-api-token>
+
+# log in using Enterprise SSO
+$ particle login --sso
+```
+
+Notes:
+
+- Passing your password or token on the command line may leave it in your shell history. Omit `--password` to be prompted for it instead.
+- Using `--token` is useful in scripts and CI systems. You can create a token with `particle token create`, optionally with `--expires-in` or `--never-expires`. The CLI validates the token when you log in.
+- The `--sso` option is for Enterprise accounts that sign in through a single sign-on provider.
+- To keep separate settings for different accounts or environments, see [`particle profile`](#particle-profile).
+- Use `particle whoami` to see which account you are currently logged in as.
+
 
 ## particle logout
 

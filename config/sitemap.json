@@ -1159,8 +1159,8 @@
             "hash": "a617858cb0be33200e549ff7aed99299641701a794fa2b4ddbc24cc2462e275e"
         },
         "reference/developer-tools/cli.md": {
-            "date": "2026-12-01",
-            "hash": "e6a585b94ef354334d2e94cd8544d65cca11ea7d394391903fe907e6cd3d3dc9"
+            "date": "2026-12-15",
+            "hash": "fe4789fac4cea4571225a36a024b3e7b9a12820c47e1986ee5daaff7525c13ce"
         },
         "reference/developer-tools/jtag.md": {
             "date": "2024-11-06",
@@ -8219,8 +8219,8 @@
             "date": "2023-11-08"
         },
         "getting-started/new.md": {
-            "hash": "31b97e1ef610a73c64cdd750f22a60112dc9d14f4639af10e061396aad554267",
-            "date": "2026-12-14"
+            "hash": "f745538ec13804f450586955a713b612845b0f561cdb6700f0f9ed60b4fd39de",
+            "date": "2026-12-15"
         },
         "getting-started/cloud/logic.md": {
             "hash": "71a1026986a744d0446ae3a1156cbcb68840de48db731768ccedc6861c035c16",

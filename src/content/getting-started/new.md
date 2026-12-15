@@ -21,6 +21,10 @@ When adding new items to this page:
 The header format must be exactly that because the search feature uses that to delimit entries, and determine the date of entries
 --}}
 
+### Particle CLI login 2026-12-15
+
+Added documentation for the particle login options in the [Particle CLI](/reference/developer-tools/cli#particle-login).
+
 ### Cloud API docs 2026-12-14
 
 The [Cloud API getting started](/getting-started/cloud/cloud-api/) now allows you to expand to see the cloud API reference guide information when testing an API. The [Cloud API reference docs](/reference/cloud-apis/api/#list-devices) now includes links to test the API live in the getting started section.
