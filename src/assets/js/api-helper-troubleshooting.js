@@ -235,6 +235,34 @@ $(document).ready(function () {
             $(pageDivElem).data('page', pageOptions.page);
             $(pageDivElem).addClass('apiHelperTroubleshootingPage');
 
+            if (pageObj.hubSpotForm) {
+                // <script src="https://js.hsforms.net/forms/embed/52114701.js" defer></script>
+                // <div class="hs-form-frame" data-region="na1" data-form-id="0c170307-2a3d-4c04-bace-6ba9b8c30c99" data-portal-id="52114701"></div>
+                
+                console.log('hubspot form ' + pageObj.hubSpotForm);
+                const scriptObj = document.createElement('script');
+                $(scriptObj).attr('src', 'https://js.hsforms.net/forms/embed/52114701.js');
+                $(scriptObj).attr('defer', true);
+                $(pageDivElem).append(scriptObj);
+
+                const divObj = document.createElement('div');
+                $(divObj).addClass('hs-form-frame');
+                $(divObj).attr('data-region', 'na1');
+                $(divObj).attr('data-form-id', pageObj.hubSpotForm);
+                $(divObj).attr('data-portal-id', '52114701'); // TODO: Update for production
+                $(pageDivElem).append(divObj);
+
+                window.addEventListener('hs-form-event:on-ready', (event) => {
+                    const form = HubSpotFormsV4.getFormFromEvent(event);
+                    if (form) {
+                        if (apiHelper.auth) {
+                            form.setFieldValue('0-1/email', apiHelper.auth.username);
+                        }
+                    }
+                });
+                            
+            }
+
             if (pageOptions.searchPage) {
                 $(pageDivElem).addClass('apiHelperTroubleshootingPageSearch');
             }
