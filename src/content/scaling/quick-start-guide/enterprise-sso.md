@@ -30,7 +30,16 @@ For more information on enabling this feature, please contact our [Sales Team](h
 
 ## Using SSO
 
-Once SSO is configured for your organization, your users will be able to login in either by clicking the Enterprise SSO button on https://login.particle.io (Service Provider-initiated flow) or by clicking on the Particle Cloud link in your Identity Provider dashboard (Service Provider-initiated flow).
+Once SSO is configured for your organization, your users can sign in in two ways:
+
+* **From Particle:** at [login.particle.io](https://login.particle.io), click **Enterprise Single Sign On** and enter your work email. You're redirected to your identity provider to sign in (Service Provider-initiated flow).
+* **From your identity provider:** open the Particle Cloud application from your identity provider's app portal or dashboard (Identity Provider-initiated flow).
+
+### Particle CLI
+
+To sign in to the Particle CLI with SSO, use `particle login --sso`. For details, see [particle login](/reference/developer-tools/cli/#particle-login) in the CLI reference.
+
+If your account is SSO-only (created by SCIM, or switched to SSO-only by Particle Support), `particle login` with a password won't work; use `--sso`.
 
 ## Configuring SSO with SAML on the Particle Cloud
 
@@ -65,11 +74,43 @@ Once configured, enable the application and assign it to users.
 
 These steps allow users with an existing Particle account, and who belong to your organization, to sign in using SSO.
 
+### Step 4: Test your SSO setup
+
+Test the configuration from a private (incognito) browser window:
+
+1. Go to [login.particle.io](https://login.particle.io) and click **Enterprise Single Sign On**.
+2. Enter an email address from your company's domain.
+3. Confirm that you're redirected to your identity provider's sign-in page.
+
+Test this path even if signing in from your identity provider's app portal already works. Signing in from the portal, or from a browser that already has an active session, doesn't check how your email domain is routed, so a routing problem may only show up when a user types their email on login.particle.io.
+
+If you see **"Your organization is not registered for Single Sign On with Particle"**, your email domain isn't routed to your identity provider yet. Contact Particle Support with the domain you entered.
+
+## Troubleshooting
+
+### "General non-success" error
+
+The most common issue while setting up the SAML integration is mistakes in the attribute mappings. If one of the required attributes (`email`, `firstName`, `lastName`) is **missing or misspelled** in the SAML assertion, sign-in fails with a "general non-success" error like this.
+
+![SSO error](/assets/images/sso/sso-error.png)
+
+Verify the spelling and capitalization of the required mapping attributes: `email`, `firstName`, and `lastName`. Make sure each one is sent with exactly that name and without a namespace prefix.
+
+Additional attributes that your identity provider sends are ignored and don't cause sign-in to fail.
+
+### "Your organization is not registered for Single Sign On with Particle"
+
+Your email domain isn't routed to your identity provider. See [Step 4: Test your SSO setup](#step-4-test-your-sso-setup).
+
 ## Configuring user provisioning with SCIM on the Particle Cloud
 
-Configuring System for Cross-domain Identity Management (SCIM) will allow users who do not yet have a Particle account to log in and have access to your organization when you assign them the Particle Cloud application in your Identity Provider. It will also allow removing users from your organization when you unassign the Particle Cloud application.
+Configuring System for Cross-domain Identity Management (SCIM) will allow users who do not yet have a Particle account to log in and have access to your organization when you assign them the Particle Cloud application in your Identity Provider. It will also allow you to block or remove users when you unassign the Particle Cloud application (see [Deactivating and removing users](#deactivating-and-removing-users)).
 
-Note that users created through SCIM will not have a password, so they will only be able to log in using SSO. Particle recommends keeping at least one user with password access (created outside of SCIM and invited to the organization manually) in case of issues with SSO login.
+Note that users created through SCIM will not have a password, so they will only be able to log in using SSO. Users who already had a Particle account keep their password (see [Existing Particle accounts](#existing-particle-accounts)).
+
+{{note op="start" type="note"}}
+Particle recommends keeping at least one administrator account with password access, created outside of SCIM, invited to the organization manually, and with the Administrator role. That way, someone can still sign in to manage your organization if your identity provider or the SSO configuration has a problem (for example, an expired or rotated signing certificate).
+{{note op="end"}}
 
 ### Step 1: Create an API User
 
@@ -89,11 +130,57 @@ Note that users created through SCIM will not have a password, so they will only
 2. Wait for the identity provider to perform the next user synchronization (Azure Active Directory synchronizes users every 40 minutes).
 3. Expect to see the user on the team page of your organization in the Particle Console.
 
+### How users are matched
 
-## Troubleshooting
+Particle matches SCIM users on **`userName`**, which must be the user's **email address**. The comparison isn't case-sensitive.
 
-The most common issue while setting up the SAML integration is mistakes in the attribute mappings. If the Particle login system doesn’t recognize all the attributes sent by the identity provider during a SAML session, it will show a "general non-success" error like this.
+* When your identity provider provisions a user, Particle looks for an existing Particle account whose email equals `userName`.
+  * **If the account doesn't exist**, Particle creates a new SSO-only account (no password) and adds it to your organization.
+  * **If the account already exists**, Particle links that account to your organization instead of creating a new one.
+* `externalId` and the `emails` attribute aren't used for matching.
+* The only filter supported when listing users is `userName eq "user@example.com"`.
 
-![SSO error](/assets/images/sso/sso-error.png)
+Make sure your identity provider sends the user's email address as `userName`.
 
-Verify the spelling and capitalization of the required mapping attributes: `email`, `firstName`, and `lastName`.
+### What SCIM keeps in sync
+
+| Attribute | Behavior |
+| --- | --- |
+| `name.givenName`, `name.familyName` | Updated in Particle |
+| `active` | `false` blocks the user from signing in, but they stay in the organization. `true` restores access. |
+| `userName` / email | **Not updated.** Email changes in your identity provider aren't synced to Particle. See [Changing a user email address](#changing-a-user-email-address). |
+| Any other attribute | Ignored |
+
+### Deactivating and removing users
+
+* **Deactivating** a user (`active: false`) blocks them from signing in, both with SSO and with a password. They stay in your organization, and reactivating them restores access.
+* **Deleting** a user through SCIM removes them from your organization. Their Particle account isn't deleted.
+
+Depending on your identity provider, unassigning the Particle Cloud application sends either a deactivation or a delete.
+
+### Roles and access
+
+* Provisioned users join your organization with the **Developer** role. An organization administrator can change the role in the Console.
+* Roles aren't mapped from your identity provider.
+* SSO and SCIM work at the organization level: provisioned users have access to all products in the organization.
+
+### Existing Particle accounts
+
+If a user already had a Particle account with the same email before SCIM was set up, SCIM links that account to your organization. These accounts:
+
+* **Keep their password**, so the user can sign in with either SSO or their Particle password.
+* **Don't show the "Enterprise SSO" label** in your organization's team list. The label only appears on accounts created by SCIM.
+
+To make existing accounts SSO-only, contact Particle Support with the list of email addresses (or "all users in the organization except…"). Particle removes the password from those accounts and marks them as SSO accounts. After that, they can only sign in with SSO and show the "Enterprise SSO" label. Tell Particle Support which administrator accounts should keep password access.
+
+## Changing a user email address
+
+* **Only the user can change their own email.** Organization administrators can't change a member's email in the Console or through the API.
+* To change it, the user signs in, goes to **Update Account** in their account settings at [login.particle.io](https://login.particle.io), enters the new email, and confirms with their current password.
+* The change takes effect immediately; there's no verification step. Particle sends a notice to both the old and the new address.
+* **Accounts created by SCIM can't change their email** this way, because they don't have a password. Contact Particle Support.
+* SCIM doesn't sync email changes from your identity provider.
+
+{{note op="start" type="note"}}
+If a user's email will change, change it in Particle **before** you assign the user in your identity provider. If SCIM runs first, it creates a new SSO-only account with the new email. The old account then can't be changed to that address, because it's already in use, and Particle Support has to fix it.
+{{note op="end"}}
