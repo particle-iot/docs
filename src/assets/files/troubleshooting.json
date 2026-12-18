@@ -3025,58 +3025,308 @@
         {
             "page": 261,
             "title": "Cancel my Basic/Plus plan",
+            "description": "It may take up to one business day for our team to respond to your cancellation request, but we will action this based on the date you request the cancellation. Additionally, with the conclusion of your final date of service on the Basic/Plus plan, you will no longer be eligible to order bulk product SKUs from the Particle store.",
             "hubSpotForm": true,
             "hubSpotSubject": "Cancel my Basic/Plus plan",
-            "hubSpotContent": "Organization Name:\n\nWhy are you cancelling your Basic/Plus plan? (Project or Business Lost Funding, Particle Pricing Too Expensive, Product/Feature Gap(s), Unrelated development issue (for example, power supply issues), Found Other Product Solution, My project or business is seasonal in nature, Lack of Demand from End Customers, Other - please enter reason when submitting cancellation request):\n\n[ ] I confirm that I would like to cancel my Basic/Plus plan\n\nBasic/Plus plan cancellation date:\n"
+            "inputs": [
+                {
+                    "id": "org",
+                    "label": "Organization name",
+                    "type": "text",
+                    "required": true,
+                    "description": "Please enter the name for your Organization. An Organization name is typically a business name."
+                },
+                {
+                    "id": "reason",
+                    "label": "Why are you cancelling your Basic/Plus plan?",
+                    "type": "select",
+                    "required": true,
+                    "description": "Please select the primary reason for cancelling your Basic/Plus plan.",
+                    "options": [
+                        "Project or Business Lost Funding",
+                        "Particle Pricing Too Expensive",
+                        "Product/Feature Gap(s)",
+                        "Unrelated development issue (for example, power supply issues)",
+                        "Found Other Product Solution",
+                        "My project or business is seasonal in nature",
+                        "Lack of Demand from End Customers",
+                        "Other - please enter reason below"
+                    ]
+                },
+                {
+                    "id": "date",
+                    "label": "Basic/Plus plan cancellation date",
+                    "type": "date",
+                    "required": false,
+                    "description": "Optionally specify the date you want the cancellation to be effective. Leave blank for as soon as possible."
+                }
+            ],
+            "hubSpotContent": "I would like to cancel my Basic/Plus plan.\n\nOrganization name: {{org}}\n\nReason: {{reason}}\n\nCancellation date: {{#if date}}{{date}}{{else}}As soon as possible{{/if}}\n"
         },
         {
             "page": 262,
             "title": "CLI Support Ticket – Installation",
             "hubSpotForm": true,
             "hubSpotSubject": "CLI Support Ticket – Installation",
-            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n"
+            "inputs": [
+                {
+                    "id": "os",
+                    "label": "Computer OS",
+                    "type": "text",
+                    "required": true,
+                    "description": "Please specify Mac/Windows/Linux and OS Version."
+                },
+                {
+                    "id": "cliVersion",
+                    "label": "CLI version",
+                    "type": "text",
+                    "required": true,
+                    "description": "You can find this information by running the \"particle version\" command in the CLI."
+                },
+                {
+                    "id": "directory",
+                    "label": "Particle directory contents",
+                    "type": "textarea",
+                    "required": false,
+                    "description": "You can use \"ls -a ~/.particle\" (macOS / Linux - Bash, etc)\nor \"get-childitem ~\\AppData\\Local\\particle\" (Windows - Powershell) in the Terminal/Command Line of your choice to procure this information."
+                }
+            ]
         },
         {
             "page": 263,
             "title": "CLI Support Ticket – Local Compile",
             "hubSpotForm": true,
             "hubSpotSubject": "CLI Support Ticket – Local Compile",
-            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n\nDevice Type:\n\nDevice OS Version:\n"
+            "inputs": [
+                {
+                    "id": "os",
+                    "label": "Computer OS",
+                    "type": "text",
+                    "required": true,
+                    "description": "Please specify Mac/Windows/Linux and OS Version."
+                },
+                {
+                    "id": "cliVersion",
+                    "label": "CLI version",
+                    "type": "text",
+                    "required": true,
+                    "description": "You can find this information by running the \"particle version\" command in the CLI."
+                },
+                {
+                    "id": "directory",
+                    "label": "Particle directory contents",
+                    "type": "textarea",
+                    "required": false,
+                    "description": "You can use \"ls -a ~/.particle\" (macOS / Linux - Bash, etc)\nor \"get-childitem ~\\AppData\\Local\\particle\" (Windows - Powershell) in the Terminal/Command Line of your choice to procure this information."
+                },
+                {
+                    "id": "deviceType",
+                    "label": "Device type",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "id": "osVersion",
+                    "label": "Device OS version",
+                    "type": "text",
+                    "required": true
+                }
+            ]
         },
         {
             "page": 264,
             "title": "CLI Support Ticket – Cloud Compile",
             "hubSpotForm": true,
             "hubSpotSubject": "CLI Support Ticket – Cloud Compile",
-            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n\nDevice Type:\n\nDevice OS Version:\n"
+            "inputs": [
+                {
+                    "id": "os",
+                    "label": "Computer OS",
+                    "type": "text",
+                    "required": true,
+                    "description": "Please specify Mac/Windows/Linux and OS Version."
+                },
+                {
+                    "id": "cliVersion",
+                    "label": "CLI version",
+                    "type": "text",
+                    "required": true,
+                    "description": "You can find this information by running the \"particle version\" command in the CLI."
+                },
+                {
+                    "id": "directory",
+                    "label": "Particle directory contents",
+                    "type": "textarea",
+                    "required": false,
+                    "description": "You can use \"ls -a ~/.particle\" (macOS / Linux - Bash, etc)\nor \"get-childitem ~\\AppData\\Local\\particle\" (Windows - Powershell) in the Terminal/Command Line of your choice to procure this information."
+                },
+                {
+                    "id": "deviceType",
+                    "label": "Device type",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "id": "osVersion",
+                    "label": "Device OS version",
+                    "type": "text",
+                    "required": true
+                }
+            ]
         },
         {
             "page": 265,
             "title": "CLI Support Ticket – Local Flash",
             "hubSpotForm": true,
             "hubSpotSubject": "CLI Support Ticket – Local Flash",
-            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n\nDevice Type:\n\nDevice OS Version:\n\nDevice ID(s):\n"
+            "inputs": [
+                {
+                    "id": "os",
+                    "label": "Computer OS",
+                    "type": "text",
+                    "required": true,
+                    "description": "Please specify Mac/Windows/Linux and OS Version."
+                },
+                {
+                    "id": "cliVersion",
+                    "label": "CLI version",
+                    "type": "text",
+                    "required": true,
+                    "description": "You can find this information by running the \"particle version\" command in the CLI."
+                },
+                {
+                    "id": "directory",
+                    "label": "Particle directory contents",
+                    "type": "textarea",
+                    "required": false,
+                    "description": "You can use \"ls -a ~/.particle\" (macOS / Linux - Bash, etc)\nor \"get-childitem ~\\AppData\\Local\\particle\" (Windows - Powershell) in the Terminal/Command Line of your choice to procure this information."
+                },
+                {
+                    "id": "deviceType",
+                    "label": "Device type",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "id": "osVersion",
+                    "label": "Device OS version",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "id": "deviceIds",
+                    "label": "Device ID(s)",
+                    "type": "textarea",
+                    "required": true,
+                    "description": "Please list any and all relevant Device IDs. Please see the \"How Do I find My Device ID\" article in our Support Portal if you need help finding your IDs (https://docs.particle.io/troubleshooting/guides/device-management/finding-your-device-id/). If no devices are involved and this is a more general question, select another category or enter \"N/A.\""
+                }
+            ]
         },
         {
             "page": 266,
             "title": "CLI Support Ticket – Cloud Flash",
             "hubSpotForm": true,
             "hubSpotSubject": "CLI Support Ticket – Cloud Flash",
-            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n\nDevice Type:\n\nDevice OS Version:\n\nDevice ID(s):\n"
+            "inputs": [
+                {
+                    "id": "os",
+                    "label": "Computer OS",
+                    "type": "text",
+                    "required": true,
+                    "description": "Please specify Mac/Windows/Linux and OS Version."
+                },
+                {
+                    "id": "cliVersion",
+                    "label": "CLI version",
+                    "type": "text",
+                    "required": true,
+                    "description": "You can find this information by running the \"particle version\" command in the CLI."
+                },
+                {
+                    "id": "directory",
+                    "label": "Particle directory contents",
+                    "type": "textarea",
+                    "required": false,
+                    "description": "You can use \"ls -a ~/.particle\" (macOS / Linux - Bash, etc)\nor \"get-childitem ~\\AppData\\Local\\particle\" (Windows - Powershell) in the Terminal/Command Line of your choice to procure this information."
+                },
+                {
+                    "id": "deviceType",
+                    "label": "Device type",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "id": "osVersion",
+                    "label": "Device OS version",
+                    "type": "text",
+                    "required": true
+                },
+                {
+                    "id": "deviceIds",
+                    "label": "Device ID(s)",
+                    "type": "textarea",
+                    "required": true,
+                    "description": "Please list any and all relevant Device IDs. Please see the \"How Do I find My Device ID\" article in our Support Portal if you need help finding your IDs (https://docs.particle.io/troubleshooting/guides/device-management/finding-your-device-id/). If no devices are involved and this is a more general question, select another category or enter \"N/A.\""
+                }
+            ]
         },
         {
             "page": 267,
             "title": "CLI Support Ticket – Debug",
             "hubSpotForm": true,
             "hubSpotSubject": "CLI Support Ticket – Debug",
-            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n"
+            "inputs": [
+                {
+                    "id": "os",
+                    "label": "Computer OS",
+                    "type": "text",
+                    "required": true,
+                    "description": "Please specify Mac/Windows/Linux and OS Version."
+                },
+                {
+                    "id": "cliVersion",
+                    "label": "CLI version",
+                    "type": "text",
+                    "required": true,
+                    "description": "You can find this information by running the \"particle version\" command in the CLI."
+                },
+                {
+                    "id": "directory",
+                    "label": "Particle directory contents",
+                    "type": "textarea",
+                    "required": false,
+                    "description": "You can use \"ls -a ~/.particle\" (macOS / Linux - Bash, etc)\nor \"get-childitem ~\\AppData\\Local\\particle\" (Windows - Powershell) in the Terminal/Command Line of your choice to procure this information."
+                }
+            ]
         },
         {
             "page": 268,
             "title": "CLI Support Ticket – Other",
             "hubSpotForm": true,
             "hubSpotSubject": "CLI Support Ticket – Other",
-            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n"
+            "inputs": [
+                {
+                    "id": "os",
+                    "label": "Computer OS",
+                    "type": "text",
+                    "required": true,
+                    "description": "Please specify Mac/Windows/Linux and OS Version."
+                },
+                {
+                    "id": "cliVersion",
+                    "label": "CLI version",
+                    "type": "text",
+                    "required": true,
+                    "description": "You can find this information by running the \"particle version\" command in the CLI."
+                },
+                {
+                    "id": "directory",
+                    "label": "Particle directory contents",
+                    "type": "textarea",
+                    "required": false,
+                    "description": "You can use \"ls -a ~/.particle\" (macOS / Linux - Bash, etc)\nor \"get-childitem ~\\AppData\\Local\\particle\" (Windows - Powershell) in the Terminal/Command Line of your choice to procure this information."
+                }
+            ]
         }
     ],
     "hubSpotFormId": "0c170307-2a3d-4c04-bace-6ba9b8c30c99"
