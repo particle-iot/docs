@@ -148,6 +148,13 @@ a.apiHelperLink {
     padding-bottom: 15px;
 }
 
+// The HubSpot form is displayed in an iframe. The general ".content iframe" rule limits it to 320px wide,
+// which is too narrow for the form, so let it fill the width of the page content.
+.content .hs-form-frame iframe {
+    max-width: 100%;
+    margin: 0;
+}
+
 .apiHelperTroubleshootingField {
     padding-top: 10px;
     padding-bottom: 10px;
