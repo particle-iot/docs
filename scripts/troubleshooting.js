@@ -33,43 +33,19 @@ function verifyTroubleshooting(options) {
 
         const newPagePath = pagePath.concat([page]);
 
-        if (p.ticketForm) {
-            const form = options.ticketFormsJson.ticketForms.find(e => e.id == p.ticketForm);
-            if (!form) {
-                console.log('ERROR! Troubleshooting page ' + page + ' unknown ticketForm ' + p.ticketForm);
-            }
-
-            for(const field of p.fields) {
-                const f = options.ticketFormsJson.ticketFields.find(e => e.id == field.id);
-                if (!f) {
-                    console.log('ERROR! Troubleshooting page ' + page + ' unknown ticketForm field ' + field.id);
-                }
-            }
-        }
-
         if (p.buttons) {
             for(const b of p.buttons) {
-                if (b.page && b.page < 10000) {
-                    // Link to a page (not a form)
+                if (b.page) {
+                    // Link to a page
                     crawl(b.page, newPagePath);
-                }
-                else
-                if (b.page >= 10000) {
-                    // Link to ticket form
-                    const f = options.ticketFormsJson.ticketForms.find(e => e.id == b.page);
-                    if (!f) {
-                        console.log('ERROR! Troubleshooting page ' + page + ' links to unknown form ' + b.page);
-                    }
                 }
             }    
         }
         if (p.steps) {
             for(const step of p.steps) {
-                if (step.page && step.page < 10000) {
-                    // Link to a page (not a form)
+                if (step.page) {
                     crawl(step.page, newPagePath);
                 }
-                // Step-by-step pages don't have ticket forms
             }
         }
 
@@ -110,12 +86,10 @@ module.exports = {
 
             let troubleshootingJson = JSON.parse(origJsonStr);
             const redirectsJson = JSON.parse(fs.readFileSync(metalsmith.path(path.join(options.sourceDir, options.redirectsFile)), 'utf8'));
-            const ticketFormsJson = JSON.parse(fs.readFileSync(metalsmith.path(path.join(options.sourceDir, options.ticketFormsFile)), 'utf8'));
 
             verifyTroubleshooting({
                 troubleshootingJson,
-                redirectsJson,
-                ticketFormsJson
+                redirectsJson
             });
 
             const newJsonStr = JSON.stringify(troubleshootingJson, null, 4);
@@ -144,9 +118,6 @@ module.exports = {
                     else {
                         pagesCsv += pageObj.page + '\t' + pageObj.title + '\n';
                     }
-                }
-                for(const ticketFormObj of ticketFormsJson.ticketForms) {
-                    pagesCsv += ticketFormObj.id + '\t' + ticketFormObj.title + '\n';
                 }
 
                 fs.writeFileSync(pagesCsvPath, pagesCsv);
@@ -182,6 +153,10 @@ module.exports = {
 
             // Generate lunr index of pages
             if (options.searchIndexFile) {
+                const byPage = function(page) {
+                    return troubleshootingJson.pages.find(e => e.page == page) || {};
+                }
+
                 var lunrIndex = lunr(function () {
                     this.ref('page');
 
@@ -231,8 +206,8 @@ module.exports = {
                                 if (buttonObj.nonOrgRequired || buttonObj.enterpriseRequired) {
                                     continue;
                                 }
-                                if (buttonObj.page && buttonObj.page < 9999) {
-                                    // Don't include buttons that link to a troubleshooting page
+                                if (buttonObj.page && !byPage(buttonObj.page).hubSpotForm) {
+                                    // Only include buttons that link to a support ticket form
                                     continue;
                                 }
                                 if (!buttonObj.title) {

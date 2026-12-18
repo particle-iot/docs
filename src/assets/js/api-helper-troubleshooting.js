@@ -106,8 +106,24 @@ $(document).ready(function () {
 
         const gaCategory = 'troubleshootingTool';
         const notesUrlBase = '/notes/';
-        const ticketFormDataUrl = '/assets/files/ticketForms.json';
         const environmentUrl = '/assets/files/environment.json';
+        const hubSpotPortalId = '52114701'; // TODO: Update for production
+
+        // Subject and content for the HubSpot form currently being displayed. Set in showPage.
+        let hubSpotPrefill;
+
+        // The form ready event is registered once, not per page, otherwise listeners would pile up
+        // as the user navigates between pages.
+        window.addEventListener('hs-form-event:on-ready', (event) => {
+            const form = HubSpotFormsV4.getFormFromEvent(event);
+            if (form && hubSpotPrefill) {
+                if (apiHelper.auth) {
+                    form.setFieldValue('0-1/email', apiHelper.auth.username);
+                }
+                form.setFieldValue('0-5/subject', hubSpotPrefill.subject);
+                form.setFieldValue('0-5/content', hubSpotPrefill.content);
+            }
+        });
 
         let partialOptions = [];
         const partialOptionsStr = $(thisPartial).data('options');
@@ -123,14 +139,8 @@ $(document).ready(function () {
 
         const startPage = $(thisPartial).data('page') ? parseInt($(thisPartial).data('page')) : undefined;
 
-        const attachmentFields = [
-            8688454802459,
-        ];
-
         // Content loaded at runtime
-        let ticketForms;
         let environmentJson;
-        let ticketAttachments;
            
         let pageStack = [];
 
@@ -190,29 +200,18 @@ $(document).ready(function () {
         }
 
         showPage = async function(pageOptions) {
-            let pageObj = troubleshootingJson.pages.find(e => e.page == pageOptions.page);
+            const pageObj = troubleshootingJson.pages.find(e => e.page == pageOptions.page);
             if (!pageObj) {
-                pageObj = ticketForms.ticketForms.find(e => e.id == pageOptions.page);
-                if (pageObj) {
-                    pageObj.ticketForm = pageOptions.page;
-
-                    const tempTicketFormObj = troubleshootingJson.ticketForm.find(e => e.id == pageOptions.page);
-                    if (tempTicketFormObj) {
-                        for(const key in tempTicketFormObj) {
-                            pageObj[key] = tempTicketFormObj[key];
-                        }
-                    }
-                }
+                // Invalid page, or a page that no longer exists (such as a saved URL to an old
+                // Zendesk ticket form). The caller falls back to the default page.
+                analytics.track('invalidPage', {category:gaCategory, label:pageOptions.page});
+                return false;
             }
             if (pageOptions.clearAllPages) {
                 clearAllPages();
             }
 
             if (pageObj.doNotRestore && pageOptions.loadPath) {
-                return false;
-            }
-            if (!pageObj) {
-                analytics.track('invalidPage', {category:gaCategory, label:pageOptions.page});
                 return false;
             }
             if (pageStack.find(e => e.page == pageOptions.page)) {
@@ -240,204 +239,6 @@ $(document).ready(function () {
                 $(pageDivElem).addClass('apiHelperTroubleshootingPageSearch');
             }
 
-            let fields = [];
-            let submitButton;
-            let conditionSelected = true;
-            let attachmentsField;
-
-            const validateForm = function() {
-                let isValid = true;
-
-                for(const field of fields) {
-                    if (field.fieldSpecObj.required) {
-                        if (field.valElem && $(field.valElem).is(':visible')) {                            
-                            if (field.fieldSpecObj.type == 'checkbox') {
-                                if (!$(field.valElem).prop('checked')) {
-                                    isValid = false;
-                                }
-                            }
-                            else {
-                                const v = $(field.valElem).val();
-                                if (Array.isArray(v)) {
-                                    if (v.length == 0 || v[0] == '-') {
-                                        isValid = false;
-                                        break;    
-                                    }
-                                }
-                                else
-                                if (v.trim() == '') {
-                                    isValid = false;
-                                    break;
-                                }    
-                            }
-                        }
-                    }
-                }
-                if (!conditionSelected) {
-                    isValid = false;
-                }
-                $(submitButton).prop('disabled', !isValid);
-            };
-
-            const updateConditions = function() {
-                if (!pageObj.conditions || pageObj.conditions.length == 0) {
-                    return;
-                }
-
-                for(const conditionObj of pageObj.conditions) {
-                    for(const childObj of conditionObj.child_fields) {
-                        const childFieldObj = fields.find(e => e.customField == childObj.id);
-                        $(childFieldObj.fieldDivElem).hide();                    
-                    }
-                }
-
-                conditionSelected = false;
-
-                for(const conditionObj of pageObj.conditions) {
-                    const parentField = fields.find(e => e.customField == conditionObj.parent_field_id);
-                    const val = $(parentField.valElem).val();
-                    if (Array.isArray(val)) {
-                        if (val.length != 1 || val[0] != '-') {
-                            conditionSelected = true;
-                        }
-                    }
-                    else
-                    if (val != '-') {
-                        conditionSelected = true;
-                    }
-
-                    if (val == conditionObj.value) {
-                        for(const childObj of conditionObj.child_fields) {
-                            const childFieldObj = fields.find(e => e.customField == childObj.id);
-                            $(childFieldObj.fieldDivElem).show();                                                
-                        }    
-                    }
-                }
-                validateForm();
-            };
-
-            const addField = function(fieldSpecObj) {
-                if (attachmentFields.includes(fieldSpecObj.id)) {
-                    // Don't render the attachment field
-                    attachmentsField = fieldSpecObj.id;
-                    return;
-                }
-
-                const fieldDivElem = document.createElement('div');
-                $(fieldDivElem).addClass('apiHelperTroubleshootingField')
-    
-                let valElem;
-
-                const entryElem = document.createElement('div');
-                $(entryElem).addClass('apiHelperTroubleshootingInput');
-
-                if (fieldSpecObj.type == 'checkbox') {
-                    const labelElem = document.createElement('label');
-
-                    const inputElem = valElem = document.createElement('input');
-                    $(inputElem).attr('type', 'checkbox');
-
-                    $(labelElem).append(inputElem);
-                    $(labelElem).append(document.createTextNode(fieldSpecObj.title));
-
-                    $(entryElem).append(labelElem);
-
-                    $(inputElem).on('click', validateForm);
-                }
-                else {
-                    if (fieldSpecObj.title) {
-                        const titleElem = document.createElement('div');
-                        $(titleElem).text(fieldSpecObj.title);
-                        $(fieldDivElem).append(titleElem);    
-                    }
-        
-                    if (fieldSpecObj.type == 'text' || fieldSpecObj.type == 'integer') {
-                        const inputElem = valElem= document.createElement('input');
-                        $(inputElem).attr('type', 'text');
-                        $(inputElem).attr('size', '60');
-                        $(entryElem).append(inputElem);
-    
-                        if (fieldSpecObj.value) {
-                            $(inputElem).val(fieldSpecObj.value);
-                            $(inputElem).prop('readonly', true);
-                        }
-    
-                        $(inputElem).on('input', validateForm);
-                    }
-                    else
-                    if (fieldSpecObj.type == 'textarea') {
-                        const textareaElem = valElem = document.createElement('textarea');
-                        $(textareaElem).attr('rows', '10');
-                        $(textareaElem).attr('cols', '100');
-                        $(entryElem).append(textareaElem);
-    
-                        $(textareaElem).on('input', validateForm);
-                    }
-                    else
-                    if (fieldSpecObj.type == 'tagger' || fieldSpecObj.type == 'multiselect') {
-                        const selectElem = valElem = document.createElement('select');
-                        if (fieldSpecObj.type == 'multiselect') {
-                            $(selectElem).attr('multiple', true);
-                            $(selectElem).addClass('apiHelperSelectMultiple');
-                        }
-                        else {
-                            $(selectElem).addClass('apiHelperSelect');
-                        }
-    
-                        let hasDefault = false;
-                        for(f of fieldSpecObj.customFields) {
-                            if (f.default) {
-                                hasDefault = true;
-                            }
-                        }
-                        if (!hasDefault) {
-                            const optionElem = document.createElement('option');
-                            $(optionElem).text('-');
-                            $(optionElem).prop('value', '-')
-                            $(optionElem).prop('selected', true);
-    
-                            $(selectElem).append(optionElem);
-                        }
-    
-                        for(f of fieldSpecObj.customFields) {
-                            const optionElem = document.createElement('option');
-                            $(optionElem).text(f.name);
-                            $(optionElem).prop('value', f.value)
-                            // $(optionElem).data('valueId', f.id);
-    
-                            $(selectElem).append(optionElem);
-                        }
-    
-                        $(entryElem).append(selectElem);
-    
-                        $(selectElem).on('change', function() {
-                            updateConditions();
-                        });
-    
-                    }
-                }
-                $(fieldDivElem).append(entryElem);
-
-                
-                if (fieldSpecObj.description) {
-                    const descriptionElem = document.createElement('div');
-                    $(descriptionElem).addClass('apiHelperTroubleshootingDescription');
-                    $(descriptionElem).text(fieldSpecObj.description);
-                    $(fieldDivElem).append(descriptionElem);
-                }
-                
-    
-                $(pageDivElem).append(fieldDivElem);    
-
-                fields.push({
-                    fieldSpecObj,
-                    fieldDivElem,
-                    valElem,
-                    field: fieldSpecObj.field,
-                    customField: fieldSpecObj.id,
-                });
-            }
-
             if (pageObj.title) {
                 const titleElem = document.createElement('h3');
                 $(titleElem).text(pageObj.title);
@@ -462,288 +263,6 @@ $(document).ready(function () {
                 const noteElem = document.createElement('div');
                 $(noteElem).html($(noteDocument).find('.content'));
                 $(pageDivElem).append(noteElem);
-            }
-
-            if (pageObj.ticketForm) {
-                addField({
-                    title: 'Email address',
-                    type: 'text',
-                    field: 'email',
-                    required: true,
-                    value: apiHelper.auth ? apiHelper.auth.username : undefined,
-                });
-            }
-
-            if (pageObj.fields) {
-                const ignoreFields = [
-                    22020244, // subject
-                    22020254, // description
-                ];
-
-                for(const fieldObj of pageObj.fields) {
-                    const fieldSpecObj = ticketForms.ticketFields.find(e => e.id == fieldObj.id);
-                    if (fieldSpecObj) {
-                        if (!fieldObj.value) {
-                            if (!ignoreFields.includes(fieldObj.id) && !fieldObj.hidden) {
-                                addField(fieldSpecObj);
-                            }
-                        }                    
-                        else {
-                            fields.push({
-                                fieldSpecObj,
-                                customField: fieldSpecObj.id,
-                                value: fieldObj.value,
-                            });    
-                        }
-                    }    
-                }
-            }
-
-            if (pageObj.ticketForm) {
-                if (!pageObj.subjectValue) {
-                    addField({
-                        title: 'Subject',
-                        type: 'text',
-                        field: 'subject',
-                    });    
-                }
-                addField({
-                    title: 'Description',
-                    type: 'textarea',
-                    field: 'body',
-                });
-
-                if (attachmentsField) {
-                    const attachmentDiv = document.createElement('div');
-                    $(attachmentDiv).css('padding', '5px 0px 20px 0px');
-
-                    const labelElem = document.createElement('label');
-
-                    const labelText = document.createTextNode(pageObj.attachmentTitle || 'Select files to attach or drag and drop files here (optional)')
-                    $(labelElem).append(labelText);
-
-                    const buttonElem = document.createElement('button');
-                    $(buttonElem).css('margin-left', '10px');
-                    $(buttonElem).text('Select files');
-                    $(labelElem).append(buttonElem);
-
-                    $(attachmentDiv).append(labelElem);    
-
-                    const inputElem = document.createElement('input');
-                    $(inputElem).attr('type', 'file');
-                    if (pageObj.attachmentTypes) {
-                        // comma-separated list of extensions ('.pdf') or mime types
-                        $(inputElem).attr('accept', pageObj.attachmentTypes);
-                    }
-                    $(inputElem).attr('multiple', true);
-                    $(inputElem).hide();
-
-                    ticketAttachments = null;
-
-                    $(buttonElem).on('click', function() {
-                        $(inputElem).trigger('click');
-                    });
-
-                    $(attachmentDiv).append(inputElem);
-
-                    const statusElem = document.createElement('div');
-                    $(statusElem).hide();
-                    $(attachmentDiv).append(statusElem);
-
-                    const setStatus = function(s) {
-                        if (s) {
-                            $(statusElem).text(s);
-                            $(statusElem).show();
-                        }
-                        else {
-                            $(statusElem).hide();
-                        }
-                    }
-                    const setStatusAttachmentError = function() {
-                        setStatus('You can attach a maximum of 5 files, with a maximum size of 10 MB each');
-                    }
-
-
-                    $(pageDivElem).append(attachmentDiv);
-
-                
-                    const setAttachments = function(files, options) {
-                        if (!options) {
-                            options = {};
-                        }
-                        let totalSize = 0;
-                        let totalFiles = 0;
-                        if (!ticketAttachments || !options.addToExisting) {
-                            ticketAttachments = [];
-                        }
-                        else {
-                            for(const file of ticketAttachments) {
-                                totalSize += file.size;
-                            }
-                            totalFiles += ticketAttachments.length;
-                        }
-
-                        if ((ticketAttachments.length + files.length) > 5) {
-                            setStatusAttachmentError();
-                        }
-                        else
-                        if (files.length > 0) {
-                            for(const file of files) {
-                                totalSize += file.size;
-                            }
-                            if (totalSize < (10 * 1048576)) { // 10 MB
-                                for(const file of files) {
-                                    // file.name, .lastModified, .lastModifiedDate, .size, .type
-                                    
-                                    let fileReader = new FileReader();
-                                    fileReader.onload = async function() {
-                                        ticketAttachments.push({
-                                            'name': file.name,
-                                            'size': file.size,
-                                            'content': new Uint8Array(fileReader.result),
-                                        });
-                                    };
-                                    fileReader.readAsArrayBuffer(file);
-                                }      
-                                
-                                let prefixStr, unitStr;
-                                totalFiles += files.length;
-                                if (totalFiles == 1) {
-                                    prefixStr = 'Will attach 1 file, size is ';
-                                }
-                                else {
-                                    prefixStr = 'Will attach ' + totalFiles + ' files, total size is ';
-                                }
-
-                                if (totalSize > 1048576) { // 1 MB
-                                    totalSize = Math.round(totalSize / 104857.6) / 10;
-                                    unitStr = ' MB';
-                                }
-                                else
-                                if (totalSize > 1024) { // 1 KB
-                                    totalSize = Math.round((totalSize / 102.4)) / 10;
-                                    unitStr = ' KB';
-                                }
-                                else {
-                                    unitStr = ' B';
-                                }
-                                setStatus(prefixStr + totalSize + unitStr);
-                            }
-                            else {
-                                setStatusAttachmentError();
-                            }
-
-                                              
-                        } 
-                    };
-
-
-                    $(inputElem).on('change', function(event) {
-                        setAttachments(this.files, {
-                            addToExisting: false,
-                        });                        
-                    });
-
-                    $(attachmentDiv).on('dragover', function(ev) {
-                        ev.preventDefault();
-                    });
-
-                    $(attachmentDiv).on('drop', function(ev) {
-                        ev.preventDefault();
-                        if (ev.originalEvent.dataTransfer.items) {
-                            let files = [];
-                            for(const item of ev.originalEvent.dataTransfer.items) {
-                                if (item.kind === 'file') {
-                                    const file = item.getAsFile();
-                                    // file.name, .lastModified, .lastModifiedDate, .size, .type
-                                    files.push(file);
-                                }
-                            }
-                            setAttachments(files, {
-                                addToExisting: true,
-                            })
-                        }
-                        else {
-                            setAttachments(ev.originalEvent.dataTransfer.files, {
-                                addToExisting: true,
-                            })
-                        }
-                    });
-
-
-                }
-
-
-                const buttonElem = submitButton = document.createElement('button');
-                $(buttonElem).text(pageObj.submitButtonTitle ? pageObj.submitButtonTitle : 'Submit support request');
-                $(pageDivElem).append(buttonElem);
-
-                $(buttonElem).on('click', async function() {
-                    $(buttonElem).prop('disabled');
-
-                    let options = {
-                        ticketFormId: pageObj.ticketForm,
-                        ticketAttachments,
-                        attachmentsField,
-                    };
-
-                    for(const field of fields) {
-                        if (!field.value && !$(field.valElem).is(':visible')) {
-                            continue;
-                        }
-
-                        let val = '';
-                        if (field.value) {
-                            val = field.value;
-                        }
-                        else
-                        if (field.valElem) {
-                            val = $(field.valElem).val();
-                        }
-                        if (field.fieldSpecObj && field.fieldSpecObj.type == 'integer') {
-                            val = parseInt(val);
-                        }
-
-                        if (field.field) {
-                            options[field.field] = val;
-                        }
-
-                        if (field.fieldSpecObj.id) {
-                            if (!options.customFields) {
-                                options.customFields = [];
-                            }
-                            options.customFields.push({
-                                id: field.fieldSpecObj.id,
-                                value: val
-                            });
-                        }
-                    }
-                    if (pageObj.subjectValue) {
-                        options.customFields.push({
-                            id: 22020244,
-                            value: pageObj.subjectValue
-                        });
-                    }
-
-                    
-
-                    console.log('options', options);
-
-                    try {
-                        const resp = await apiHelper.ticketSubmit(options);
-                        // console.log('resp', resp);
-
-                        analytics.track('ticketSubmitSuccess', {category:gaCategory, label:pageObj.ticketForm});
-                        showPage({page: 105}); // Ticket submitted
-                    }
-                    catch(e) {
-                        console.log('exception submitting ticket');
-                        analytics.track('ticketSubmitError', {category:gaCategory, label:pageObj.ticketForm});
-                        showPage({page: 106}); // Ticket error
-                    }
-                    
-
-                });
             }
 
             let firstStepPage;
@@ -919,40 +438,31 @@ $(document).ready(function () {
             }
 
             if (pageObj.hubSpotForm) {
-                // <script src="https://js.hsforms.net/forms/embed/52114701.js" defer></script>
-                // <div class="hs-form-frame" data-region="na1" data-form-id="0c170307-2a3d-4c04-bace-6ba9b8c30c99" data-portal-id="52114701"></div>
-                
-                console.log('hubspot form ' + pageObj.hubSpotForm);
+                // The HubSpot form handles the submission. We just display it and prefill the
+                // email (if logged in), subject, and content.
+                const hubSpotFormId = (typeof pageObj.hubSpotForm == 'string') ? pageObj.hubSpotForm : troubleshootingJson.hubSpotFormId;
+
+                let hubSpotContent = pageObj.hubSpotContent || '';
+                if (Array.isArray(hubSpotContent)) {
+                    hubSpotContent = hubSpotContent.join('\n');
+                }
+
+                hubSpotPrefill = {
+                    subject: pageObj.hubSpotSubject || pageObj.title || '',
+                    content: hubSpotContent ? handlebarsExpand(hubSpotContent) : '',
+                };
+
                 const scriptObj = document.createElement('script');
-                $(scriptObj).attr('src', 'https://js.hsforms.net/forms/embed/52114701.js');
+                $(scriptObj).attr('src', 'https://js.hsforms.net/forms/embed/' + hubSpotPortalId + '.js');
                 $(scriptObj).attr('defer', true);
                 $(pageDivElem).append(scriptObj);
 
                 const divObj = document.createElement('div');
                 $(divObj).addClass('hs-form-frame');
                 $(divObj).attr('data-region', 'na1');
-                $(divObj).attr('data-form-id', pageObj.hubSpotForm);
-                $(divObj).attr('data-portal-id', '52114701'); // TODO: Update for production
+                $(divObj).attr('data-form-id', hubSpotFormId);
+                $(divObj).attr('data-portal-id', hubSpotPortalId);
                 $(pageDivElem).append(divObj);
-
-                window.addEventListener('hs-form-event:on-ready', (event) => {
-                    const form = HubSpotFormsV4.getFormFromEvent(event);
-                    if (form) {
-
-                        const subject = pageObj.title ? pageObj.title : '';
-                        const content = '';
-
-
-                        if (apiHelper.auth) {
-                            form.setFieldValue('0-1/email', apiHelper.auth.username);
-                        }
-
-                        form.setFieldValue('0-5/subject', subject);
-
-                        form.setFieldValue('0-5/content', content);
-                    }
-                });
-                            
             }
 
             let statusVisible = false;
@@ -985,10 +495,6 @@ $(document).ready(function () {
             }
 
             
-            // Enable buttons on the new page
-            validateForm();
-            updateConditions();
-
             if (!partialOptions.includes('noScroll')) {
                 // Scroll new page into view
                 const pos = $(pageDivElem).position().top;
@@ -1017,18 +523,16 @@ $(document).ready(function () {
                 if (!res) {
                     break;
                 }
-                loadedPage = false;
+                loadedPage = true;
             }    
             return loadedPage;
         };
 
         const run = async function() {
             const decisionTreeFetch = await fetch(decisionTreeUrl);
-            const formsFetch = await fetch(ticketFormDataUrl);
             const environmentFetch = await fetch(environmentUrl);
 
             troubleshootingJson = await decisionTreeFetch.json();
-            ticketForms = await formsFetch.json();
             environmentJson = await environmentFetch.json();
 
             if (apiHelper.auth || startPage) {
@@ -1052,18 +556,20 @@ $(document).ready(function () {
                     if (loadPagesArray.length == 1) {
                         let pageObj = troubleshootingJson.pages.find(e => e.page == loadPagesArray[0]);
                         if (pageObj && pageObj.paths) {
-                            showDefaultPage = !loadPath(pageObj.paths[0]); 
+                            showDefaultPage = !await loadPath(pageObj.paths[0]); 
                         }
                         else {
-                            pageObj = ticketForms.ticketForms.find(e => e.id == loadPagesArray[0]);
-                            // Is a ticket form
+                            // If the page does not exist (such as a saved link to an old ticket form),
+                            // showPage returns false and we show the default page.
                             showDefaultPage = !await showPage({page: loadPagesArray[0]}); 
                         }
                     }
                     else
                     if (loadPagesArray.length > 1 || loadPagesArray[0] != 100) {
                         // Not the no auth page
-                        showDefaultPage = !loadPath(loadPagesArray); 
+                        // If the first page is invalid, show the default page. If a later page is
+                        // invalid, stay on the last valid page.
+                        showDefaultPage = !await loadPath(loadPagesArray); 
                     }
                 }
 

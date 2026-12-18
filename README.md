@@ -126,7 +126,6 @@ npm run library-tool -- --generate
 | `npm run pinmap-diagram` | Generate pinmap diagram SVG files |
 | `npm run power-consumption` | Parse the power consumption reference manual (put the HTML export in `scripts/power-consumption/power.html`) |
 | `npm run release-update` | Update release notes and device restore binaries for new Device OS releases |
-| `npm run ticket-forms` | Extract ticket forms and fields from the Zendesk guide (requires the `ZENDESK_AUTH` environment variable) |
 | `npm run title-case-fixer` | Fix capitalization of Markdown headers |
 | `npm run update-app-notes` | Update the application notes tiles from the marketing website (requires Node.js 20 or later) |
 

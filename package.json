@@ -29,7 +29,6 @@
         "project-build-tester": "node ./scripts/ProjectBuildTester/app.js",
         "power-consumption": "node ./scripts/power-consumption/app.js",
         "release-update": "node ./scripts/release-update/app.js",
-        "ticket-forms": "node ./scripts/ticket-forms/app.js",
         "title-case-fixer": "node ./scripts/title-case-fixer/app.js",
         "update-app-notes": "node ./scripts/update-app-notes/app.js"
     },
