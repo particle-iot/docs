@@ -938,12 +938,16 @@ $(document).ready(function () {
                 window.addEventListener('hs-form-event:on-ready', (event) => {
                     const form = HubSpotFormsV4.getFormFromEvent(event);
                     if (form) {
+
+                        const subject = pageObj.title ? pageObj.title : '';
                         const content = '';
 
 
                         if (apiHelper.auth) {
                             form.setFieldValue('0-1/email', apiHelper.auth.username);
                         }
+
+                        form.setFieldValue('0-5/subject', subject);
 
                         form.setFieldValue('0-5/content', content);
                     }
