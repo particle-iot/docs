@@ -440,29 +440,173 @@ $(document).ready(function () {
             if (pageObj.hubSpotForm) {
                 // The HubSpot form handles the submission. We just display it and prefill the
                 // email (if logged in), subject, and content.
+                //
+                // If the page has inputs (text, textarea, date, select), those are displayed first. When the user
+                // clicks Continue, the values are put into the content (hubSpotContent, which can use {{id}} 
+                // for each input id) and the HubSpot form is displayed below.
                 const hubSpotFormId = (typeof pageObj.hubSpotForm == 'string') ? pageObj.hubSpotForm : troubleshootingJson.hubSpotFormId;
 
-                let hubSpotContent = pageObj.hubSpotContent || '';
-                if (Array.isArray(hubSpotContent)) {
-                    hubSpotContent = hubSpotContent.join('\n');
-                }
+                const hubSpotWrapper = document.createElement('div');
 
-                hubSpotPrefill = {
-                    subject: pageObj.hubSpotSubject || pageObj.title || '',
-                    content: hubSpotContent ? handlebarsExpand(hubSpotContent) : '',
+                const showHubSpotForm = function(inputValues) {
+                    let content = '';
+                    const inputs = pageObj.inputs || [];
+
+                    if (pageObj.hubSpotContent) {
+                        content = Array.isArray(pageObj.hubSpotContent) ? pageObj.hubSpotContent.join('\n') : pageObj.hubSpotContent;
+                    }
+                    else {
+                        // No template, just list the inputs in order
+                        content = inputs.map(e => e.label + ': {{' + e.id + '}}\n').join('\n');
+                    }
+                    
+                    // The content is plain text, so don't HTML escape the values
+                    const template = Handlebars.compile(content, {noEscape: true});
+                    content = template(Object.assign({}, pageObj.curEnvironment, inputValues));
+
+                    hubSpotPrefill = {
+                        subject: pageObj.hubSpotSubject || pageObj.title || '',
+                        content,
+                    };
+
+                    const scriptObj = document.createElement('script');
+                    $(scriptObj).attr('src', 'https://js.hsforms.net/forms/embed/' + hubSpotPortalId + '.js');
+                    $(scriptObj).attr('defer', true);
+                    $(hubSpotWrapper).append(scriptObj);
+
+                    const divObj = document.createElement('div');
+                    $(divObj).addClass('hs-form-frame');
+                    $(divObj).attr('data-region', 'na1');
+                    $(divObj).attr('data-form-id', hubSpotFormId);
+                    $(divObj).attr('data-portal-id', hubSpotPortalId);
+                    $(hubSpotWrapper).append(divObj);
                 };
 
-                const scriptObj = document.createElement('script');
-                $(scriptObj).attr('src', 'https://js.hsforms.net/forms/embed/' + hubSpotPortalId + '.js');
-                $(scriptObj).attr('defer', true);
-                $(pageDivElem).append(scriptObj);
+                $(pageDivElem).append(hubSpotWrapper);
 
-                const divObj = document.createElement('div');
-                $(divObj).addClass('hs-form-frame');
-                $(divObj).attr('data-region', 'na1');
-                $(divObj).attr('data-form-id', hubSpotFormId);
-                $(divObj).attr('data-portal-id', hubSpotPortalId);
-                $(pageDivElem).append(divObj);
+                if (pageObj.inputs && pageObj.inputs.length) {
+                    const inputsDiv = document.createElement('div');
+                    $(inputsDiv).addClass('apiHelperTroubleshootingInputs');
+
+                    let inputElems = [];
+
+                    const getValues = function() {
+                        let values = {};
+                        for(const e of inputElems) {
+                            values[e.inputObj.id] = ($(e.valElem).val() || '').trim();
+                        }
+                        return values;
+                    };
+
+                    for(const inputObj of pageObj.inputs) {
+                        const fieldDivElem = document.createElement('div');
+                        $(fieldDivElem).addClass('apiHelperTroubleshootingField');
+
+                        const labelElem = document.createElement('label');
+                        $(labelElem).text(inputObj.label + (inputObj.required ? ' (required)' : ' (optional)'));
+                        $(fieldDivElem).append(labelElem);
+
+                        let valElem;
+                        const type = inputObj.type || 'text';
+                        if (type == 'select') {
+                            valElem = document.createElement('select');
+                            $(valElem).addClass('apiHelperSelect');
+
+                            const optionElem = document.createElement('option');
+                            $(optionElem).text('-');
+                            $(optionElem).prop('value', '');
+                            $(valElem).append(optionElem);
+
+                            for(const opt of inputObj.options) {
+                                const optionElem = document.createElement('option');
+                                $(optionElem).text(opt);
+                                $(optionElem).prop('value', opt);
+                                $(valElem).append(optionElem);
+                            }
+                        }
+                        else
+                        if (type == 'textarea') {
+                            valElem = document.createElement('textarea');
+                            $(valElem).attr('rows', '6');
+                            $(valElem).attr('cols', '100');
+                        }
+                        else {
+                            valElem = document.createElement('input');
+                            $(valElem).attr('type', (type == 'date') ? 'date' : 'text');
+                            if (type == 'text') {
+                                $(valElem).attr('size', '60');
+                            }
+                        }
+                        const idStr = 'apiHelperInput_' + pageOptions.page + '_' + inputObj.id;
+                        $(valElem).attr('id', idStr);
+                        $(labelElem).attr('for', idStr);
+
+                        const entryElem = document.createElement('div');
+                        $(entryElem).addClass('apiHelperTroubleshootingInput');
+                        $(entryElem).append(valElem);
+                        $(fieldDivElem).append(entryElem);
+
+                        if (inputObj.description) {
+                            const descriptionElem = document.createElement('div');
+                            $(descriptionElem).addClass('apiHelperTroubleshootingDescription');
+                            $(descriptionElem).text(inputObj.description);
+                            $(fieldDivElem).append(descriptionElem);
+                        }
+
+                        $(inputsDiv).append(fieldDivElem);
+                        inputElems.push({inputObj, valElem});
+                    }
+
+                    const continueButtonElem = document.createElement('button');
+                    $(continueButtonElem).text(pageObj.continueButtonTitle || 'Continue');
+                    $(inputsDiv).append(continueButtonElem);
+
+                    const changeButtonElem = document.createElement('button');
+                    $(changeButtonElem).text('Change answers');
+                    $(changeButtonElem).hide();
+                    $(inputsDiv).append(changeButtonElem);
+
+                    const validateInputs = function() {
+                        const values = getValues();
+                        const isValid = inputElems.every(e => !e.inputObj.required || values[e.inputObj.id] != '');
+                        $(continueButtonElem).prop('disabled', !isValid);
+                    };
+                    $(inputsDiv).on('input change', validateInputs);
+
+                    $(continueButtonElem).on('click', function() {
+                        showHubSpotForm(getValues());
+
+                        // Lock the inputs. The HubSpot form cannot be updated after it's displayed, so to
+                        // make changes, the user must use Change answers, which removes the form.
+                        for(const e of inputElems) {
+                            $(e.valElem).prop('disabled', true);
+                        }
+                        $(continueButtonElem).hide();
+                        $(changeButtonElem).show();
+
+                        if (hubSpotWrapper.scrollIntoView) {
+                            hubSpotWrapper.scrollIntoView();
+                        }
+                    });
+
+                    $(changeButtonElem).on('click', function() {
+                        $(hubSpotWrapper).empty();
+                        hubSpotPrefill = undefined;
+                        for(const e of inputElems) {
+                            $(e.valElem).prop('disabled', false);
+                        }
+                        $(changeButtonElem).hide();
+                        $(continueButtonElem).show();
+                        validateInputs();
+                    });
+
+                    validateInputs();
+                    // Keep the inputs above the form
+                    $(inputsDiv).insertBefore(hubSpotWrapper);
+                }
+                else {
+                    showHubSpotForm({});
+                }
             }
 
             let statusVisible = false;
