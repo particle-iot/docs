@@ -7,7 +7,7 @@
             "buttons": [
                 {
                     "title": "I need help with my order, and I haven't created an account yet",
-                    "page": 360001073373
+                    "page": 238
                 },
                 {
                     "title": "I forgot my password and need to reset it",
@@ -58,69 +58,21 @@
             "page": 102,
             "title": "I am blocked from logging in due to multi-factor authentication (2FA/MFA)",
             "note": "lost-mfa.md",
-            "ticketForm": 360006636853,
-            "fields": [
-                {
-                    "id": 360056036113
-                },
-                {
-                    "id": 360055034734
-                },
-                {
-                    "id": 360056120693,
-                    "value": "blocked_from_logging_in_due_to_2fa/mfa_issue"
-                }
-            ]
+            "hubSpotForm": true,
+            "hubSpotContent": "Account ID:\n\nLast Four Digits and Expiration Date of CC:\n"
         },
         {
             "page": 103,
             "title": "I cannot login because I don't know my username or password",
-            "ticketForm": 360006636853,
             "note": "recover-account.md",
-            "fields": [
-                {
-                    "id": 360056036113
-                },
-                {
-                    "id": 360055034734
-                },
-                {
-                    "id": 360056120693,
-                    "value": "i_don_t_know_my_login_credentials"
-                }
-            ]
+            "hubSpotForm": true,
+            "hubSpotContent": "Account ID:\n\nLast Four Digits and Expiration Date of CC:\n"
         },
         {
             "page": 104,
             "title": "I cannot login due to an error in the login page",
-            "ticketForm": 360006636853,
-            "fields": [
-                {
-                    "id": 360056036113
-                },
-                {
-                    "id": 360055034774
-                },
-                {
-                    "id": 1500000021382
-                },
-                {
-                    "id": 360056120693,
-                    "value": "cannot_log_in__error_in_login_page_"
-                }
-            ]
-        },
-        {
-            "page": 105,
-            "title": "Ticket submitted!",
-            "note": "ticket-submitted.md",
-            "doNotRestore": true
-        },
-        {
-            "page": 106,
-            "title": "Error submitting ticket",
-            "description": "An error occurred submitting your support ticket request.",
-            "doNotRestore": true
+            "hubSpotForm": true,
+            "hubSpotContent": "Account ID:\n\nBrowser Type:\n\nAre you connecting via a VPN?\n"
         },
         {
             "page": 107,
@@ -128,7 +80,7 @@
             "buttons": [
                 {
                     "title": "Help with my order",
-                    "page": 360001073373
+                    "page": 238
                 },
                 {
                     "page": 227,
@@ -149,7 +101,7 @@
                 },
                 {
                     "title": "Managing billing and subscriptions",
-                    "page": 360001730794
+                    "page": 260
                 },
                 {
                     "title": "Upgrading my account to the basic plan",
@@ -158,7 +110,7 @@
                 },
                 {
                     "title": "Cancel my Basic/Plus plan",
-                    "page": 35853786106395
+                    "page": 261
                 },
                 {
                     "title": "Return & Refund Policy",
@@ -218,7 +170,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket for another technical issue",
-                    "page": 360006636913,
+                    "page": 237,
                     "enterpriseRequired": true
                 }
             ]
@@ -336,31 +288,8 @@
         {
             "page": 114,
             "title": "Workbench support ticket",
-            "ticketForm": 360006636893,
-            "fields": [
-                {
-                    "id": 360056044093,
-                    "value": "devtool_wb"
-                },
-                {
-                    "id": 360056044893
-                },
-                {
-                    "id": 360056043773
-                },
-                {
-                    "id": 1260802583309,
-                    "value": "wb_yes"
-                },
-                {
-                    "id": 1500000072801,
-                    "value": "wb_updated"
-                },
-                {
-                    "id": 1500000072961,
-                    "value": "extensions_yes"
-                }
-            ]
+            "hubSpotForm": true,
+            "hubSpotContent": "Developer Tool Issue Type (Installation, Local Compile, Cloud Compile, Local Flash, Cloud Flash, Debug, Other):\n\nComputer OS:\n"
         },
         {
             "page": 115,
@@ -408,30 +337,35 @@
         {
             "page": 117,
             "title": "CLI support ticket",
-            "ticketForm": 360006636893,
-            "fields": [
+            "description": "What kind of issue are you having with the CLI?",
+            "buttons": [
                 {
-                    "id": 360056044093,
-                    "value": "devtool_cli"
+                    "title": "Installation",
+                    "page": 262
                 },
                 {
-                    "id": 360056044893
+                    "title": "Local Compile",
+                    "page": 263
                 },
                 {
-                    "id": 360056043773
+                    "title": "Cloud Compile",
+                    "page": 264
                 },
                 {
-                    "id": 360055035894
+                    "title": "Local Flash",
+                    "page": 265
                 },
                 {
-                    "id": 360055036034
+                    "title": "Cloud Flash",
+                    "page": 266
                 },
                 {
-                    "id": 360055036194
+                    "title": "Debug",
+                    "page": 267
                 },
                 {
-                    "id": 1260802583329,
-                    "value": "cli_yes"
+                    "title": "Other",
+                    "page": 268
                 }
             ]
         },
@@ -489,7 +423,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 360005653314,
+                    "page": 235,
                     "enterpriseRequired": true
                 }
             ]
@@ -524,7 +458,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 1500000002882,
+                    "page": 234,
                     "enterpriseRequired": true
                 }
             ]
@@ -567,7 +501,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 1500000002701,
+                    "page": 236,
                     "enterpriseRequired": true
                 }
             ]
@@ -602,7 +536,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 360005653294,
+                    "page": 230,
                     "enterpriseRequired": true
                 }
             ]
@@ -660,7 +594,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 360006631353,
+                    "page": 228,
                     "enterpriseRequired": true
                 }
             ]
@@ -684,7 +618,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 1500000002842,
+                    "page": 229,
                     "enterpriseRequired": true
                 }
             ]
@@ -732,7 +666,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 1500000008462
+                    "page": 233
                 }
             ],
             "paths": [
@@ -759,7 +693,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 1500000008462,
+                    "page": 233,
                     "enterpriseRequired": true
                 }
             ],
@@ -820,7 +754,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 360005659054,
+                    "page": 232,
                     "enterpriseRequired": true
                 }
             ],
@@ -1048,7 +982,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 360005659054,
+                    "page": 232,
                     "enterpriseRequired": true
                 }
             ]
@@ -1147,7 +1081,7 @@
                 },
                 {
                     "title": "I'd like to create a support ticket",
-                    "page": 1500000002902,
+                    "page": 231,
                     "enterpriseRequired": true
                 }
             ],
@@ -2772,167 +2706,378 @@
         {
             "page": 221,
             "title": "I need help deactivating my SIM card(s)",
-            "ticketForm": 360000327294,
-            "fields": [
-                {
-                    "id": 360026994354,
-                    "value": "i_need_help_deactivating_my_sim_card_s_",
-                    "comment": "Question popup"
-                },
-                {
-                    "id": 360026688693,
-                    "comment": "Account ID"
-                },
-                {
-                    "id": 360026688713,
-                    "comment": "Device ID(s)"
-                },
-                {
-                    "id": 360026958653,
-                    "comment": "Community Post Link"
-                }
-            ]
+            "hubSpotForm": true,
+            "hubSpotContent": "Account ID:\n\nDevice ID(s):\n\nCommunity Post Link:\n"
         },
         {
             "page": 222,
             "title": "I am an Educator/Not-for-Profit and am looking for a discount.",
-            "ticketForm": 360000327294,
-            "fields": [
-                {
-                    "id": 360026994354,
-                    "value": "i_am_an_educator/not-for-profit_and_am_looking_for_a_discount",
-                    "comment": "Question popup"
-                },
-                {
-                    "id": 360026688693,
-                    "comment": "Account ID",
-                    "hidden": true
-                },
-                {
-                    "id": 360026958653,
-                    "comment": "Community Post Link",
-                    "hidden": true
-                }
-            ]
+            "hubSpotForm": true
         },
         {
             "page": 223,
             "title": "I would like to become a Particle distributor and am unsure of where to start.",
-            "ticketForm": 360000327294,
-            "fields": [
-                {
-                    "id": 360026994354,
-                    "value": "i_would_like_to_become_a_particle_distributor_and_am_unsure_of_where_to_start",
-                    "comment": "Question popup"
-                },
-                {
-                    "id": 360026688693,
-                    "comment": "Account ID",
-                    "hidden": true
-                },
-                {
-                    "id": 360026958653,
-                    "comment": "Community Post Link",
-                    "hidden": true
-                }
-            ]
+            "hubSpotForm": true
         },
         {
             "page": 224,
             "title": "I submitted my resume and would like to follow up.",
-            "ticketForm": 360000327294,
-            "fields": [
-                {
-                    "id": 360026994354,
-                    "value": "i_submitted_my_resume_and_would_like_to_follow_up",
-                    "comment": "Question popup"
-                },
-                {
-                    "id": 360026688693,
-                    "value": "",
-                    "comment": "Account ID",
-                    "hidden": true
-                },
-                {
-                    "id": 360026688713,
-                    "comment": "Device ID(s)",
-                    "hidden": true
-                },
-                {
-                    "id": 360026958653,
-                    "comment": "Community Post Link",
-                    "hidden": true
-                }
-            ]
+            "hubSpotForm": true
         },
         {
             "page": 225,
             "title": "I'd like Particle to sponsor or attend my event.",
-            "ticketForm": 360000327294,
-            "fields": [
-                {
-                    "id": 360026994354,
-                    "value": "i_d_like_particle_to_sponsor_or_attend_my_event",
-                    "comment": "Question popup"
-                },
-                {
-                    "id": 360026688693,
-                    "comment": "Account ID",
-                    "hidden": true
-                },
-                {
-                    "id": 360026958653,
-                    "comment": "Community Post Link",
-                    "hidden": true
-                }
-            ]
+            "hubSpotForm": true
         },
         {
             "page": 226,
             "title": "I have a question about a current promotion or about a promotional e-mail that I received.",
-            "ticketForm": 360000327294,
-            "fields": [
-                {
-                    "id": 360026994354,
-                    "value": "mktg_promo",
-                    "comment": "Question popup"
-                }
-            ]
+            "hubSpotForm": true
         },
         {
             "page": 227,
             "title": "I'd like to submit a purchase order",
-            "ticketForm": "360001730794",
-            "subjectValue": "PO submission",
-            "attachmentTitle": "Select a purchase order pdf file to attach, or drag-and-drop a file here",
-            "submitButtonTitle": "Submit purchase order",
-            "fields": [
+            "hubSpotForm": true,
+            "hubSpotSubject": "PO submission"
+        },
+        {
+            "page": 228,
+            "title": "Cellular connectivity question",
+            "hubSpotForm": true
+        },
+        {
+            "page": 229,
+            "title": "Wi-Fi connectivity question",
+            "hubSpotForm": true
+        },
+        {
+            "page": 230,
+            "title": "Device setup question",
+            "hubSpotForm": true
+        },
+        {
+            "page": 231,
+            "title": "SIM activation question",
+            "hubSpotForm": true
+        },
+        {
+            "page": 232,
+            "title": "Status LED question",
+            "hubSpotForm": true
+        },
+        {
+            "page": 233,
+            "title": "Device unresponsive question",
+            "hubSpotForm": true
+        },
+        {
+            "page": 234,
+            "title": "Console / Web IDE question",
+            "hubSpotForm": true
+        },
+        {
+            "page": 235,
+            "title": "Cloud API question",
+            "hubSpotForm": true
+        },
+        {
+            "page": 236,
+            "title": "Webhooks / integrations question",
+            "hubSpotForm": true
+        },
+        {
+            "page": 237,
+            "title": "Technical question",
+            "hubSpotForm": true
+        },
+        {
+            "page": 238,
+            "title": "Help with my order",
+            "description": "What kind of question do you have?",
+            "buttons": [
                 {
-                    "id": 360026632133,
-                    "value": "i_would_like_to_submit_a_purchase_order__enterprise_only_",
-                    "comment": "Question popup"
+                    "page": 239
                 },
                 {
-                    "id": 360025997694,
-                    "comment": "PO number",
-                    "hidden": true
+                    "page": 240
                 },
                 {
-                    "id": 8688454802459,
-                    "comment": "Attachments"
+                    "page": 241
+                },
+                {
+                    "page": 242
+                }
+            ],
+            "note": "not-particle-for-men.md",
+            "paths": [
+                [
+                    101,
+                    107,
+                    238
+                ]
+            ]
+        },
+        {
+            "page": 239,
+            "title": "Placing an Order",
+            "description": "Select a question",
+            "buttons": [
+                {
+                    "page": 243
+                },
+                {
+                    "page": 244
+                },
+                {
+                    "page": 245
+                },
+                {
+                    "page": 246
                 }
             ]
         },
         {
-            "page": 228,
-            "title": "Test form",
-            "hubSpotForm": "0c170307-2a3d-4c04-bace-6ba9b8c30c99"
+            "page": 240,
+            "title": "Pricing",
+            "description": "Select a question",
+            "buttons": [
+                {
+                    "page": 247
+                },
+                {
+                    "page": 248
+                },
+                {
+                    "page": 249
+                },
+                {
+                    "page": 250
+                }
+            ]
+        },
+        {
+            "page": 241,
+            "title": "Shipping",
+            "description": "Select a question",
+            "buttons": [
+                {
+                    "page": 251
+                },
+                {
+                    "page": 252
+                },
+                {
+                    "page": 253
+                },
+                {
+                    "page": 254
+                }
+            ]
+        },
+        {
+            "page": 242,
+            "title": "Issues and Returns",
+            "description": "Select a question",
+            "buttons": [
+                {
+                    "page": 255
+                },
+                {
+                    "page": 256
+                },
+                {
+                    "page": 257
+                },
+                {
+                    "page": 258
+                },
+                {
+                    "page": 259
+                }
+            ]
+        },
+        {
+            "page": 243,
+            "title": "I am having trouble accessing the retail store",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Placing an Order - I am having trouble accessing the retail store",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 244,
+            "title": "I am having trouble accessing the wholesale store",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Placing an Order - I am having trouble accessing the wholesale store",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 245,
+            "title": "I can't find the product(s) I am looking for",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Placing an Order - I can't find the product(s) I am looking for",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 246,
+            "title": "I have another question about order placement",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Placing an Order - I have another question about order placement",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 247,
+            "title": "I have a question about shipping and handling rates",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Pricing - I have a question about shipping and handling rates",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 248,
+            "title": "I have a question about product pricing",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Pricing - I have a question about product pricing",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 249,
+            "title": "I need my account to be marked as tax-exempt",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Pricing - I need my account to be marked as tax-exempt",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 250,
+            "title": "I have another pricing question",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Pricing - I have another pricing question",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 251,
+            "title": "My international order is stuck in customs and I need help.",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Shipping - My international order is stuck in customs and I need help.",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 252,
+            "title": "What is the shipping status of my order?",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Shipping - What is the shipping status of my order?",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 253,
+            "title": "I have a question about shipping options.",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Shipping - I have a question about shipping options.",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 254,
+            "title": "I have another shipping question.",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Shipping - I have another shipping question.",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 255,
+            "title": "I'd like more information on returns",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Issues and Returns - I'd like more information on returns",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 256,
+            "title": "I am missing items from my order",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Issues and Returns - I am missing items from my order",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 257,
+            "title": "I received the wrong items in my order",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Issues and Returns - I received the wrong items in my order",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 258,
+            "title": "The items that I received are broken",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Issues and Returns - The items that I received are broken",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 259,
+            "title": "I have another returns question",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Help with my order - Issues and Returns - I have another returns question",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 260,
+            "title": "Managing billing and subscriptions",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Managing billing and subscriptions",
+            "hubSpotContent": "Order number (if applicable):\n"
+        },
+        {
+            "page": 261,
+            "title": "Cancel my Basic/Plus plan",
+            "hubSpotForm": true,
+            "hubSpotSubject": "Cancel my Basic/Plus plan",
+            "hubSpotContent": "Organization Name:\n\nWhy are you cancelling your Basic/Plus plan? (Project or Business Lost Funding, Particle Pricing Too Expensive, Product/Feature Gap(s), Unrelated development issue (for example, power supply issues), Found Other Product Solution, My project or business is seasonal in nature, Lack of Demand from End Customers, Other - please enter reason when submitting cancellation request):\n\n[ ] I confirm that I would like to cancel my Basic/Plus plan\n\nBasic/Plus plan cancellation date:\n"
+        },
+        {
+            "page": 262,
+            "title": "CLI Support Ticket – Installation",
+            "hubSpotForm": true,
+            "hubSpotSubject": "CLI Support Ticket – Installation",
+            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n"
+        },
+        {
+            "page": 263,
+            "title": "CLI Support Ticket – Local Compile",
+            "hubSpotForm": true,
+            "hubSpotSubject": "CLI Support Ticket – Local Compile",
+            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n\nDevice Type:\n\nDevice OS Version:\n"
+        },
+        {
+            "page": 264,
+            "title": "CLI Support Ticket – Cloud Compile",
+            "hubSpotForm": true,
+            "hubSpotSubject": "CLI Support Ticket – Cloud Compile",
+            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n\nDevice Type:\n\nDevice OS Version:\n"
+        },
+        {
+            "page": 265,
+            "title": "CLI Support Ticket – Local Flash",
+            "hubSpotForm": true,
+            "hubSpotSubject": "CLI Support Ticket – Local Flash",
+            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n\nDevice Type:\n\nDevice OS Version:\n\nDevice ID(s):\n"
+        },
+        {
+            "page": 266,
+            "title": "CLI Support Ticket – Cloud Flash",
+            "hubSpotForm": true,
+            "hubSpotSubject": "CLI Support Ticket – Cloud Flash",
+            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n\nDevice Type:\n\nDevice OS Version:\n\nDevice ID(s):\n"
+        },
+        {
+            "page": 267,
+            "title": "CLI Support Ticket – Debug",
+            "hubSpotForm": true,
+            "hubSpotSubject": "CLI Support Ticket – Debug",
+            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n"
+        },
+        {
+            "page": 268,
+            "title": "CLI Support Ticket – Other",
+            "hubSpotForm": true,
+            "hubSpotSubject": "CLI Support Ticket – Other",
+            "hubSpotContent": "Computer OS:\n\nCLI Version:\n\nParticle Directory Contents:\n\nCLI Installation Type (Normal Installation, Advanced Installation, I Don't Remember):\n"
         }
     ],
-    "ticketForm": [
-        {
-            "id": 360001073373,
-            "note": "not-particle-for-men.md"
-        }
-    ]
+    "hubSpotFormId": "0c170307-2a3d-4c04-bace-6ba9b8c30c99"
 }

@@ -3,8 +3,6 @@
 102	I am blocked from logging in due to multi-factor authentication (2FA/MFA)
 103	I cannot login because I don't know my username or password
 104	I cannot login due to an error in the login page
-105	Ticket submitted!
-106	Error submitting ticket
 107	Order and billing questions
 108	Technical questions
 109	Developer tool questions
@@ -123,24 +121,44 @@
 225	I'd like Particle to sponsor or attend my event.
 226	I have a question about a current promotion or about a promotional e-mail that I received.
 227	I'd like to submit a purchase order
-228	Test form
-360001073373	Help With My Order
-360001730794	Managing Billing & Subscriptions
-360006636853	I Am Unable to Log In to My Account (incl. 2FA Issues)
-360006631353	Cellular Connectivity Issues
-1500000002842	WiFi Connectivity Issues
-360005653294	Cannot Set Up My New Device
-1500000002902	SIM Not Activating / Deactivating / Unpausing
-360005659054	My Device's Status LED is Blinking Cyan, Red, Yellow, or Dark Blue
-1500000008462	My Device is Unresponsive (Frozen or No Status LED)
-1500000002882	Console / Web IDE Issue
-360006636893	Workbench / CLI Issue
-360005653314	Cloud API Not Performing As Expected 
-1500000002701	Webhooks / Integrations Not Performing As Expected 
-360006636913	I Have Another Technical Issue
-360000327294	I Have Another Non-Technical Issue
-1260809279669	Upgrading My Account to the Basic Plan
-35853786106395	Cancel my basic/plus plan
-7521710158235	Request from device doctor tool
-11779868461851	Sample request
-28756428183451	Help with my Kickstarter Pledge
+228	Cellular connectivity question
+229	Wi-Fi connectivity question
+230	Device setup question
+231	SIM activation question
+232	Status LED question
+233	Device unresponsive question
+234	Console / Web IDE question
+235	Cloud API question
+236	Webhooks / integrations question
+237	Technical question
+238	Help with my order
+239	Placing an Order
+240	Pricing
+241	Shipping
+242	Issues and Returns
+243	I am having trouble accessing the retail store
+244	I am having trouble accessing the wholesale store
+245	I can't find the product(s) I am looking for
+246	I have another question about order placement
+247	I have a question about shipping and handling rates
+248	I have a question about product pricing
+249	I need my account to be marked as tax-exempt
+250	I have another pricing question
+251	My international order is stuck in customs and I need help.
+252	What is the shipping status of my order?
+253	I have a question about shipping options.
+254	I have another shipping question.
+255	I'd like more information on returns
+256	I am missing items from my order
+257	I received the wrong items in my order
+258	The items that I received are broken
+259	I have another returns question
+260	Managing billing and subscriptions
+261	Cancel my Basic/Plus plan
+262	CLI Support Ticket – Installation
+263	CLI Support Ticket – Local Compile
+264	CLI Support Ticket – Cloud Compile
+265	CLI Support Ticket – Local Flash
+266	CLI Support Ticket – Cloud Flash
+267	CLI Support Ticket – Debug
+268	CLI Support Ticket – Other
