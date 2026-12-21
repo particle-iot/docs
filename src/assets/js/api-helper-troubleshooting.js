@@ -119,11 +119,44 @@ $(document).ready(function () {
             if (form && hubSpotPrefill) {
                 if (apiHelper.auth) {
                     form.setFieldValue('0-1/email', apiHelper.auth.username);
+                    form.setFieldValue('0-5/particle_login', apiHelper.auth.username);
                 }
+
+                // Top-level category the user selected from the home page
+                if (hubSpotPrefill.category) {
+                    form.setFieldValue('0-5/ticket_category', hubSpotPrefill.category);
+                }
+
                 form.setFieldValue('0-5/subject', hubSpotPrefill.subject);
                 form.setFieldValue('0-5/content', hubSpotPrefill.content);
             }
         });
+
+        // Get the title of the top level category (a page linked from the home page, 101) that the user
+        // selected to get to the current page. This is "Order and billing questions", "Technical questions", 
+        // or "Set up device or devices". Returns an empty string if the user did not come from the home page, 
+        // such as the login help pages.
+        const getTopLevelCategory = function() {
+            const homePageObj = troubleshootingJson.pages.find(e => e.page == 101);
+            const categoryPages = (homePageObj.buttons || []).filter(e => e.page).map(e => e.page);
+
+            for(const stackObj of pageStack) {
+                // The category page itself, or a page directly below it (such as Help with my order, 
+                // which can also be reached from the login page)
+                let categoryPage = categoryPages.find(e => e == stackObj.page);
+                if (!categoryPage) {
+                    categoryPage = categoryPages.find(e => {
+                        const categoryPageObj = troubleshootingJson.pages.find(p => p.page == e);
+                        return categoryPageObj && (categoryPageObj.buttons || []).some(b => b.page == stackObj.page);
+                    });
+                }
+                if (categoryPage) {
+                    const categoryPageObj = troubleshootingJson.pages.find(e => e.page == categoryPage);
+                    return categoryPageObj.title || categoryPageObj['title-hidden'] || '';
+                }
+            }
+            return '';
+        };
 
         let partialOptions = [];
         const partialOptionsStr = $(thisPartial).data('options');
@@ -465,6 +498,7 @@ $(document).ready(function () {
                     content = template(Object.assign({}, pageObj.curEnvironment, inputValues));
 
                     hubSpotPrefill = {
+                        category: getTopLevelCategory(),
                         subject: pageObj.hubSpotSubject || pageObj.title || '',
                         content,
                     };
