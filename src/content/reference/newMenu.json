@@ -731,6 +731,11 @@
             "isSection": true,
             "subsections": [
                 {
+                    "dir": "ntn",
+                    "title": "NTN known limitations",
+                    "internal": true
+                },
+                {
                     "dir": "tracker",
                     "title": "Tracker system errata"
                 }
