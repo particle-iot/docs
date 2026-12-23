@@ -12,7 +12,7 @@ includeDefinitions: [api-helper, api-helper-cloud,  api-helper-extras, codemirro
 
 Access tokens control access to the Particle Cloud API. While you can use a username and password, and optionally a multi-factor authentication (MFA) code to log into things like the [console](https://console.particle.io), behind the scenes this creates an access token that is used to access the cloud API on your behalf.
 
-Devices don't use access tokens; they use a different technique (RSA public-private key pairs) to securely access the cloud. This makes it difficult to spoof or impersonate a device, and also assures that even if you have physical access to a device you can't extract anything that would be able to access the owner's account information.
+Devices don't use access tokens; they use a different technique (RSA public-private key pairs) to access the cloud. This helps protect against device spoofing and impersonation. It is also designed so that the device does not hold anything that grants access to the owner's account information.
 
 There are many different types of access tokens and ways of handling them. This document details access the cloud by a developer, product owner, or server. There is also a separate document on [oAuth authorization](/reference/cloud-apis/authentication/) that describes less-common scenarios for interacting with customer devices from a mobile app or server, sometimes used with Wi-Fi devices.
 

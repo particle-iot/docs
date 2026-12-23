@@ -76,7 +76,7 @@ The finished webhook should look like this:
 
 ## Create an environment variable
 
-When using Blynk with https upload of data, as is done with the Particle integration, **each device has its own Blynk API token**. This allows the Blynk service to securely separate the data between multiple devices.
+When using Blynk with https upload of data, as is done with the Particle integration, **each device has its own Blynk API token**. This allows the Blynk service to separate the data between multiple devices.
 
 The Blynk blueprint accomplishes this by hardcoding the API token into the device firmware and sending it in the Particle event to the webhook. This is does not work well with device fleets that share common firmware. Fortunately, the environment variable feature works great for this use case.
 

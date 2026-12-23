@@ -5,26 +5,22 @@ columns: two
 ---
 
 # {{{title}}}
-The Particle Device Cloud provides a secure, data-efficient way for your Particle devices to communicate.
+The Particle Device Cloud provides a data-efficient way for your Particle devices to communicate, with features designed to promote security.
 
   
-## Secure
+## Features designed to promote security
 
-The Device Cloud uses mutual authentication using RSA public-private key pairs to make sure that:
+The Device Cloud uses mutual authentication using RSA public-private key pairs, which helps verify that:
 
 a) your device is **your** device and not an impersonator and
 
-b) the Particle cloud is the **real** Particle cloud and not a man-in-the middle impostor.
+b) the Particle cloud is the **real** Particle cloud and not a man-in-the-middle impostor.
 
-Thus both sides can be sure the other is who they say they are.
-
-  
-The initial handshaking process creates an encrypted session using DTLS over UDP (datagram TLS) on cellular and Gen 3 devices, or AES over TCP on the Photon and P1\. This assures that your data cannot be monitored or tampered with in transit.
-
+The initial handshaking process creates an encrypted session using DTLS over UDP (datagram TLS) on most devices, or AES over TCP on the Photon and P1 (Gen 2 Wi-Fi). Encrypted sessions promote the confidentiality and integrity of your data in transit.
   
 The Particle cloud connection uses the CoAP (constrained application protocol) over DTLS or AES. All features like Publish, Subscribe, Particle Functions and Variables, and OTA firmware updates occur over a single CoAP connection.  
   
-[Learn More about the Device Cloud](/getting-started/cloud/introduction/#secure)
+[Learn More about the Device Cloud](/getting-started/cloud/introduction/#features-designed-to-promote-security)
 
   
 ## Data-Efficient

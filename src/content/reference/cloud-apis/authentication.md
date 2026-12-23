@@ -78,8 +78,8 @@ interact with Particle to control devices and manage customers.
 
 
 ## OAuth
-Particle tightly adheres to OAuth specifications to ensure secure and
-correct access to private data and devices. OAuth is an open standard
+Particle tightly adheres to OAuth specifications to support
+correct, authorized access to private data and devices. OAuth is an open standard
 for authorization, providing client applications "secure delegated
 access" to server resources on behalf of a resource owner
 ([Wikipedia](https://en.wikipedia.org/wiki/OAuth)).
@@ -95,11 +95,11 @@ Particle API to perform actions that only your product's team
 members or applications should be able to perform. An example of this is
 creating a customer that belongs to your product via the Particle
 API. Only those with a valid OAuth client will be able to perform this
-action, protecting your product from fake or erroneous new customer
+action, which helps protect your product from fake or erroneous new customer
 accounts.
 
 ![Create OAuth Client](/assets/images/create-oauth-client.png)
-<p class="caption">Your OAuth Client will ensure secure communication between
+<p class="caption">Your OAuth Client supports authorized communication between
 your devices and the Particle cloud</p>
 
 *Client credentials* are comprised of two pieces of information: A

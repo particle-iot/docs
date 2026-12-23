@@ -484,7 +484,7 @@ You must enable environment variables in your integration to use this feature.
 
 ### Secrets
 
-[Secrets](/getting-started/cloud/secrets/) are secure, organization‑scoped values that integrations and logic can reference securely, provide a convenient and secure way to access things like authentication keys, API keys, etc. to access external services.
+[Secrets](/getting-started/cloud/secrets/) are organization‑scoped values, designed to promote security, that integrations and logic can reference. They provide a convenient way to use things like authentication keys and API keys to access external services.
 
 {{!-- BEGIN shared-blurb fa83ee67-0464-4024-af2f-9eb6804045c8 --}}
 {{imageOverlay src="/assets/images/secrets/webhook-secrets.png" class="no-darken"}}

@@ -42,7 +42,7 @@ In some integrations, you'll notice fields like **WEBHOOK_ID** in all capital le
 {{!-- BEGIN shared-blurb c2b1a838-446a-4cf6-8692-d1cfb424035a --}}
 The cloud secrets feature allows you to:
 
-- Securely store secret data like passwords, API keys, and authorization tokens for external services.
+- Store secret data like passwords, API keys, and authorization tokens for external services.
 - Share secrets across [integrations](/integrations/introduction/) and [Logic](/getting-started/logic-ledger/logic/).
 - Prevent even authorized users from viewing the secrets once created.
 - Updating a secret immediately takes effect in all things that use it.

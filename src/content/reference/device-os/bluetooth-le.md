@@ -468,7 +468,7 @@ Additionally, one peripheral connection can be open at the same time.
 
 When pairing, there are two different things going on:
 
-- Encryption assures that the central and peripheral devices can exchange data securely.
+- Encryption assures that the central and peripheral devices can exchange encrypted data.
 - Authentication assures that both sides are who they say they are. This typically requires a display and a keyboard or keypad so a 6-digit passkey that you would only be able to obtain from the devices sitting in front of you. It prevents man-in-the middle ("MITM") attacks where a rogue device pretends to another so you'll connect to the wrong device. Authentication is optional.
 
 Encryption without authentication is allowed, and is referred to as "just works" mode. The encryption still works.
@@ -501,7 +501,7 @@ Finally, you can use either pairing status messages or functions such as [`BLE.i
 
 ### Bonding
 
-After pairing, some BLE peripheral devices use BLE bonding to securely store encryption credentials on the BLE central. This allows a secure persistent connection without having to reauthenticate each time.
+After pairing, some BLE peripheral devices use BLE bonding to store encryption credentials on the BLE central. This allows a persistent encrypted connection without having to reauthenticate each time.
 
 **BLE persistent bonding is not supported** on Gen 3 and Gen 4 Particle devices.
 

@@ -246,7 +246,7 @@ Additionally, both sandbox and organization products have their own Environment 
 For more information, see:
 
 - [Environment](/getting-started/configuration/environment/): lightweight, non‑secret name - value pairs that shape the runtime environment. They are ideal for fast, system level adjustments (endpoints, feature flags, polling intervals) without changing firmware. Available in the cloud and in the firmware.
-- [Secrets](/getting-started/cloud/secrets/): secure, organization‑scoped values that integrations and logic can reference securely.
+- [Secrets](/getting-started/cloud/secrets/): organization‑scoped values, designed to promote security, that integrations and logic can reference.
 
 ### Billing & usage - sandbox
 
@@ -893,7 +893,7 @@ There is no secrets panel for a product. Secrets can be defined:
 
 For more information, see:
 
-- [Secrets](/getting-started/cloud/secrets/): secure, organization‑scoped values that integrations and logic can reference securely.
+- [Secrets](/getting-started/cloud/secrets/): organization‑scoped values, designed to promote security, that integrations and logic can reference.
 
 ### Typed configuration - product
 
@@ -932,7 +932,7 @@ You may find example code that uses a user account access token to access the Pa
 
 #### Invite team member - team - product
 
-Products allow multiple users to securely collaborate on a project together. Use the **Invite team member** to invite a user to your product.
+Products allow multiple users to collaborate on a project together. Use the **Invite team member** to invite a user to your product.
 
 {{imageOverlay src="/assets/images/console/product-invite-team.png" class="no-darken"}}
 
