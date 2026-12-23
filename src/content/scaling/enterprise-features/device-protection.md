@@ -7,17 +7,17 @@ description: Device Protection
 
 # {{title}}
 
-Device Protection protects your Particle devices from malicious access at the device. While the Particle cloud protects
+Device Protection is designed to help protect your Particle devices against malicious access at the device. While the Particle cloud includes features that help protect
 your devices from remote attackers, Device Protection can help protect against attackers who have physical
 access to your device.
 
 Device Protection:
 
-- Prevents SWD/JTAG debugger access including flash programming and flash read-out
-- Prevents local flashing of user firmware or Device OS by USB or BLE
+- Is designed to block SWD/JTAG debugger access including flash programming and flash read-out
+- Is designed to block local flashing of user firmware or Device OS by USB or BLE
 - Disables control of the device locally by USB or BLE
 
-Additionally, the Particle Cloud will prevent flashing unauthorized firmware on Protected Devices, including flashing ad-hoc applications, downgrading Device OS to versions prior to 6.x, and flashing product firmware versions that are not protected, even with valid access tokens.
+Additionally, the Particle Cloud is designed to block flashing unauthorized firmware on Protected Devices, including flashing ad-hoc applications, downgrading Device OS to versions prior to 6.x, and flashing product firmware versions that are not protected, even with valid access tokens.
 
 
 ## Upgrade process
@@ -48,7 +48,7 @@ Device Protection is enabled for your organization as part of your enterprise pl
             "kind": "arrow"
         },
         {
-            "title": "Device is protected!"
+            "title": "Device Protection is enabled"
         }
     ]
 }

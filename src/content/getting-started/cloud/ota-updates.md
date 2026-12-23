@@ -54,7 +54,7 @@ class="full-width"/>
 
 In fact, **one must have visibility and control over all four of these components of an IoT system to successfully deliver an OTA update**. Without any one of these parts, or the integration of these parts, an OTA update is not possible.
 
-Other IoT platforms may market an OTA feature, but in reality only provide a small sliver of the functionality required perform a complete, reliable, and secure update — leaving your team to piece together a bespoke solution that distracts them from spending valuable time on the features that make your IoT product unique.
+Other IoT platforms may market an OTA feature, but in reality only provide a small sliver of the functionality required perform a complete and reliable update — leaving your team to piece together a bespoke solution that distracts them from spending valuable time on the features that make your IoT product unique.
 
 ### Particle OTA
 
@@ -123,14 +123,14 @@ You are in complete control of your adoption of Device OS versions.
 
 - **Support for updates for sleeping devices**: Some applications use *sleep modes* to reduce power consumption on battery-powered devices. OTA updates can be released and applied when the device wakes up from sleep mode automatically. 
 
-### Secure
+### Features designed to promote security
 
 Given the risk associated with an OTA update, it is especially critical
-that these updates are performed securely and safely.
+to use features that help reduce that risk.
 
-- **Encrypted communications**: All messages between Particle devices and the Device Cloud are always encrypted, including firmware files. This eliminates potential man-in-the-middle attacks that seek to send fraudulent firmware to the device.
+- **Encrypted communications**: All messages between Particle devices and the Device Cloud are always encrypted, including firmware files. This helps protect against man-in-the-middle attacks that seek to send fraudulent firmware to the device.
 
-- **Sender verification**: Every OTA update attempt is first verified to ensure the identity of the sender is an approved device manager.
+- **Sender verification**: Every OTA update attempt is first checked to help verify that the sender is an approved device manager.
 
 ### Scalable
 
@@ -266,7 +266,7 @@ particle.flashDevice({ deviceId: 'DEVICE_ID', files: { file1: './path/file1' }, 
   console.log('An error occurred while flashing the device:', err);
 });
 ```
-The Particle Device SDKs for iOS and Android are also able to flash code. Note that when using the SDKs the code is flashed from the Particle Device Cloud. While initiated from the mobile device, the actual transfer is done securely through the Particle Device Cloud, not directly with your mobile device. This can only be done for devices claimed to your account, and for products, marked as a development device.
+The Particle Device SDKs for iOS and Android are also able to flash code. Note that when using the SDKs the code is flashed from the Particle Device Cloud. While initiated from the mobile device, the actual transfer is done through the Particle Device Cloud, not directly with your mobile device. This can only be done for devices claimed to your account, and for products, marked as a development device.
 
 ## Fleet-wide OTA
 

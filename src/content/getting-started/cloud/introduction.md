@@ -9,23 +9,22 @@ description: Introduction to the Particle Cloud for Particle IoT devices
 
 ## Device cloud features
 
-The Particle Device Cloud provides a secure, data-efficient way for your Particle devices to communicate.
+The Particle Device Cloud provides a data-efficient way for your Particle devices to communicate, with features designed to promote security.
 
-### Secure
+### Features designed to promote security
 
-The Device Cloud uses mutual authentication using RSA public-private key pairs to make sure your device is your device and not an impersonator and the Particle cloud is the real Particle cloud an not a man-in-the middle impostor. Thus both sides can be sure the other is who they say they are.
+The Device Cloud uses mutual authentication using RSA public-private key pairs, which helps verify that your device is your device and not an impersonator, and that the Particle cloud is the real Particle cloud and not a man-in-the-middle impostor.
 
-The initial handshaking process creates an encrypted session using DTLS over UDP (datagram TLS) on cellular and Gen 3 devices, or AES over TCP on the Photon and P1. This assures that your data cannot be monitored or tampered with in transit.
+The initial handshaking process creates an encrypted session using DTLS over UDP (datagram TLS) on most devices, or AES over TCP on the Photon and P1 (Gen 2 Wi-Fi). Encrypted sessions promote the confidentiality and integrity of your data in transit.
 
 The Particle cloud connection uses the CoAP (constrained application protocol) over DTLS or AES. All features like publish, subscribe, functions, variables, and OTA firmware updates occur over a single CoAP connection.
 
-On all devices there are no listening ports enabled for other services, making the devices hard to attack directly.
+On all devices there are no listening ports enabled for other services, which helps reduce exposure to direct attacks.
 
-Furthermore, on cellular devices, the cellular network prevents all inbound connections from the Internet, except for the cloud connection we establish from the device. The cellular network also isolates devices from each other, so you cannot attack a cellular device from another cellular device.
+Furthermore, on cellular devices, the cellular network is designed to block inbound connections from the Internet, except for the cloud connection we establish from the device. The cellular network is also designed to isolate devices from each other, which helps reduce the risk of one cellular device being used to attack another cellular device.
 
 By making all connections from the device to the cloud, devices on Wi-Fi networks can be used without having to make any custom port forwarding or firewall changes in most cases.
 
-Since there is very little exposed surface for attackers, we have not had a required Device OS upgrade for security reasons. (We did provide an optional upgrade for the Wi-Fi KRACK attack, however even if the WPA2 encryption is broken, the device cloud connection is not affected because it's encrypted again using AES.) While we recommend using the current version of Device OS, even using version 0.5.3 from September 2016 is not a security risk. 
 
 ### Data-Efficient
 
@@ -65,9 +64,7 @@ Depending on your situation, one or the other may be more efficient. Also note:
 
 #### Particle.subscribe
 
-[Particle.subscribe](/reference/device-os/api/cloud-functions/particle-subscribe/) allows a device to listen for an event from another device or the cloud.
-
-Subscribing to private events is secure, as only devices in your account can send these events. Also, subscribe works across all connection types such as Wi-Fi and cellular, and does not require any firewall modifications for Wi-Fi networks in most cases.
+[Particle.subscribe](/reference/device-os/api/cloud-functions/particle-subscribe/) allows a device to listen for an event from another device in your account or product, a response from an integration, or from an authenticated cloud API request.
 
 #### Particle.function
 
@@ -83,7 +80,7 @@ In practice, this feature was vary rarely intentionally used and frequently unin
 
 #### OTA Firmware updates
 
-Updating your device firmware and Device OS can be done securely over the Particle cloud connection that's used for the other device cloud features.
+Updating your device firmware and Device OS can be done over the encrypted Particle cloud connection that's used for the other device cloud features.
 
 
 

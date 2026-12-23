@@ -21,7 +21,7 @@ access to
 
 ## Invite team member
 
-Products allow multiple users to securely collaborate on a project together. Use the **Invite team member** to invite a user to your product. The user must already have a Particle account associated with their email.
+Products allow multiple users to collaborate on a project together. Use the **Invite team member** to invite a user to your product. The user must already have a Particle account associated with their email.
 
 {{imageOverlay src="/assets/images/console/product-invite-team.png" class="no-darken"}}
 

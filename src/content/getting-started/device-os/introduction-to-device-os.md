@@ -21,7 +21,7 @@ Like an operating system for a computer, Particle Device OS provides a foundatio
 
 Particle Device OS abstracts much of the complexity away from the traditional firmware development experience. Some specific responsibilities of Device OS include:
 
-- **Secure communication**: Ensuring that all communications between the device and the Particle cloud are authorized and encrypted
+- **Encrypted communication**: Authorizing and encrypting communications between the device and the Particle cloud
 - **Hardware abstraction**: Providing a single, unified interface to the device, regardless of the underlying hardware architecture
 - **Application enablement**: Exposing a feature-rich API that is used by developers to write applications for the device
 - **Over-the-air updates**: Allowing rapid remote changes to code running on the device while providing resilience in poor connectivity environments
@@ -42,7 +42,7 @@ Device OS supports a number of ways for devices to communicate with each other a
 
 When sent from the device to the cloud, publish can be used to send things like sensor data and trigger events on the cloud. Once in the cloud, the event can trigger a [webhook](/reference/cloud-apis/webhooks/) that makes a connection to an external service or web server.
 
-Using publish and a webhook is particularly advantageous on cellular devices. It's possible to send an event securely in perhaps 200 bytes. Making a TLS/SSL connection to an external web service directly over cellular might use 5000 bytes of data per connection. That can add up quickly!
+Using publish and a webhook is particularly advantageous on cellular devices. It's possible to send an encrypted event in perhaps 200 bytes. Making a TLS/SSL connection to an external web service directly over cellular might use 5000 bytes of data per connection. That can add up quickly!
 
 <img src="/assets/images/PublishFlow.png" class="full-width"/>
 
@@ -70,9 +70,7 @@ Depending on your situation, one or the other may be more efficient. Also note:
 
 #### Particle.subscribe
 
-[Particle.subscribe](/reference/device-os/api/cloud-functions/particle-subscribe/) allows a device to listen for an event from another device or the cloud.
-
-Subscribing to private events is secure, as only devices in your account can send these events. Also, subscribe works across all connection types such as Wi-Fi and cellular, and does not require any firewall modifications for Wi-Fi networks in most cases.
+[Particle.subscribe](/reference/device-os/api/cloud-functions/particle-subscribe/) allows a device to listen for an event from another device in your account or product, a response from an integration, or from an authenticated cloud API request.
 
 #### Particle.function
 

@@ -1455,7 +1455,7 @@ The `config env delete` command stages the changes in the cloud but does not rol
 
 ## particle config secrets
 
-The `particle config secrets` commands allow setting secrets from the command line. [Secrets](/getting-started/cloud/secrets/) are secure, organization‑scoped values that integrations and logic can reference securely.
+The `particle config secrets` commands allow setting secrets from the command line. [Secrets](/getting-started/cloud/secrets/) are organization‑scoped values, designed to promote security, that integrations and logic can reference.
 
 ### particle config secrets list
 

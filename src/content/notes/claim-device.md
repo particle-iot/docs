@@ -1,4 +1,4 @@
-In most cases, you will want to claim devices to your account. This step allows you to flash code over-the-air (OTA), and perform other operations from the cloud securely.
+In most cases, you will want to claim devices to your account. This step allows you to flash code over-the-air (OTA), and perform other operations from the cloud.
 
 In order to claim a device, it must be online and breathing cyan. If it's still in listening mode, tap the RESET button on the device.
 

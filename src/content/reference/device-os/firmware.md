@@ -32775,7 +32775,7 @@ Every cellular device also has an IMSI. Every ICCID also has an IMSI, however Et
 
 ### Mobile secret
 
-As mentioned above under Data matrix sticker, every Particle device with BLE capabilities also has a mobile secret. This is to make sure the communication between a mobile app and the device over BLE is secure. This is used as part of the handshake process to prevent a nearby BLE device from being able to sniff or spoof communications. In classroom or hackathon situations where there are a large number of devices in close proximity, the combination of the serial number sticker and mobile secret also assures that he user configures the correct device.
+As mentioned above under Data matrix sticker, every Particle device with BLE capabilities also has a mobile secret. This helps protect the communication between a mobile app and the device over BLE. It is used as part of the handshake process to help prevent a nearby BLE device from being able to sniff or spoof communications. In classroom or hackathon situations where there are a large number of devices in close proximity, the combination of the serial number sticker and mobile secret also assures that he user configures the correct device.
 
 The mobile secret is 15 ASCII characters in length (`HAL_DEVICE_SECRET_SIZE`).
 

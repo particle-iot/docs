@@ -169,7 +169,7 @@ This uses form encoding for the POST body:
 
 To this point we've glossed over the access token requirement, but we can't avoid it any longer.
 
-In order to make any API call, you need an access token. This represent both your identity (Particle username, which is your email address) and a secure authentication. It's not actually your password, and given the access token there's no way to work backwards to your password, but it does grant access to your account. Also, if you have MFA (multi-factor authentication) enabled on your account, you will need your MFA code to generate the access token, but the access token at that point no longer requires the MFA. This is another good reason to keep your access tokens secure!
+In order to make any API call, you need an access token. This represent both your identity (Particle username, which is your email address) and your authentication credential. It's not actually your password, and given the access token there's no way to work backwards to your password, but it does grant access to your account. Also, if you have MFA (multi-factor authentication) enabled on your account, you will need your MFA code to generate the access token, but the access token at that point no longer requires the MFA. This is another good reason to keep your access tokens secure!
 
 Access tokens have an expiration date. It could be from seconds, to months, to never expiring. It's also possible to revoke an access token so it no longer has access to your account.
 
@@ -690,7 +690,7 @@ If you don't know the device ID, see [Find your Device ID](#find-your-device-id)
 
 ### Create a customer
 
-This control uses the [create customer](/reference/cloud-apis/api/#create-a-customer---client-credentials) API for two-legged shadow customers. The difference is that you control the identities and login mechanism for these users. In fact, you don't need to use real emails for these customers, so you don't have to expose any information about your users to Particle. The users do need to be unique, however. This control has a button **Use UUID** for using a UUID instead of an email to identify your customers securely.
+This control uses the [create customer](/reference/cloud-apis/api/#create-a-customer---client-credentials) API for two-legged shadow customers. The difference is that you control the identities and login mechanism for these users. In fact, you don't need to use real emails for these customers, so you don't have to expose any information about your users to Particle. The users do need to be unique, however. This control has a button **Use UUID** for using a UUID instead of an email to identify your customers.
 
 You can use real email addresses, your own customer ID numbers, etc. if you prefer.
 

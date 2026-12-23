@@ -575,24 +575,24 @@
             "hash": "920d62dd8f5ee174915884a202642b182c1cbd0bcbebea9b17731998dc9fd1a4"
         },
         "getting-started/cloud/cloud-api.md": {
-            "date": "2026-12-14",
-            "hash": "25fd28fff13de5e2f719f3993093af7ea7eab33eed17d1c008347251d0391d41"
+            "date": "2026-12-23",
+            "hash": "4e34699929301787dd8aa5bcaadc46d71dae31350eb839b5a7afe0882e2cc061"
         },
         "getting-started/cloud/cloud-communication.md": {
             "date": "2025-10-15",
             "hash": "9e16169a7940a479f6c1e311c27f9a0b10bc9a9428d49aec430185d8b14beebf"
         },
         "getting-started/cloud/introduction.md": {
-            "date": "2026-11-13",
-            "hash": "5d946b3458156e51a6f1b83e175c71b0609b0cdabdced428c9958cb6a853e564"
+            "date": "2026-12-23",
+            "hash": "e847724cdcc7b26572bbab6874ed5e67669548be3b5083684eafddc6bd28ef8a"
         },
         "getting-started/cloud/ota-updates.md": {
-            "date": "2026-12-01",
-            "hash": "0cc27e790849992cb4e24ae27cfcbfd92d9a9da37a3e00cfd36e5ac7b6648296"
+            "date": "2026-12-23",
+            "hash": "6d0b4ab2187d8abc14b841194888b52a91569acc718f23797ff8ef222047e3a0"
         },
         "getting-started/console/console.md": {
-            "date": "2026-11-10",
-            "hash": "75c9f38d6a2513167fc3c1755384717102fc515a081a66ee3e163102acc62cb3"
+            "date": "2026-12-23",
+            "hash": "8be80e983d2d65fd6f11ceabc7fe7849908267e5dc1c9e56a558d18549ec3081"
         },
         "getting-started/console/development-devices.md": {
             "date": "2026-11-10",
@@ -611,8 +611,8 @@
             "hash": "d1be22bf720625613d6a921433190c3cc19fffe18a4c787fa7fd04dadce14665"
         },
         "getting-started/console/team-access-controls.md": {
-            "date": "2026-11-10",
-            "hash": "d53824111a177cfe7cf05cf362d21b6f36e9fcfa06b5aa1e9965ace2b84b43ec"
+            "date": "2026-12-23",
+            "hash": "2d8396424448d6d8536f8f50cb2323b43c88fc412836c3f4d5897398872f1d29"
         },
         "getting-started/console/two-step-authentication.md": {
             "date": "2026-11-10",
@@ -635,8 +635,8 @@
             "hash": "545a64291086c972fdfd808f2275a2b6760c7179ca5bf5f423d72f9058162170"
         },
         "getting-started/device-os/introduction-to-device-os.md": {
-            "date": "2026-12-14",
-            "hash": "2990e987109b0554d5b153f6a50148508e90d23ac3c2554303bd358624d8a7e7"
+            "date": "2026-12-23",
+            "hash": "ed99eb15c7fb23724a968f5a8e01395fe4acf587ff2827d8211493f66b663af4"
         },
         "getting-started/device-os/firmware-libraries.md": {
             "date": "2026-12-14",
@@ -723,8 +723,8 @@
             "hash": "79544fe82b6ff8f4ce196599abb70c06ddff51b40697654c4a192c14c028c5d8"
         },
         "integrations/webhooks.md": {
-            "date": "2026-07-30",
-            "hash": "519587c363fef9b77bcfd9bb72c0adae2b3b625ae613a607b9e37a07422d1253"
+            "date": "2026-12-23",
+            "hash": "05f2a8c1d28ed9da0755c6f5b38ab154e73bf14ddf048d735ad674a16fef431f"
         },
         "integrations/community-integrations/about-community-integrations.md": {
             "date": "2026-04-21",
@@ -799,16 +799,16 @@
             "hash": "4931189b33d60030153158e94999e9acf976dd22adaeaeb42fa7d7097d738777"
         },
         "scaling/quick-start-guide/device-communication.md": {
-            "date": "2024-07-23",
-            "hash": "446cf123888913a9872c315a041b9a6c6b5ce5b2adb0d0b23f32b8c46109e9be"
+            "date": "2026-12-23",
+            "hash": "ec8b772de59b84fdba3efa76a674176384abd4e3238b8fb0c71aa16a42a92a95"
         },
         "scaling/quick-start-guide/enterprise-order-placement.md": {
             "date": "2023-09-14",
             "hash": "0ebbd43ef670568211dee5f29614f550d34be307daa609270fdbf731ada1378a"
         },
         "scaling/quick-start-guide/enterprise-sso.md": {
-            "date": "2026-12-16",
-            "hash": "734a6c577c3c37803c4b0194b4a5bbefde9cf2dfb3b4545b73107811e5a94c4c"
+            "date": "2026-12-23",
+            "hash": "c93c1bafbea92ce07b418995bf530e7a2fe856c1a277690cb7964ab569cb94ba"
         },
         "scaling/quick-start-guide/introduction-to-products.md": {
             "date": "2026-07-07",
@@ -1123,16 +1123,16 @@
             "hash": "c05c434dbf8c593e73664e664db332c5007d4421353cf087caa1791c40c7ded8"
         },
         "reference/cloud-apis/access-tokens.md": {
-            "date": "2026-10-05",
-            "hash": "065e92294779eae3e0fd747bfaacffd05e91e2d26ef24abe0cecfdf17938ddb8"
+            "date": "2026-12-23",
+            "hash": "00bd462e0b85dba0e1d678bcc88ec5c843e3902e459593271d5cfcc069b54e4b"
         },
         "reference/cloud-apis/api.md": {
             "date": "2026-12-01",
             "hash": "b774580bda3c9ca817124cc1eb194b0d4d8f642e893ca9f12e142db73f619d4a"
         },
         "reference/cloud-apis/authentication.md": {
-            "date": "2026-12-01",
-            "hash": "3a3c43eb3015ca75a8830fe69c651b2a9f622f5988bea5930649a529c51eeb51"
+            "date": "2026-12-23",
+            "hash": "0b7016ec834d0c3d956813ee92ffafc2675da596991b8d5a4b6e5cecc7ea5c8a"
         },
         "reference/cloud-apis/calling-api-from-web-page.md": {
             "date": "2026-05-22",
@@ -1159,8 +1159,8 @@
             "hash": "a617858cb0be33200e549ff7aed99299641701a794fa2b4ddbc24cc2462e275e"
         },
         "reference/developer-tools/cli.md": {
-            "date": "2026-12-15",
-            "hash": "fe4789fac4cea4571225a36a024b3e7b9a12820c47e1986ee5daaff7525c13ce"
+            "date": "2026-12-23",
+            "hash": "2a8c65da82b4173c08b50e33ec71bb8c47c1546adb553665594af1ba51724a5c"
         },
         "reference/developer-tools/jtag.md": {
             "date": "2024-11-06",
@@ -1263,8 +1263,8 @@
             "hash": "674193bc7e074c36d62a7b5d91b887dce1988ec7a98a5cd6c54826952eef3962"
         },
         "reference/device-os/bluetooth-le.md": {
-            "date": "2026-12-01",
-            "hash": "86af4309efe901231e8a2551b04145ee727c76112fbe0e3096bc5bed009ec8ab"
+            "date": "2026-12-23",
+            "hash": "6b23a7b5739e721425e63177d52f4aa46ee412311931e8fa1510e84519ce573b"
         },
         "reference/device-os/eeprom.md": {
             "date": "2025-10-15",
@@ -1275,8 +1275,8 @@
             "hash": "40d725a4f32e4ce93385a1d96b604c71580d26b5b7f76c5d438a0fa3790a7455"
         },
         "reference/device-os/firmware.md": {
-            "date": "2026-12-01",
-            "hash": "bf84771334adeb35e7de9809ede8266880d3f0a819c453cf19576a8d6742e8c7"
+            "date": "2026-12-23",
+            "hash": "9bc8454ebb3b7548450be9a2862e116f4bdf6c63415c0948f3f1947618b4cddf"
         },
         "reference/device-os/pin-info.md": {
             "date": "2022-05-18",
@@ -4315,8 +4315,8 @@
             "hash": "fe42d3a88abcb2bf8ccee212e3c53ca8a52cf60b3cd366a3ae4c0617f83fc29e"
         },
         "reference/device-os/api/device-identifiers/mobile-secret.md": {
-            "date": "2023-09-20",
-            "hash": "4c3f2e6412968bbb4d1473a3395a778e16152e4043f01cc5438f222718c42c5e"
+            "date": "2026-12-23",
+            "hash": "06f13f19564951c48919b5f33c52818f7e9c330a7c96360bae7711d1bb32bec7"
         },
         "reference/device-os/api/device-identifiers/device-name.md": {
             "date": "2023-09-20",
@@ -8275,8 +8275,8 @@
             "date": "2026-11-10"
         },
         "getting-started/logic-ledger/logic.md": {
-            "hash": "9234260d1f16f8ccd3f53962e74308820b59ff4077425cd8588ecf4466dd4e5e",
-            "date": "2026-12-01"
+            "hash": "5dd83b4b161db418ec3aeb81403670698ac1200d3c65141f4b5358d1419c9432",
+            "date": "2026-12-23"
         },
         "getting-started/logic-ledger/data-transformation.md": {
             "hash": "95468cd5b3e47cd95d8b3a0eca2c8648f5cb3736c0ff81b151b0abf9fb4fdf4a",
@@ -8471,8 +8471,8 @@
             "date": "2024-06-25"
         },
         "integrations/introduction.md": {
-            "hash": "f64d590cf9f61b9bde31dcbee34b1baa5d1d607459dc2a39f65a13fb828c4a9f",
-            "date": "2026-11-12"
+            "hash": "e8b20e8f8de2269a27d8173de435d3707eaa8d3ec64b35847959e0e6f74dc832",
+            "date": "2026-12-23"
         },
         "integrations/webhooks-vs-sse.md": {
             "hash": "79544fe82b6ff8f4ce196599abb70c06ddff51b40697654c4a192c14c028c5d8",
@@ -9135,8 +9135,8 @@
             "date": "2024-07-23"
         },
         "reference/cellular/verizon-faq.md": {
-            "hash": "7dae42958d01648de973d5b1af25efd541b2cc59b67e9b0a793451cd6807801a",
-            "date": "2026-10-21"
+            "hash": "bdf8d38f8efefaff1d987cf93de6fd9ff943c7b5f922bb4357c6ad7c95771c71",
+            "date": "2026-12-23"
         },
         "reference/device-os/libraries/a/Adafruit_ADS1X15_multi.md": {
             "hash": "8a7cc52f3debf1f8017ede9a2bd5bcb35a07758c30a5de8618c3ed452e5e17c2",
@@ -9607,8 +9607,8 @@
             "date": "2025-01-10"
         },
         "scaling/enterprise-features/device-protection.md": {
-            "hash": "e9dbed543d2ac50c086729a1fc5df6a8629fae1097cb67aaa58482b2cc64d524",
-            "date": "2025-01-15"
+            "hash": "95779ec10f53764fe32205f18dc4836e80495cc5eac0767bb643f82f4926390d",
+            "date": "2026-12-23"
         },
         "scaling/enterprise-features/location.md": {
             "hash": "05b74f40c024011c33bf0166f3972e3f80b6c057e63fc1722056d422f395706b",
@@ -9731,8 +9731,8 @@
             "date": "2025-05-13"
         },
         "getting-started/cloud/secrets.md": {
-            "hash": "65b29ee7e161a243dccab74ad65e9ec74bc628866f51ae90d656849424229bdd",
-            "date": "2026-11-04"
+            "hash": "23096ecc98103e3c318a26c3ce7031e6763e4423277c8eaa19bd1d88eb76a06f",
+            "date": "2026-12-23"
         },
         "hardware/power/power-measurement.md": {
             "hash": "3c54f0438090cc778a147463bf18ce1eb3f49005fa33a76bbfe348abe8228ffe",
@@ -9987,8 +9987,8 @@
             "date": "2026-02-20"
         },
         "getting-started/configuration/configuration.md": {
-            "hash": "186cac9d9b204ba73f20681f817ad2641bd5326882c81510a0b1702c6c73b67e",
-            "date": "2026-03-03"
+            "hash": "c41fffdb6c204107290c9d76399304e78ce827008d56c89c8154fc1642bbef12",
+            "date": "2026-12-23"
         },
         "getting-started/configuration/env-vars.md": {
             "hash": "ae331f116e25b3c340bf966662752539a8144b560648f5cbf933cb3d9d4713a4",
@@ -10139,8 +10139,8 @@
             "date": "2026-11-10"
         },
         "getting-started/guide/using-blynk.md": {
-            "hash": "15e0d3aeb613b5fe106587d1936d176e27e82ba25bf82af0e7dd5324a972a92c",
-            "date": "2026-11-12"
+            "hash": "7fea9e22316bad7d0e3bc64088f16b0a15ba8893623ae2488269ea40d399f925",
+            "date": "2026-12-23"
         },
         "getting-started/device-setup/boron.md": {
             "hash": "b5bada025e76250ae8b82418722cd1503b1c9c59bb57721125ab82eb3def3269",
@@ -10203,8 +10203,8 @@
             "date": "2026-11-12"
         },
         "getting-started/guide-tracker-one/using-blynk.md": {
-            "hash": "15e0d3aeb613b5fe106587d1936d176e27e82ba25bf82af0e7dd5324a972a92c",
-            "date": "2026-11-12"
+            "hash": "7fea9e22316bad7d0e3bc64088f16b0a15ba8893623ae2488269ea40d399f925",
+            "date": "2026-12-23"
         },
         "getting-started/guide-monitor-one/temperature-sensor.md": {
             "hash": "681586a6dd117a540827e7e1e491ca3dfa43250e50b47f3f2a915ecf71c6e319",
