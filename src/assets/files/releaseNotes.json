@@ -30661,6 +30661,721 @@
                 2967,
                 2968
             ]
+        },
+        "v6.6.1": {
+            "url": "https://github.com/particle-iot/device-os/releases/tag/v6.6.1",
+            "tag_name": "v6.6.1",
+            "name": "v6.6.1 (Argon/Boron/B-SoM/B5-SoM/Tracker/Tracker-M/E-SoM-X/M-SoM/P2)",
+            "prerelease": false,
+            "created_at": "2026-12-27T04:36:34Z",
+            "published_at": "2026-12-30T06:38:14Z",
+            "entries": [
+                {
+                    "tags": [],
+                    "prs": [
+                        2966
+                    ],
+                    "section": "FEATURES",
+                    "text": "Device key rotation"
+                },
+                {
+                    "tags": [
+                        "Cellular"
+                    ],
+                    "prs": [
+                        2970,
+                        2975
+                    ],
+                    "section": "FEATURES",
+                    "text": "Support the EG916Q-GL modem"
+                },
+                {
+                    "tags": [
+                        "WiFi"
+                    ],
+                    "prs": [
+                        2969
+                    ],
+                    "section": "ENHANCEMENTS",
+                    "text": "connection backoff (up to 1 minute) instead of constantly retrying"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2969
+                    ],
+                    "section": "ENHANCEMENTS",
+                    "text": "Specific `SYSTEM_ERROR_WIFI_*` errors when connecting to a WiFi network fails, e.g. wrong password or network not found"
+                },
+                {
+                    "tags": [
+                        "Cellular",
+                        "Quectel"
+                    ],
+                    "prs": [
+                        2978
+                    ],
+                    "section": "ENHANCEMENTS",
+                    "text": "eSIM profile download reliability improvements (`AT+CSIM` echo handling, no modem resets or profile checks mid-download)"
+                },
+                {
+                    "tags": [],
+                    "prs": [
+                        2981
+                    ],
+                    "section": "ENHANCEMENTS",
+                    "text": "`rand()` is seeded by default in all threads"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2979
+                    ],
+                    "section": "ENHANCEMENTS",
+                    "text": "Synchronous system calls no longer allocate memory on heap"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2974
+                    ],
+                    "section": "ENHANCEMENTS",
+                    "text": "USB: automatically recover when the device stops responding to USB requests"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2977
+                    ],
+                    "section": "ENHANCEMENTS",
+                    "text": "BLE: `BLE.scanning()` no longer blocks while other BLE operations are in progress"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2966
+                    ],
+                    "section": "ENHANCEMENTS",
+                    "text": "RNG: keep the runtime seed in retention RAM"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2966
+                    ],
+                    "section": "ENHANCEMENTS",
+                    "text": "Avoid extra DCT writes when saving backup RAM"
+                },
+                {
+                    "tags": [],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix `CloudEvent` getting stuck in `SENDING` state on a flaky connection, leaking memory and eventually blocking all publishes (application needs to be rebuilt)"
+                },
+                {
+                    "tags": [],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix recursion when calling `CloudEvent::publish()` from `onStatusChange` to retry a failed event (application needs to be rebuilt)"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix cloud session not being resumed after a failed `CloudEvent` or Ledger send, causing a full handshake on reconnect"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix the next cloud message being lost after a failed send"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "CoAP v2: fix requests completing twice or never completing on errors"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "CoAP v2: fix request timeouts not being enforced"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix memory leaks in cloud function, variable and Ledger callbacks when the application thread is busy"
+                },
+                {
+                    "tags": [],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix a memory leak in `Particle.publish()` callbacks (`onSuccess()`, `onError()`) when the application thread is busy (application needs to be rebuilt)"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix a crash when disconnecting from the cloud in a Ledger sync callback with `SYSTEM_THREAD(DISABLED)`"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix a null pointer read when resuming a cloud session"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2979
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix `Particle.function()`, `Particle.variable()` and other system calls crashing when out of memory"
+                },
+                {
+                    "tags": [],
+                    "prs": [
+                        2983
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix `std::shared_ptr` reference counting not being thread-safe, causing memory leaks and crashes in `Particle.publish()`, BLE and `TCPClient` (application needs to be rebuilt)"
+                },
+                {
+                    "tags": [],
+                    "prs": [
+                        2979
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix a panic when multiple threads initialize the same function-local static variable"
+                },
+                {
+                    "tags": [],
+                    "prs": [],
+                    "section": "BUGFIXES",
+                    "text": "Fix `System.waitCondition()` and `waitFor()` returning `false` if the condition is met only briefly (application needs to be rebuilt) [1d9dc74](https://github.com/particle-iot/device-os/commit/1d9dc748a)"
+                },
+                {
+                    "tags": [],
+                    "prs": [],
+                    "section": "BUGFIXES",
+                    "text": "Fix `calloc()` returning a buffer that is too small when the requested size overflows [a768f17](https://github.com/particle-iot/device-os/commit/a768f1798)"
+                },
+                {
+                    "tags": [],
+                    "prs": [],
+                    "section": "BUGFIXES",
+                    "text": "Fix `realloc()` reading past the end of the original buffer when growing it [a768f17](https://github.com/particle-iot/device-os/commit/a768f1798)"
+                },
+                {
+                    "tags": [
+                        "WiFi",
+                        "Ethernet"
+                    ],
+                    "prs": [
+                        2981
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix devices using identical DHCP transaction IDs after power up"
+                },
+                {
+                    "tags": [],
+                    "prs": [
+                        2966
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix some DCT write errors not being reported"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2977
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix an issue with WiFi no longer receiving data or finding networks until reset, triggered by external flash reads under traffic"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2969
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix crashes on malformed or unusual 802.11k/v requests from certain WiFi access points"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2969
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix BLE connections being dropped when there are no WiFi networks in range"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2969
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix occasional WiFi driver crashes when repeatedly connecting and disconnecting  [realtek_ambd_sdk_public#9](https://github.com/particle-iot/realtek_ambd_sdk_public/pull/9)"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2984
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix WiFi firmware not stopping when both WiFi and BLE are turned off"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2980
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix external flash reads occasionally corrupting concurrent eFuse reads, causing invalid `System.hardwareInfo()`, MAC addresses and `analogRead()` values"
+                },
+                {
+                    "tags": [
+                        "Gen 3"
+                    ],
+                    "prs": [],
+                    "section": "BUGFIXES",
+                    "text": "Fix the device freezing when seeking backwards in an asset while low on memory [c69ef58](https://github.com/particle-iot/device-os/commit/c69ef589e)"
+                },
+                {
+                    "tags": [
+                        "Gen 3"
+                    ],
+                    "prs": [
+                        2977
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "BLE: fix scan result callback being called after `BLE.stopScanning()` or `BLE.scan()` returns"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2977
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "BLE: fix freezes when stopping a scan from the scan result callback or turning BLE off while scanning"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2977
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "BLE: fix scanning no longer working after a scan fails to start"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [],
+                    "section": "BUGFIXES",
+                    "text": "Fix WiFi not receiving any data during a BLE scan if BLE has been turned off and on while connected [104c47c](https://github.com/particle-iot/device-os/commit/104c47c28)"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2969
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix a crash when `hal_spi_acquire()` is called before `hal_spi_init()`"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2974
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "USB: fix \"Device not found\" errors in Particle CLI after a USB request is interrupted"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2974
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "USB: fix the device losing cloud connection when the host writes to `Serial` without reading from it"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2974
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "USB: fix `Serial` TX timeouts interrupting USB control requests"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [],
+                    "section": "BUGFIXES",
+                    "text": "USB: fix a possible freeze when USB is detached or re-initialized [b323371](https://github.com/particle-iot/device-os/commit/b323371a5)"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2974
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix all USB control requests failing as busy after a single abandoned request"
+                },
+                {
+                    "tags": [],
+                    "prs": [],
+                    "section": "BUGFIXES",
+                    "text": "Fix `particle usb network-interfaces` and `particle wifi list` failing with \"Unknown error\" [d21fbe3](https://github.com/particle-iot/device-os/commit/d21fbe394)"
+                },
+                {
+                    "tags": [],
+                    "prs": [
+                        2982
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "USB and control request handling fixes (request direction, CDC class requests, descriptor sizes, string fields)"
+                },
+                {
+                    "tags": [
+                        "bootloader"
+                    ],
+                    "prs": [
+                        2982
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "DFU: fix handling of transfers larger than `wTransferSize`, MS OS and string descriptors"
+                },
+                {
+                    "tags": [
+                        "bootloader"
+                    ],
+                    "prs": [
+                        2982
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "DFU: fix handling of bootloader, system part and OTA flash regions"
+                },
+                {
+                    "tags": [
+                        "Cellular"
+                    ],
+                    "prs": [],
+                    "section": "BUGFIXES",
+                    "text": "Fix the modem being reset if it registers on the network right when the registration timeout (10 minutes) expires [ff655fe](https://github.com/particle-iot/device-os/commit/ff655fe29)"
+                },
+                {
+                    "tags": [
+                        "Cellular",
+                        "BG95"
+                    ],
+                    "prs": [],
+                    "section": "BUGFIXES",
+                    "text": "Disable CMUX flow control when running low on packet buffers, some modem firmware versions stop sending data after it is used [17eb75d](https://github.com/particle-iot/device-os/commit/17eb75da1)"
+                },
+                {
+                    "tags": [
+                        "Cellular",
+                        "Quectel"
+                    ],
+                    "prs": [],
+                    "section": "BUGFIXES",
+                    "text": "Fix a possible crash if the modem stops responding while checking eSIM profiles [c4b8ab5](https://github.com/particle-iot/device-os/commit/c4b8ab536)"
+                },
+                {
+                    "tags": [
+                        "Cellular",
+                        "Quectel"
+                    ],
+                    "prs": [
+                        2978
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Avoid re-initializing the modem after a single AT command timeout"
+                },
+                {
+                    "tags": [
+                        "Cellular",
+                        "Quectel"
+                    ],
+                    "prs": [
+                        2978
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix `AT+CFUN` errors being ignored on modem initialization"
+                },
+                {
+                    "tags": [
+                        "M SoM"
+                    ],
+                    "prs": [
+                        2970
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix modem type detection from logical eFuse"
+                },
+                {
+                    "tags": [
+                        "build"
+                    ],
+                    "prs": [
+                        2976
+                    ],
+                    "section": "BUGFIXES",
+                    "text": "Fix local builds on Windows producing invalid binaries (missing CRC and SHA-256)"
+                },
+                {
+                    "tags": [
+                        "ci"
+                    ],
+                    "prs": [
+                        2973
+                    ],
+                    "section": "INTERNAL",
+                    "text": "test-build-system: test prtcl builds with -j1 and -jN; bump buildscripts/buildtools; bump firmware buildpack builder"
+                },
+                {
+                    "tags": [
+                        "ci"
+                    ],
+                    "prs": [
+                        2976
+                    ],
+                    "section": "INTERNAL",
+                    "text": "Verify CRC and SHA-256 of module binaries"
+                },
+                {
+                    "tags": [
+                        "build"
+                    ],
+                    "prs": [
+                        2976
+                    ],
+                    "section": "INTERNAL",
+                    "text": "Fail the build if module CRC and SHA-256 cannot be generated"
+                },
+                {
+                    "tags": [
+                        "hal"
+                    ],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "INTERNAL",
+                    "text": "`HAL_PLATFORM_NULL_POINTER_TRAP` option to trap null pointer accesses, enabled in debug builds"
+                },
+                {
+                    "tags": [
+                        "Gen 4",
+                        "Cellular"
+                    ],
+                    "prs": [],
+                    "section": "INTERNAL",
+                    "text": "CMUX: do not clear RTR when pausing a channel [cf5d996](https://github.com/particle-iot/device-os/commit/cf5d99669)"
+                },
+                {
+                    "tags": [
+                        "Cellular",
+                        "Quectel"
+                    ],
+                    "prs": [
+                        2978
+                    ],
+                    "section": "INTERNAL",
+                    "text": "`cellular_request_idle()` unstable API to keep the radio off while loading an eSIM profile"
+                },
+                {
+                    "tags": [
+                        "system"
+                    ],
+                    "prs": [
+                        2966
+                    ],
+                    "section": "INTERNAL",
+                    "text": "CoAP v2: allow sending system messages right after the handshake"
+                },
+                {
+                    "tags": [
+                        "Gen 3"
+                    ],
+                    "prs": [
+                        2966
+                    ],
+                    "section": "INTERNAL",
+                    "text": "Flash space savings: compile out lwIP debug code, and unused nrfx drivers in the bootloader"
+                },
+                {
+                    "tags": [
+                        "Gen 4"
+                    ],
+                    "prs": [
+                        2969
+                    ],
+                    "section": "INTERNAL",
+                    "text": "Move radio and coexistence code into `rtl_radio`"
+                },
+                {
+                    "tags": [
+                        "services"
+                    ],
+                    "prs": [
+                        2969
+                    ],
+                    "section": "INTERNAL",
+                    "text": "`PP_COUNT`/`PP_FOR_EACH` support up to 160 arguments"
+                },
+                {
+                    "tags": [
+                        "third_party"
+                    ],
+                    "prs": [
+                        2981
+                    ],
+                    "section": "INTERNAL",
+                    "text": "`freertos`: backport `configTLS_BLOCK_TYPE` and `configINIT_TLS_BLOCK` from upstream  [freertos#6](https://github.com/particle-iot/freertos/pull/6)"
+                },
+                {
+                    "tags": [
+                        "GCC"
+                    ],
+                    "prs": [
+                        2971
+                    ],
+                    "section": "INTERNAL",
+                    "text": "Fix CoAP option data offset on 64-bit hosts"
+                }
+            ],
+            "prs": [
+                2966,
+                2969,
+                2970,
+                2971,
+                2973,
+                2974,
+                2975,
+                2976,
+                2977,
+                2978,
+                2979,
+                2980,
+                2981,
+                2982,
+                2983,
+                2984
+            ]
+        },
+        "v6.6.1-rc.1": {
+            "url": "https://github.com/particle-iot/device-os/releases/tag/v6.6.1-rc.1",
+            "tag_name": "v6.6.1-rc.1",
+            "name": "v6.6.1-rc.1 (Argon/Boron/B-SoM/B5-SoM/Tracker/Tracker-M/E-SoM-X/M-SoM/P2)",
+            "prerelease": true,
+            "created_at": "2026-11-10T20:34:37Z",
+            "published_at": "2026-11-11T05:17:32Z",
+            "entries": [
+                {
+                    "tags": [
+                        "Cellular"
+                    ],
+                    "prs": [
+                        2970,
+                        2975
+                    ],
+                    "section": "FEATURES",
+                    "text": "Support the EG916Q-GL modem"
+                },
+                {
+                    "tags": [
+                        "ci"
+                    ],
+                    "prs": [
+                        2973
+                    ],
+                    "section": "INTERNAL",
+                    "text": "test-build-system: test prtcl builds with -j1 and -jN; bump buildscripts/buildtools; bump firmware buildpack builder"
+                }
+            ],
+            "prs": [
+                2970,
+                2973,
+                2975
+            ]
         }
     },
     "pulls": {
@@ -45483,6 +46198,145 @@
             "state": "closed",
             "created_at": "2026-10-08T11:24:21Z",
             "detail": "Reported on the community forum: free memory drops ~120-140 bytes per sleep cycle on Borons reusing a global `SystemSleepConfiguration`.\n\nThe gist of the problem is that move assignment just copies `hal_sleep_config_t` over and never frees the wakeup source list it was already holding, only the destructor does. So `config = SystemSleepConfiguration()` leaks all the wakeup sources every time. Self move assignment is also broken - it nulls its own list and leaks it. Has been like this since 1.5.0.\n\nWhile looking at this found a few more:\n1. `network()` sets `base.size` to `sizeof(hal_wakeup_source_gpio_t)`\n2. nRF52840 network wakeup reason has `base.size = sizeof(hal_wakeup_source_base_t)`, so the copy in `System.systemSleepResult_` gets truncated\n3. `SystemSleepResult` self-assignment frees the wakeup source before copying from it\n4. wakeup sources are `delete`d through `hal_wakeup_source_base_t*`"
+        },
+        "2969": {
+            "url": "https://github.com/particle-iot/device-os/pull/2969",
+            "number": 2969,
+            "title": "DVOS-27 [rtl872x] wifi: 802.11k/v and sta_info crash fixes, no Wi-Fi/BLE stack reset on empty scans + Wi-Fi connection backoff",
+            "state": "closed",
+            "created_at": "2026-10-20T21:27:45Z",
+            "detail": "1. 802.11k beacon request with an oversized SSID crashes the device. The Realtek blob copies the SSID into a 32-byte field without a length check and corrupts the heap.\n**This is a 5.8.0 regression introduced in https://github.com/particle-iot/device-os/pull/2752** (the SDK update turned on 802.11k)\n2. 802.11v BTM request from any AP that announces BSS termination crashes the device with a HardFault (unaligned access in the blob). A bad URL length in the same frame makes it read past the frame end.\n3. Use-after-free on `sta_info` locks in the Wi-Fi driver: they get deleted while received frames still use them. Shows up with association churn, e.g. Wi-Fi as a backup interface that keeps retrying.\n4. Any empty scan resets the Wi-Fi stack together with the BLE stack. With stored credentials and no AP around the stacks get reset every few seconds forever, and all BLE connections are dropped.\n**This is a 5.8.2 regression introduced in https://github.com/particle-iot/device-os/pull/2760 and https://github.com/particle-iot/device-os/pull/2766**\n5. The \"wedge\" that reset was working around is the driver refusing to scan while it's still joining or scanning, and reporting an empty result instead. The scan path also has use-after-frees on late or duplicate scan done events.\n6. No backoff for Wi-Fi connection attempts. With stored credentials and no network the device scans and joins back to back forever.\n7. All Wi-Fi connection failures end up as generic errors.\n8. SPI `lock()`/`unlock()` crash if called before `init()`."
+        },
+        "2970": {
+            "url": "https://github.com/particle-iot/device-os/pull/2970",
+            "number": 2970,
+            "title": "Support the EG916Q-GL modem",
+            "state": "closed",
+            "created_at": "2026-10-21T02:16:39Z"
+        },
+        "2971": {
+            "url": "https://github.com/particle-iot/device-os/pull/2971",
+            "number": 2971,
+            "title": "DVOS-87 [cloud] fix CloudEvents getting stuck in the sending state; coap v2 and DTLS error handling fixes + null pointer trap in debug builds",
+            "state": "closed",
+            "created_at": "2026-10-23T20:29:39Z",
+            "detail": "Devices using the `CloudEvent` API stop publishing after some time on a flaky connection and slowly leak heap. The gist of the problem is that the coap v2 channel loses track of a request if sending it fails. Its error callback never runs, so the `CloudEvent` stays in `SENDING` forever, holding its data and its share of the 32KB in-flight limit. Once enough events are stuck, `CloudEvent::canPublish()` never returns true again. This has been there since the API was added in 6.3.0, #2840.\n\nPulling on that thread turned up a bunch of related issues:\n\n1. `CoapChannel::run()` removes a request from `unackMsgs_` before retransmitting it, and `handleResponse()` removes it from `sentReqs_` before sending the next block on 2.31 Continue. If the send fails (e.g. `IO_ERROR_SOCKET_SEND_FAILED` on a retransmit while the link is down), `close()` can't find the request and the error callback is never invoked.\n2. Other paths in the channel drop a request silently or complete it twice:\n   - a response with invalid options or OOM while allocating `ResponseMessage` - no error callback\n   - `sendEmptyAck()` failing on a separate response after the request was already removed from `sentReqs_` - no error callback\n   - RST on a blockwise response - error callback invoked twice\n   - a separate CON response that arrives before the ACK is looked up in `unackMsgs_` by the message ID of the response, which never matches\n   - `RequestMessage::timeout` is stored but never enforced, a request whose response never comes stays in `sentReqs_` until the connection is closed\n   - message state is updated after the ACK/RST/error callback. A callback that closes the channel (`SYSTEM_THREAD(DISABLED)`) gets the message completed a second time, `cancelRequest()` called while `close()` is running hits a use-after-free\n3. Any protocol error in the coap v2 channel issues `Channel::CLOSE`, which resets the DTLS session and discards the persisted one. A single failed send turns into a full handshake on reconnect.\n4. `application_thread_invoke()` always returns 0, even if the callback can't be put into the application queue (20 items, 5s put timeout). `CloudEvent`, ledger sync callbacks, `Future` callbacks and cloud variable/function requests all leak on failure. `CloudEvent` is the worst one: each completed event takes a slot in the queue, so when the connection is closed with many events in flight, the queue fills up and the remaining completions are lost - stuck in `SENDING` again.\n5. `SYSTEM_THREAD_CONTEXT_SYNC` returns 0 if the call can't be scheduled in the system thread, so e.g. `coap_begin_request()` returns success with a null message.\n6. DTLS: if sending a record fails, mbedtls keeps it buffered and expects the caller to retry the write with the same data. The next `mbedtls_ssl_write()` sends the buffered record instead of the new message and reports success, so the new message is lost. `mbedtls_ssl_read()` flushes the buffered record too, so a message reported as failed may still reach the server. The record counter is also not saved when sending fails.\n7. `SessionPersist::restore()` never sets `handshake->ciphersuite_info`, which `mbedtls_ssl_derive_keys()` dereferences. On device this reads from address 0 and works by luck, on the host it segfaults. **This is a 3.0.0 regression introduced in https://github.com/particle-iot/device-os/pull/2117**\n8. `LedgerManager::receiveSetDataResponse()` invokes the sync callback before resetting its state. A callback that closes the connection (`SYSTEM_THREAD(DISABLED)`) crashes on a null `curCtx_`.\n9. Host only: `CoapOptionEntry::create()` copies option data to `p + sizeof(CoapOptionEntry)` instead of `p->data_`. The offsets are 12 vs 16 on x86-64, so unit tests misread `NO_RESPONSE` and weren't exercising the same code path as the device."
+        },
+        "2972": {
+            "url": "https://github.com/particle-iot/device-os/pull/2972",
+            "number": 2972,
+            "title": "Quectel: forced IMSI rotation and FPLMN clearing support for Kore Super SIM",
+            "state": "open",
+            "created_at": "2026-10-30T18:42:14Z"
+        },
+        "2973": {
+            "url": "https://github.com/particle-iot/device-os/pull/2973",
+            "number": 2973,
+            "title": "[ci] test-build-system: test prtcl builds with -j1 and -jN; bump buildscripts/buildtools; bump firmware buildpack builder",
+            "state": "closed",
+            "created_at": "2026-11-03T18:11:23Z",
+            "detail": "1. #2941 made `make -jXX` work, but builds through prtcl/Workbench couldn't use it: buildscripts called bare `make` and buildtools shipped make 3.82 (linux) / 3.81 (macOS). https://github.com/particle-iot/cli/pull/255 fixed that in `buildscripts@1.18.2` + `buildtools@1.2.0` (prtcl 2.1.6), but `.workbench/manifest.json` still pins `buildscripts@1.17.1` + `buildtools@1.1.1`, so `source:` toolchain builds stay serial.\n2. `test-build-system` only checks that the build tasks succeed. With the new buildscripts `MAKE_JOBS` defaults to `auto`, so just bumping the manifest silently switches CI to `-j$(nproc)` and drops serial coverage. On the 2 vCPU ubuntu machines `auto` is also just `-j2`, which barely changes build order.\n3. A successful parallel build doesn't mean correct output. The user-part `elf_fi` double link under `-j` produced a `.bin` from the wrong ELF without any errors (fixed in #2941), and nothing in CI would catch something like that again.\n4. buildpack builder does not install latest updates (apt-get upgrade) (https://github.com/particle-iot/firmware-buildpack-builder/commit/5bcb092321d1453dddb80c8788e21afe36cd96e1)\n5. CircleCI dropped 26.2.0 Xcode images\n6. Newer Homebrew won't load formulae from a third-party tap until it's trusted"
+        },
+        "2974": {
+            "url": "https://github.com/particle-iot/device-os/pull/2974",
+            "number": 2974,
+            "title": "[gen4] [rtl872x] USB wedge recovery",
+            "state": "closed",
+            "created_at": "2026-11-06T18:50:28Z"
+        },
+        "2975": {
+            "url": "https://github.com/particle-iot/device-os/pull/2975",
+            "number": 2975,
+            "title": "Fixes EG916Q RTS not respected while using CMUX mode",
+            "state": "closed",
+            "created_at": "2026-11-09T19:33:52Z"
+        },
+        "2976": {
+            "url": "https://github.com/particle-iot/device-os/pull/2976",
+            "number": 2976,
+            "title": "[build] fix module sha256/crc not being generated on windows; [ci] verify module binaries",
+            "state": "closed",
+            "created_at": "2026-11-11T22:05:44Z",
+            "detail": "**This is a 6.6.0 regression introduced in https://github.com/particle-iot/device-os/pull/2949**\n\nLocal builds on Windows (Workbench or `prtcl`) against 6.6.0 produce module binaries with the placeholder SHA-256 and CRC instead of the real ones. The build reports `*** COMPILED SUCCESSFULLY ***`, but the device rejects the module as invalid:\n\n```\n$ particle binary inspect app.bin\n...\n CRC failed (should be 78563412 but is dceb939b)\n```\n\n1. #2949 changed the `%.bin` rule in `build/module.mk` to derive the suffix/CRC offsets from the linker symbols:\n   ```\n   eval `$(READELF) -W -s $< | $(AWK) '\\\n       $$8 == \"link_module_start\" { print \"mod_start=0x\" $$2 } \\\n       ...\n   ```\n   Native Windows `arm-none-eabi-readelf` outputs CRLF line endings, awk from the Windows buildtools keeps the `\\r`, and the symbol name is the last column, so `$8` is `link_module_start\\r`. None of the symbols match, all the offsets come out empty and the `if [ -n \"$mod_start\" ] && ...` guard skips the whole SHA-256/CRC step. The binary is then installed with the `0102...1f20` SHA-256 and `78563412` CRC placeholders still in it. Linux and macOS readelf outputs LF, so only Windows is affected.\n2. Any of the sanity checks in the SHA-256/CRC chain failing (`test ... -eq ...`) results in the same silent skip and an invalid binary with a successful build.\n3. CI didn't catch any of this:\n   - test-build-system jobs (Windows/Linux/macOS) only check `prtcl` exit codes, and the build succeeds\n   - the `--jobs 1` vs `--jobs 8` comparison added in c530fb086 sees two identically broken binaries\n   - build-and-test, HIL and release binaries are all built on Linux, no Windows-built binary is ever validated"
+        },
+        "2977": {
+            "url": "https://github.com/particle-iot/device-os/pull/2977",
+            "number": 2977,
+            "title": "[rtl872x] exflash: fix Wi-Fi RX stall while reading external flash; [gen3/gen4] ble: scan stop and cleanup fixes",
+            "state": "closed",
+            "created_at": "2026-11-20T21:23:36Z",
+            "detail": "1. Gen 4 Wi-Fi stops receiving for good under traffic. Every scan after that comes back empty (`Scan completed: error=0 results=0`) with APs in range, and nothing short of a reset recovers.\n\n The `lib_wlan` RX descriptor ring (4 buffer descriptors - BDs in `rx_ring_des`) sits in an MPU non-cacheable region set up by `app_mpu_nocache_init()`. Since #2561 XIP is off after user module pre-init, and every `hal_exflash_read()` turns it on and back off through `XipControl`, which reprograms an MPU region with the ROM `mpu_region_cfg()`. `mpu_region_cfg()` clears `MPU_CTRL.ENABLE` while it rewrites the region, with interrupts enabled. A Wi-Fi RX interrupt in that window switches to the WLAN threads, which then run with the MPU off and access the ring through the cache. The driver ends up with a stale tag in BD word0, `CheckRxTgRtl8721d()` never matches it and `rtl8721d_recv_tasklet()` never consumes that BD again. Anything that reads external flash makes it more likely (DCT, OTA, keys, backup RAM sync, really anything).\n\n**This is a 5.2.0 regression introduced in https://github.com/particle-iot/device-os/pull/2561**\n\n2. Gen 3 BLE: scan results are delivered from the BLE event thread with nothing serializing them against `stopScanning()` and the scan cleanup in `startScanning()`. The scan result callback can still run after `BLE.stopScanning()` or `BLE.scan()` returned, e.g. into the stack-allocated `BleScanDelegator` of a `BLE.scan()` call that is long gone, and `clearPendingResult()` races the event thread on `pendingResults_`.\n\n3. Gen 4 BLE:\n   - `stopScanning()` called from the scan result callback takes `BleLock` on the event thread, which holds `sBleEventMutex` for the whole dispatch. Another thread in `BLE.stopScanning()` or `BLE.off()` holds `BleLock` and waits for `sBleEventMutex` in `le_scan_stop()`. Deadlock.\n   - `scanSemaphore_` is created in `init()` and destroyed in `stop()`. `BLE.off()` during an indefinite scan destroys the semaphore the scanning thread is blocked on.\n   - `BLE.off()` with a scan that fails to stop resets the stack from inside `stop()`: `stop()`/`init()`/`start()` run recursively and can leave the stack running.\n   - If the scan state doesn't get to `GAP_SCAN_STATE_SCANNING` in time, `startScanning()` clears `isScanning_` and the cleanup returns early, so the stack can be left scanning and the next scan fails with invalid state.\n   - `BLE.scanning()` takes `BleLock` and blocks for as long as any other BLE call holds it."
+        },
+        "2978": {
+            "url": "https://github.com/particle-iot/device-os/pull/2978",
+            "number": 2978,
+            "title": "[hal] quectel: make eSIM profile downloads reliable on M-SoM",
+            "state": "closed",
+            "created_at": "2026-12-01T03:42:06Z"
+        },
+        "2979": {
+            "url": "https://github.com/particle-iot/device-os/pull/2979",
+            "number": 2979,
+            "title": "[DVOS-112] [DVOS-115] system: don't allocate memory in SYSTEM_THREAD_CONTEXT_SYNC_OR_RESULT() and SYSTEM_THREAD_CONTEXT_SYNC()",
+            "state": "closed",
+            "created_at": "2026-12-02T18:24:26Z",
+            "detail": "Follow-up to #2971. `SYSTEM_THREAD_CONTEXT_SYNC_OR_ERROR()` is supposed to return an error if a call can't be scheduled in the system thread, but it only catches some of the out of memory cases:\n\n1. `FFL()` copies the lambda into a `std::function` and `AbstractTask` copies it again. `std::function` keeps lambdas larger than 8 bytes on the heap. We build with `-fno-exceptions` and `operator new` is just `malloc()`, so a failed copy doesn't throw: `std::function` ends up holding a null functor, and the system thread later calls it with `this == nullptr` and reads the arguments from address 0. The `!future` check only covers the `SystemPromise` allocation and the queue put.\n2. `os_semaphore_create()` in `AbstractPromise` is not checked either.\n3. Every call does 2-3 heap allocations plus a semaphore create/destroy, even though the call is fully synchronous.\n4. `SYSTEM_THREAD_CONTEXT_SYNC()` has the same problems and on a failed `SystemPromise` allocation just returns 0, which for most of its 25 users (`spark_set_connection_property()`, `system_sleep_ext_impl()`, coap handler removal etc) means success."
+        },
+        "2980": {
+            "url": "https://github.com/particle-iot/device-os/pull/2980",
+            "number": 2980,
+            "title": "[rtl872x] fix concurrent external flash reads corrupting efuse reads",
+            "state": "closed",
+            "created_at": "2026-12-08T11:11:14Z",
+            "detail": "1. With flash RSIP encryption enabled every `hal_exflash_read()` creates `RsipIfRequired`, which reads `USER_KEY_0` efuse byte with `EFUSE_PMAP_READ8()` before even looking at the address. It doesn't take `RT_DEV_LOCK_EFUSE`, unlike `efuse_read_logical()`, the BLE stack (`hci_board.c`) and `lib_wlan`. Any thread reading external flash (littlefs, OTA, assets) corrupts efuse reads running concurrently in other threads:\n   - `efuse_read_logical()` fails its CRC check x5 and returns an error -> invalid `System.hardwareInfo()`, device ID, MAC, serial number, device secret\n   - BLE stack comes up with `00:00:00:00:00:00` or `FF:FF:FF:FF:FF:FF` address and `BLE.on()` still succeeds\n   - An application indexing `System.hardwareInfo().ncp()` without checking `isValid()` ends up in a BusFault\n2. `Adc::init()` reads ADC gain/offset from efuse without the lock, so does `ADC_Init()` from ambd_sdk.\n3. KM0 (prebootloader-part1) runs the same `RsipIfRequired` code and reads the efuse byte while loading wifi firmware with KM4 already running. `RT_DEV_LOCK_EFUSE` is a KM4 FreeRTOS mutex and doesn't help here."
+        },
+        "2981": {
+            "url": "https://github.com/particle-iot/device-os/pull/2981",
+            "number": 2981,
+            "title": "Seed newlib rand() state of every thread on creation",
+            "state": "closed",
+            "created_at": "2026-12-08T16:59:22Z",
+            "detail": "`configUSE_NEWLIB_REENTRANT` is enabled, so every FreeRTOS task has its own newlib `struct _reent` and its own `rand()` state, starting at seed 1. Only app thread (`HAL_Core_Setup()` + `user.cpp`), system thread (`active_object.cpp`) and tcpip thread (`ifapi.cpp`) were seeded with ad-hoc `srand()` calls. Everything else produces the exact same sequence on every boot and on every device.\n\nThe most visible case is DHCP. `LWIP_RAND()` is `rand()`, and with `LWIP_TCPIP_CORE_LOCKING` DHCP runs in the caller's thread, which is the netif thread (`rltkncp` on Gen 4, `esp32ncp`/`ppp`/`wiz` on Gen 3). That thread is never seeded, so the first DHCP xid after a cold boot is always `0x5851F42D` (the first output of an unseeded `rand()`). Devices powered on together send DHCPDISCOVER with the same xid. Same applies to other `LWIP_RAND()` users, user threads and software timer callbacks."
+        },
+        "2982": {
+            "url": "https://github.com/particle-iot/device-os/pull/2982",
+            "number": 2982,
+            "title": "[bootloader] dfu: validate request lengths; fix MS OS descriptor replies",
+            "state": "closed",
+            "created_at": "2026-12-16T16:21:31Z",
+            "detail": "1. `DfuClassDriver::handleDfuDnload()` and `handleDfuUpload()` use the host-provided `wLength` as-is for the data stage, `currentMal()->read()` and `setupReply()`. `transferBuf_` is `USBD_DFU_TRANSFER_SIZE` (4096) bytes, which is also what we advertise in `wTransferSize`. dfu-util never sends more than that, but the device doesn't check it, and with a larger `wLength` the transfer goes past the end of `transferBuf_`. On rtl872x the Realtek USB stack (`usbd_core_data_out_stage()`) keeps re-arming EP0 OUT until `wLength` is received, on nRF52840 `setupReceive()` clamps to `wLength` only.\n2. `handleDfuGetStatus()` calls `currentMal()->getStatus()` even after it has just failed the request with `setError()`.\n3. `handleMsftRequest()` passes `req->wLength` as the reply size for the MS OS descriptors, so the reply is as long as the host asked for, not as long as the descriptor. The dummy extended properties reply is a 10-byte stack array handed to an async EP0 transfer on nRF52840, and a `memset()` of `transferBuf_` on rtl872x, which can clobber a pending DNLOAD block.\n4. `getStringDescriptor()` (nRF52840) and `getString()` (rtl872x) are off by one and read past `mal_[]` for the string index right after the last interface.\n5. Same as 3 in system firmware: rtl872x `ControlInterfaceClassDriver::handleMsftRequest()` replies with `wLength` bytes of the 64-byte `requestData_`. nRF52840 `usbd_control_handle_msft_request()` uses a stack buffer for the dummy reply. That one is not reachable at the moment, as `app_usbd` routes interface-recipient vendor requests by `wValue` and those end up in the CDC class, but it's the same pattern."
+        },
+        "2983": {
+            "url": "https://github.com/particle-iot/device-os/pull/2983",
+            "number": 2983,
+            "title": "[hal] fix non-atomic std::shared_ptr reference counts",
+            "state": "closed",
+            "created_at": "2026-12-16T19:24:42Z",
+            "detail": "`std::shared_ptr` and `std::weak_ptr` reference counts are updated non-atomically on all platforms. Two threads copying and destroying `shared_ptr`s to the same object corrupt the count: the object either leaks or gets freed while still in use, with a double free after that. Two threads copying the same `shared_ptr` in a loop are enough to make `use_count()` drift off in a random walk.\n\nThe gist of the problem is that ARM GCC is built with `--disable-threads` (`Thread model: single`), and we plug in FreeRTOS through our own `bits/gthr-default.h` in `hal/src/portable/FreeRTOS`. `concurrent_hal.h` defines `_GLIBCXX_HAS_GTHREADS`, which only enables the threading API (`std::mutex`, `std::thread` etc). libstdc++ internals check `__GTHREADS` and `__gthread_active_p()` instead. `gthr-default.h` never defined `__GTHREADS` and `__gthread_active_p()` returned 0, so `std::__default_lock_policy` is `_S_single` and `__atomic_add_dispatch()`/`__exchange_and_add_dispatch()` always take the non-atomic path. This has been the case since threading was added in 0.4.6.\n\nDevice OS itself is affected too:\n\n- `Particle.publish()` `Future`: `publishCompletionCallback()` copies and destroys the shared state in the system thread while the application drops its `Future` and `Promise`\n- `BleCharacteristic`, `BleService` and `BlePeerDevice` share their impl through `shared_ptr`, BLE callbacks run in the BLE thread\n- `TCPClient`, `JSONValue`, `Asset`, lwIP DNS proxy\n\n`std::atomic_load()`/`std::atomic_store()` on `shared_ptr`, `std::condition_variable_any` and `std::future`/`std::promise` are not thread-safe either."
+        },
+        "2984": {
+            "url": "https://github.com/particle-iot/device-os/pull/2984",
+            "number": 2984,
+            "title": "[rtl872x] fix KM0 Wi-Fi firmware not stopping when the radio is turned off",
+            "state": "closed",
+            "created_at": "2026-12-16T21:42:58Z",
+            "detail": "prebootloader-part1 `ipc_get_message()` is a stub that always returns 0, missed in #2764 when Wi-Fi firmware started running on KM0. Its IPC handler `driver_fw_flow_ipc_int` (`lib_wifi_fw.a`) reads the KM4 request on channel 1 through it: 0 = enable, 1 = disable. Every disable is taken as enable:\n\n1. When the radio is fully released (Wi-Fi and BLE both off, `rtwRadioReset()`), `wifi_off()` -> `rtl8721d_FirmwareDisable()` sends `ipc_send_message(1, 1)` and polls bit 6 of `0x40080080` x1000 with a 100us delay. KM0 never clears it, so every radio release busy-waits 100ms and gives up. \"FW Disable failed\" is only printed with `ConfigDebug` enabled, release builds are silent.\n2. Instead of stopping, KM0 re-runs `TaskInit_8721D()`, a full Wi-Fi firmware re-init, while KM4 is tearing the WLAN block down and gating its clock right after in `rtwRadioRelease()`.\n3. Turning the radio back on works, KM0 already thinks it's enabled, so nothing visibly breaks."
+        },
+        "2986": {
+            "url": "https://github.com/particle-iot/device-os/pull/2986",
+            "number": 2986,
+            "title": "[gen3] wiznet: recover from an invalid MACRAW frame length without taking the link down",
+            "state": "closed",
+            "created_at": "2026-12-20T09:43:27Z",
+            "detail": "Described in discussion #2985.\n\n`WizNetif::input()` treats a MACRAW frame length of 1522 or more as fatal and runs `closeRaw()` then `openRaw()`. `closeRaw()` always calls `netif_set_link_down()`, so the DHCP lease is released and the cloud session moves, and `openRaw()` writes a constant `Sn_MR` over the one in use. On a LAN with broadcast and multicast load the same path repeats until the W5500 is reset."
+        },
+        "2987": {
+            "url": "https://github.com/particle-iot/device-os/pull/2987",
+            "number": 2987,
+            "title": "Device OS v6.6.1",
+            "state": "closed",
+            "created_at": "2026-12-27T04:57:43Z",
+            "detail": "6.6.1 release: version bump, changelog and fixes for everything that came up while running the integration tests on `develop`.\n\n\nCellular:\n\n1. [Quectel] eSIM profile check calls `checkParser()` before every APDU. If the modem stops responding at that point, it gets re-initialized from within the check, which checks the profiles again, and the thread runs out of stack. Both callers have already checked the modem, so `esimCheckProfiles()` doesn't do it anymore. **This is a 6.6.0 regression introduced in https://github.com/particle-iot/device-os/pull/2953**\n2. [BG95] When running low on packet buffers we pause the data channel using CMUX flow control. Some modem firmware versions reply to the MSC command that resumes the channel, but do not send any data on it until PPP is restarted. CMUX flow control is no longer used on BG95, packets are dropped instead when we run out of pbufs.\n3. [Quectel / SARA] Registration timeout (10 minutes) is checked right after `AT+CEREG?`, but the connection state is only updated on the next iteration. If the modem has just registered, it was reset anyway. Now calls `checkRegistrationState()` before checking the timeout.\n4. [Gen 4] CMUX: do not clear RTR when pausing a channel. `GSM0710_FLOW_CONTROL_RTR` was carried over from Argon, where the muxer talks to the ESP32. Gen 4 now only sets FC, same as Boron and B SoMs.\n\nWiFi / BLE:\n\n5. [Argon] `esp32ncp` thread had 8 bytes of its 4KB stack left in 6.6.0 and #2969 uses 32 more, so it overflows when connecting with a static IP configuration. Bumped to 5KB. **Regressed in https://github.com/particle-iot/device-os/pull/2969, not in any release.**\n6. [Gen 4] WiFi doesn't receive any data during a BLE scan if BLE has been turned off and on while connected. `rtwCoexStop()` restarts the coexistence, which resets the WiFi state to disconnected. It's only set back to connected after the next 4-way handshake, so WiFi doesn't get any radio time while BLE is scanning. The state is now restored.\n\nUSB:\n\n7. [Gen 4] `usbd_deinit()` deletes the SDK interrupt task and then takes the SDK lock. If the task is deleted while holding the lock, nobody releases it and `detach()` never returns. Now takes the lock before deleting the task.\n8. `particle usb network-interfaces` and `particle wifi list` fail with `Unknown error` on platforms with the Tether API. `ps` interface (PPP server) has no matching type in `ifaceTypeFromName()` and that failed the entire request. It's now reported as PPP, and an unknown interface type is no longer an error. **This is a 6.2.0 regression introduced in https://github.com/particle-iot/device-os/pull/2832**\n\nSystem:\n\n9. `System.waitCondition()` / `waitFor()` check the condition once again after it's met, so they return `false` if it's met only briefly. Not anymore.\n10. `calloc()` doesn't check for overflow when multiplying the arguments and returns a buffer that is too small. Returns `NULL` now.\n11. `realloc()` copies `newsize` bytes when growing a buffer and reads past the end of the original one. Now copies only as much as there is in the original block. `xPortGetBlockSize()` was also returning the size with the block header and the allocated bit included.\n12. [Gen 3] Seeking backwards in an asset freezes the device when low on memory. In this case `inflate` uses a temporary file, and `inflate_reset_impl()` opens it again without closing it first. The file ends up pointing to itself in the littlefs list of open files, and the next walk through that list never ends. The file is now closed on reset.\n\nVersion bump:\n\n13. Module version 6602, bootloader 3402, prebootloader-part1 15, dependencies and changelog.\n\n\nNo changes to Device OS behavior here. `HAL_PLATFORM_CELLULAR_CONN_TIMEOUT` and `HAL_PLATFORM_MAX_CLOUD_CONNECT_TIME` live in `hal`, but are only used by the tests.\n\nDevice logs:\n\n1. Test apps can now keep device logs in a RAM buffer (256KB on Gen 4, 8KB on Gen 3 by default), which the test runner reads over USB. Off by default, enabled with `--device-log`. Log level, category filters and buffer size are configurable from the test runner. Requires https://github.com/particle-iot/device-os-test-runner/tree/feature/device-log\n2. This adds about 7KB to every test app, plus the buffer when enabled. Adjusts `slo/startup` limits, `slo/application_max_size` app size on Gen 3 and the heap check in `communication/events_new`. `wiring/usb_recovery` pauses reading of the logs (`device.pauseDeviceLog()`), so it fails with the currently published 0.23.2 test runner.\n\nTimeouts:\n\n3. Cellular connection timeouts are now 15 minutes everywhere instead of a mix of 5, 9 and 10. M SoM was using the 5 minute default.\n\nUSB / DFU:\n\n4. `wiring/usb` and `manufacturing/empty_external_flash` find the device in DFU mode by its USB port instead of opening every device on the host. `wiring/usb` also waits longer for DFU mode, and the USB port is reset if the device is still seen in normal mode after 30 seconds.\n\nCellular:\n\n5. `wiring/no_fixture_cellular_long_running`: registration backoff tests need the modem to not register, but it still could on the band we were locking to. Prefers band 20 now, EG91 is additionally locked to a non-existent operator.\n6. `wiring/no_fixture_cellular`: `CELLULAR_01` and `CELLULAR_03` check that the network is ready, `MDM_02` makes sure that the modem replies before holding RTS.\n\nCloud / OTA:\n\n7. `communication/events_new`: do not block the application thread for 30 seconds with threading disabled, process more incoming messages when publishing at max rate.\n8. `ota/assets`: fail instead of crashing when there are no assets, retry failed product firmware uploads, seek backwards when reading an asset (covers the `inflate` fix).\n9. `system/device_key_rotation`: wait for another rotation if the key hasn't changed, disable resets while reading the keys.\n\nSLO:\n\n10. `slo/startup`: make sure that the system tick doesn't happen between `setup()` and `loop()`, as another thread may run at that point and add to the measured time. `setup_duration` threshold on Gen 4 is 65us instead of 55us.\n\nNew tests:\n\n11. `wiring/no_fixture`: `SYSTEM_10a_wait_condition_is_not_checked_again_once_met`\n12. `wiring/no_fixture_wifi`: `WIFI_17_wifi_receives_data_during_ble_scan_after_ble_is_turned_off_and_on`"
         }
     }
 }

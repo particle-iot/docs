@@ -1,5 +1,41 @@
 [
   {
+    "version": "6.6.1",
+    "internal_version": 6602,
+    "release_state": "preview",
+    "base_url": "https://api.particle.io/v1/firmware/device-os/v6.6.1",
+    "supported_platforms": [
+      12,
+      25,
+      13,
+      23,
+      15,
+      35,
+      32,
+      26,
+      28
+    ],
+    "publishedAt": "2026-12-30T06:38:14Z"
+  },
+  {
+    "version": "6.6.1-rc.1",
+    "internal_version": 6601,
+    "release_state": "preview",
+    "base_url": "https://api.particle.io/v1/firmware/device-os/v6.6.1-rc.1",
+    "supported_platforms": [
+      12,
+      25,
+      13,
+      23,
+      15,
+      35,
+      32,
+      26,
+      28
+    ],
+    "publishedAt": "2026-11-11T05:17:32Z"
+  },
+  {
     "version": "6.6.0",
     "internal_version": 6600,
     "release_state": "preview",

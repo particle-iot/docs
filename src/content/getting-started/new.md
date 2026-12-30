@@ -21,6 +21,10 @@ When adding new items to this page:
 The header format must be exactly that because the search feature uses that to delimit entries, and determine the date of entries
 --}}
 
+### Device OS 6.6.1 preview 2026-12-29
+
+[Device OS 6.6.1](/reference/device-os/release-notes/?mode=rel1&ver=v6.6.1) is now available in Device Restore DFU, Device Restore JTAG, hex file generator, etc. It is a preview release.
+
 ### Particle CLI login 2026-12-15
 
 Added documentation for the particle login options in the [Particle CLI](/reference/developer-tools/cli#particle-login).
